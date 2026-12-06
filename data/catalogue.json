@@ -6,34 +6,12 @@
       "chapters": [
         {
           "id": "asi-virtualisation",
-          "name": "Exemple — Virtualisation",
+          "name": "Virtualisation",
           "quizzes": [
             {
-              "id": "asi-demo-virtualisation",
-              "module": "Démo — Virtualisation",
-              "file": "./quizzes/architecture-si/asi-virtualisation/asi-demo-virtualisation.json"
-            }
-          ]
-        },
-        {
-          "id": "asi-demo-fondamentaux",
-          "name": "Exemple — Fondamentaux de l’architecture SI",
-          "quizzes": [
-            {
-              "id": "asi-demo-principes",
-              "module": "Démo — Principes d’architecture SI",
-              "file": "./quizzes/architecture-si/asi-demo-fondamentaux/asi-demo-principes.json"
-            }
-          ]
-        },
-        {
-          "id": "asi-demo-cartographie",
-          "name": "Exemple — Cartographie applicative",
-          "quizzes": [
-            {
-              "id": "asi-demo-cartographie",
-              "module": "Démo — Cartographie applicative",
-              "file": "./quizzes/architecture-si/asi-demo-cartographie/asi-demo-cartographie.json"
+              "id": "asi-virtualisation",
+              "module": "Virtualisation",
+              "file": "./quizzes/architecture-si/asi-virtualisation/asi-virtualisation.json"
             }
           ]
         }
