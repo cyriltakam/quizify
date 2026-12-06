@@ -8,6 +8,7 @@
   "questions": [
     {
       "question": "Que cherche à assurer l’alignement entre stratégie et architecture d’entreprise ?",
+      "level": "essentiel",
       "type": "single",
       "options": [
         "La cohérence entre les objectifs de l’entreprise et les changements réalisés",
@@ -19,6 +20,7 @@
     },
     {
       "question": "Quel est l’intérêt d’une cartographie des capacités métier ?",
+      "level": "approfondi",
       "type": "single",
       "options": [
         "Visualiser les aptitudes de l’entreprise et aider à analyser leur évolution",
@@ -30,6 +32,7 @@
     },
     {
       "question": "Quels éléments peuvent être mis en relation pour analyser une transformation ?",
+      "level": "ultra-exhaustif",
       "type": "multi",
       "options": [
         "Des objectifs",

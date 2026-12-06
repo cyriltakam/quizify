@@ -179,6 +179,11 @@ h2 {
   gap: 0.8rem;
 }
 
+.quiz-level-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
 .quiz-card {
   width: 100%;
   padding: 1rem 1.1rem;
@@ -292,9 +297,15 @@ h2 {
   color: var(--text);
 }
 
-.quiz-title {
-  max-width: 55%;
+.question-theme {
+  max-width: 65%;
+  padding: 0.2rem 0.65rem;
   overflow: hidden;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -483,8 +494,8 @@ h2 {
     padding-left: 0.55rem;
   }
 
-  .quiz-title {
-    max-width: 45%;
+  .question-theme {
+    max-width: 55%;
   }
 }
 

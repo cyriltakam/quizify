@@ -6,6 +6,7 @@ import {
   finishQuiz,
   getState,
   goToQuestion,
+  prepareQuiz,
   returnToChapters,
   returnToQuizzes,
   returnToSubjects,
@@ -55,7 +56,7 @@ async function openBundledQuiz(id) {
   if (!subject || !chapter || !entry || state.busy) return;
   setBusy(true);
   try {
-    startQuiz(
+    prepareQuiz(
       await loadBundledQuiz(entry, {
         id: entry.id,
         module: entry.module,
@@ -87,6 +88,9 @@ app.addEventListener('click', (event) => {
       break;
     case 'load-quiz':
       void openBundledQuiz(button.dataset.quizId);
+      break;
+    case 'start-quiz':
+      startQuiz(button.dataset.level);
       break;
     case 'previous':
       goToQuestion(state.currentIndex - 1);

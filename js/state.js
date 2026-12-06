@@ -18,6 +18,16 @@ let state = {
   score: null,
 };
 
+const INCLUDED_LEVELS = {
+  essentiel: new Set(['essentiel']),
+  approfondi: new Set(['essentiel', 'approfondi']),
+  'ultra-exhaustif': new Set([
+    'essentiel',
+    'approfondi',
+    'ultra-exhaustif',
+  ]),
+};
+
 function update(changes) {
   state = { ...state, ...changes };
   for (const listener of listeners) listener(state);
@@ -75,8 +85,30 @@ export function selectChapter(id) {
   });
 }
 
-export function startQuiz(quiz) {
-  const orderedQuiz = shuffleQuiz(quiz);
+export function prepareQuiz(quiz) {
+  update({
+    page: 'level-selection',
+    quiz,
+    currentIndex: 0,
+    answers: {},
+    score: null,
+    libraryError: '',
+    busy: false,
+  });
+}
+
+export function startQuiz(level) {
+  const includedLevels = INCLUDED_LEVELS[level];
+  if (!state.quiz || !(includedLevels instanceof Set)) return;
+
+  const questions = state.quiz.questions.filter((question) =>
+    includedLevels.has(question.level),
+  );
+  const orderedQuiz = shuffleQuiz({
+    ...state.quiz,
+    level,
+    questions,
+  });
   update({
     page: 'quiz',
     quiz: orderedQuiz,
