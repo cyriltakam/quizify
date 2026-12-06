@@ -338,7 +338,7 @@ function validateCatalog(raw) {
 }
 
 async function fetchJson(url, label) {
-  const response = await fetch(url);
+  const response = await fetch(url, { cache: 'no-cache' });
   if (!response.ok) {
     throw new Error(`${label} inaccessible (HTTP ${response.status}).`);
   }
