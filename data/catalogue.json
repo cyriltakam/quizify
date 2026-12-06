@@ -5,13 +5,60 @@
       "name": "Architecture des SI",
       "chapters": [
         {
-          "id": "asi-virtualisation",
-          "name": "Virtualisation",
+          "id": "asi-architecture-logicielle",
+          "name": "Architecture logicielle",
           "quizzes": [
+            {
+              "id": "asi-architecture-logicielle-patterns-echange",
+              "module": "Architecture logicielle et Patterns d'échange",
+              "file": "./quizzes/architecture-si/asi-architecture-logicielle/asi-architecture-logicielle-patterns-echange.json"
+            }
+          ]
+        },
+        {
+          "id": "asi-infrastructure",
+          "name": "Infrastructure et datacenter",
+          "quizzes": [
+            {
+              "id": "asi-datacenter",
+              "module": "Datacenter",
+              "file": "./quizzes/architecture-si/asi-infrastructure/asi-datacenter.json"
+            },
+            {
+              "id": "asi-reseaux",
+              "module": "Réseaux",
+              "file": "./quizzes/architecture-si/asi-infrastructure/asi-reseaux.json"
+            },
+            {
+              "id": "asi-serveurs",
+              "module": "Serveurs",
+              "file": "./quizzes/architecture-si/asi-infrastructure/asi-serveurs.json"
+            },
+            {
+              "id": "asi-stockage",
+              "module": "Stockage",
+              "file": "./quizzes/architecture-si/asi-infrastructure/asi-stockage.json"
+            },
             {
               "id": "asi-virtualisation",
               "module": "Virtualisation",
-              "file": "./quizzes/architecture-si/asi-virtualisation/asi-virtualisation.json"
+              "file": "./quizzes/architecture-si/asi-infrastructure/asi-virtualisation.json"
+            }
+          ]
+        },
+        {
+          "id": "asi-soa",
+          "name": "Architecture orientée services (SOA)",
+          "quizzes": [
+            {
+              "id": "asi-principes-soa",
+              "module": "Principes SOA",
+              "file": "./quizzes/architecture-si/asi-soa/asi-principes-soa.json"
+            },
+            {
+              "id": "asi-webservices-soa",
+              "module": "WebServices et autres briques SOA",
+              "file": "./quizzes/architecture-si/asi-soa/asi-webservices-soa.json"
             }
           ]
         }

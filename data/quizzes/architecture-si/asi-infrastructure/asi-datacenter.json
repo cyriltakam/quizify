@@ -1,0 +1,730 @@
+{
+  "metadata": {
+    "id": "asi-datacenter",
+    "module": "Datacenter",
+    "subjectId": "architecture-si",
+    "chapterId": "asi-infrastructure"
+  },
+  "questions": [
+    {
+      "question": "Au sens 'contenant', quelle est la définition exacte d'un datacenter d'entreprise selon le cours ?",
+      "theme": "01 - Introduction, Rôle & Enjeux",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Un site permettant l'hébergement de tout ou partie du SI d'une entreprise avec un niveau de service et de sécurité garanti",
+        "Un simple bâtiment industriel loué exclusivement par des cloud providers publics",
+        "Une plateforme logicielle centralisée de virtualisation de bases de données distribuées",
+        "Un réseau de baies de stockage interconnectées par fibre optique à haut débit"
+      ],
+      "answer": 0,
+      "explanation": "Le cours définit le datacenter (au sens contenant) comme un site dédié à l'hébergement de tout ou partie du système d'information de l'entreprise sous la responsabilité de la DSI, garantissant des niveaux de service et de sécurité adaptés."
+    },
+    {
+      "question": "Quels sont les principaux piliers de services récurrents associés à la gestion d'un datacenter ?",
+      "theme": "01 - Introduction, Rôle & Enjeux",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Le service d'hébergement des infrastructures IT (puissance, espace, environnement)",
+        "Le service d'opérations incluant le Maintien en Conditions Opérationnelles (MCO) et l'exploitation",
+        "La fourniture de services d'hébergement Cloud",
+        "La fabrication industrielle en usine des cartes mères et des processeurs serveurs"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Un datacenter combine le service d'hébergement physique, les services d'exploitation et de maintien en conditions opérationnelles (MCO), ainsi que les services Cloud associés."
+    },
+    {
+      "question": "Quelle est la croissance annuelle moyenne constatée du parc serveur chez les grands comptes ?",
+      "theme": "01 - Introduction, Rôle & Enjeux",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "5 % à 10 % par an",
+        "1 % à 3 % par an",
+        "20 % à 30 % par an",
+        "Le parc serveur régresse de 5 % par an du fait de la virtualisation"
+      ],
+      "answer": 0,
+      "explanation": "Le cours indique que sous l'effet de l'entropie naturelle du SI et des besoins métiers croissants, le parc serveur des grands comptes progresse de 5 % à 10 % par an."
+    },
+    {
+      "question": "Selon les statistiques globales présentées dans le cours, quelles sont les proportions exactes de répartition des datacenters aux États-Unis et en Île-de-France ?",
+      "theme": "01 - Introduction, Rôle & Enjeux",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Environ 33 % des datacenters mondiaux se situent aux États-Unis (2705 sur 8197)",
+        "En France, 34 % des datacenters se situent en Île-de-France (56 datacenters)",
+        "L'Île-de-France regroupe les 6 datacenters français les plus importants en nombre de cloud providers",
+        "Plus de 80 % des datacenters mondiaux sont concentrés en Asie de l'Est"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "D'après les données Xerfi/Global Security Mag citées dans le cours, les USA comptent 33 % des datacenters mondiaux (2705/8197), et l'Île-de-France concentre 34 % des sites français (56 sites) dont les 6 plus importants."
+    },
+    {
+      "question": "Quel datacenter français est identifié dans le cours comme hébergeant le plus grand nombre de cloud providers (162 cloud providers) ?",
+      "theme": "01 - Introduction, Rôle & Enjeux",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Paris Voltaire (Telehouse)",
+        "Equinix PA3 Saint-Denis",
+        "Interxion PAR7 Le Bourget",
+        "OVHcloud Gravelines"
+      ],
+      "answer": 0,
+      "explanation": "Le centre de données 'Paris Voltaire' du groupe Telehouse est cité comme le premier hub d'interconnexion français, hébergeant 162 cloud providers."
+    },
+    {
+      "question": "Quelles sont les dimensions et normes physiques standard recommandées pour le faux plancher d'une salle informatique IT ?",
+      "theme": "02 - Urbanisation & Architecture Physiques",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Une hauteur minimale de 80 cm pour permettre la libre circulation de l'air froid pulsé",
+        "Une résistance mécanique de 1000 kg/m²",
+        "L'absence de faux plafond dans les salles IT",
+        "Une hauteur de faux plancher de 20 cm suffisante pour tous les câblages"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le cours précise qu'une salle IT d'état de l'art comporte un faux plancher de 80 cm de hauteur résistant à 1000 kg/m², permettant la circulation de l'air froid pulsé par les climatiseurs, et privilégie l'absence de faux plafond."
+    },
+    {
+      "question": "Pourquoi sépare-t-on le câblage courant fort (alimentation) du câblage courant faible (réseau) et du réseau aéraulique (air) ?",
+      "theme": "02 - Urbanisation & Architecture Physiques",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Limiter les interférences magnétiques entre les câbles électriques et les câbles réseau",
+        "Éviter les obstacles dans le faux plancher pour garantir une meilleure efficacité du flux d'air froid",
+        "Faciliter l'accès aux câblages lors des opérations de maintenance",
+        "Réduire le coût d'achat du cuivre"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La séparation physique des réseaux (air/courant fort/courant faible) évite les perturbations électromagnétiques, élimine les masques aérauliques dans le faux plancher et simplifie l'exploitation."
+    },
+    {
+      "question": "Quelle est la définition exacte de l'unité 'U' utilisée pour mesurer la hauteur des baies et équipements informatique ?",
+      "theme": "02 - Urbanisation & Architecture Physiques",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "1 U = 1,75 pouce, soit 44,45 mm",
+        "1 U = 1 centimètre exact",
+        "1 U = 2,5 pouces, soit 63,5 mm",
+        "1 U = 48,26 millimètres (correspondant à la largeur 19 pouces)"
+      ],
+      "answer": 0,
+      "explanation": "L'unité de rack (U) mesure la hauteur des équipements IT standard 19 pouces : 1 U équivaut à 1,75 pouce (44,45 mm). Une baie standard mesure typiquement 42 U."
+    },
+    {
+      "question": "Quelles sont les valeurs d'empreinte au sol généralement retenues pour le calcul de surface d'une baie informatique ?",
+      "theme": "02 - Urbanisation & Architecture Physiques",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Empreinte brute de la baie seule : ~0,6 m² (environ 1,5 dalles de faux plancher)",
+        "Empreinte + dégagements portes avant/arrière : ~1,3 m²/baie",
+        "Surface utile totale salle IT (empreinte + dégagements + circulations) : ~2,3 m²/baie",
+        "Empreinte au sol minimale recommandée de 10 m² par baie"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le cours détaille le calcul d'urbanisation : l'empreinte stricte d'une baie est de 0,6 m² (1,5 dalles), monte à 1,3 m² avec les ouvertures de portes, et atteint ~2,3 m² une fois les allées de circulation intégrées."
+    },
+    {
+      "question": "Quelles zones périphériques et locaux techniques doivent figurer dans le bâtiment d'un datacenter complet en dehors de la salle informatique ?",
+      "theme": "02 - Urbanisation & Architecture Physiques",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Locaux Télécom / Meet-Me-Room (MMR) et locaux d'alimentation (transformateurs, TGBT)",
+        "Salles d'onduleurs (UPS) et locaux de climatisation / production de froid",
+        "Zone de livraison, zone de stockage, salle d'intégration et sas d'accès sécurisé",
+        "Zone de traitement chimique des eaux usées urbaines"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Un datacenter intègre une multitude de zones fonctionnelles : livraison, stockage, intégration, locaux télécom, transformateurs, onduleurs, centrales de froid, PC de sécurité/GTC et sas d'accès."
+    },
+    {
+      "question": "Que désignent respectivement les acronymes UPS et PDU dans le contexte de l'architecture électrique d'un datacenter ?",
+      "theme": "03 - Distribution Électrique & Secours",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "UPS = Uninterruptible Power Supply (Onduleur) ; PDU = Power Distribution Unit (Multiprise industrielle de baie)",
+        "UPS = Universal Power System ; PDU = Panel Distribution Unit",
+        "UPS = Unfiltered Power Source ; PDU = Power Protection Device",
+        "UPS = Unit Power Saver ; PDU = Primary Distribution Utilization"
+      ],
+      "answer": 0,
+      "explanation": "UPS désigne l'Onduleur (Uninterruptible Power Supply) garantissant la continuité électrique via des batteries. Le PDU est la bande de prises intelligentes/industrielles distribuant le courant au sein des baies."
+    },
+    {
+      "question": "Pourquoi la fourniture d'un courant dit 'ondulé' est-elle primordiale pour les équipements informatiques d'un datacenter ?",
+      "theme": "03 - Distribution Électrique & Secours",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Pour éliminer les parasites, microcoupures et variations de tension afin d'accroître la durée de vie des serveurs et réduire le taux de panne",
+        "Pour transformer le courant alternatif en courant continu basse tension de 12V dans tout le bâtiment",
+        "Pour réduire directement de 50 % la consommation électrique des processeurs",
+        "Pour alimenter les moteurs de la climatisation en cas de panne de réseau général"
+      ],
+      "answer": 0,
+      "explanation": "L'onduleur fournit un courant 'ondulé' parfaitement filtré et régulé, protégeant les composants électroniques sensibles contre les perturbations du réseau électrique public (pics, creux, harmoniques)."
+    },
+    {
+      "question": "Dans une architecture électrique Tier III, quelle est la configuration exacte des chaînes de distribution ?",
+      "theme": "03 - Distribution Électrique & Secours",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Deux chaînes de distribution physiquement séparées (1 active et 1 passive) avec redondance N+1 sur la chaîne active",
+        "Une seule chaîne de distribution sans aucune redondance d'équipement",
+        "Deux chaînes de distribution simultanément actives/actives avec deux sources de groupes électrogènes totalement distinctes",
+        "Trois chaînes de distribution virtuelles gérées par logiciel"
+      ],
+      "answer": 0,
+      "explanation": "Le Tier III impose 2 chaînes de distribution physiquement séparées dont une active et une passive (secours/voie B), permettant la maintenance concurrente sans arrêt de production."
+    },
+    {
+      "question": "Quelle est la différence fondamentale entre une architecture électrique Tier III et Tier IV concernant la tolérance aux pannes ?",
+      "theme": "03 - Distribution Électrique & Secours",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "En Tier III, un incident ou une panne sur la chaîne en cours de maintenance peut provoquer l'arrêt du SI",
+        "En Tier IV, les 2 chaînes sont actives/actives avec des sources de groupes électrogènes totalement distinctes",
+        "En Tier IV, le système est 'fault-tolerant' : aucune panne unique ou combinaison panne + maintenance ne peut couper l'alimentation du SI",
+        "Le Tier III interdit l'utilisation de serveurs à double alimentation"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le Tier III offre la maintenance concurrente mais reste vulnérable si un événement survient pendant qu'une chaîne est en maintenance. Le Tier IV exige 2 chaînes actives/actives tolérantes aux pannes uniques et compartimentées."
+    },
+    {
+      "question": "Lorsqu'un équipement serveur ne dispose que d'une seule alimentation électrique (simple alim), quel dispositif est obligatoire pour le raccorder à une distribution redondée Tier III ou IV ?",
+      "theme": "03 - Distribution Électrique & Secours",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Un commutateur de charge statique (STS / ATS)",
+        "Un deuxième transformateur HTA/BT dédié",
+        "Un variateur de fréquence aéraulique",
+        "Un disjoncteur différentiel haute sensibilité de 10 mA"
+      ],
+      "answer": 0,
+      "explanation": "Pour les équipements IT à simple alimentation, le raccordement aux deux sources A et B nécessite un commutateur de transfert statique (STS) qui bascule instantanément d'une voie à l'autre en cas de défaillance."
+    },
+    {
+      "question": "Quel pourcentage de la consommation électrique des équipements IT est directement converti et évacué sous forme de chaleur ?",
+      "theme": "04 - Climatisation & Thermique",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "90 % à 95 % de la consommation électrique",
+        "50 % de la consommation électrique",
+        "10 % à 20 % de la consommation électrique",
+        "Moins de 5 % grâce au rendement des processeurs récents"
+      ],
+      "answer": 0,
+      "explanation": "Quasi la totalité (90 à 95 %) de l'énergie électrique consommée par les serveurs, switchs et baies de stockage est transformée en chaleur par effet Joule et doit être évacuée par la climatisation."
+    },
+    {
+      "question": "Quelles sont les valeurs cibles de température et d'humidité préconisées dans une salle machine informatique ?",
+      "theme": "04 - Climatisation & Thermique",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Une température idéale comprise entre 22 °C et 27 °C",
+        "Un taux d'hygrométrie de l'air maintenu autour de 50 %",
+        "Éviter une humidité trop faible (risque d'électricité statique) ou trop élevée (risque de corrosion/rouille)",
+        "Une température maintenue en dessous de 0 °C pour accélérer les calculs processeurs"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les recommandations environnementales visent une température stabilisée (22°C-27°C) et un taux d'humidité d'environ 50 % pour prévenir l'électricité statique (air trop sec) et la rouille (air trop humide)."
+    },
+    {
+      "question": "En cas de panne totale de climatisation dans une salle IT d'une densité de 500 W/m², à quelle vitesse la température augmente-t-elle ?",
+      "theme": "04 - Climatisation & Thermique",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Une élévation d'environ +15 °C en 10 minutes",
+        "Une augmentation de +1 °C par heure",
+        "La température reste stable pendant 24 heures grâce à l'inertie du béton",
+        "Une hausse de +50 °C en moins de 30 secondes"
+      ],
+      "answer": 0,
+      "explanation": "Le cours souligne la criticité thermique : avec une puissance calorifique de 500 W/m², la température de la salle augmente de ~15 °C en seulement 10 minutes en cas de rupture de refroidissement."
+    },
+    {
+      "question": "Pour quelle raison dimensionne-t-on la capacité de production de froid avec un surdimensionnement d'un facteur 1,2 à 1,4 par rapport à la puissance calorifique des équipements ?",
+      "theme": "04 - Climatisation & Thermique",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Pour compenser le fonctionnement en régulation (marche/arrêt) et les pics thermiques transitoires",
+        "Pour anticiper une hausse automatique de la taxe carbone",
+        "Parce que 40 % de l'air froid s'évapore naturellement à travers les murs",
+        "Pour alimenter le chauffage des bureaux administratifs en hiver"
+      ],
+      "answer": 0,
+      "explanation": "Le fonctionnement cyclique/marche-arrêt et les régulations des groupes frigorifiques imposent une marge de puissance thermique de 20 % à 40 % (facteur 1,2 à 1,4) au-dessus de la chaleur brute émise par l'IT."
+    },
+    {
+      "question": "Quelles sont les caractéristiques comparatives d'un système de climatisation DX (Détente Directe) vs un système Chilled Water (Eau Glacée) ?",
+      "theme": "04 - Climatisation & Thermique",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Le système DX utilise du fluide réfrigérant, convient aux petits/moyens datacenters et évacue 100 % de la chaleur en consommant plus d'électricité",
+        "Le système Chilled Water utilise des circuits d'eau glacée (chillers), convient aux grands datacenters et permet de réduire la consommation (70 % de la chaleur à évacuer)",
+        "Le système Chilled Water facilite la mise en œuvre de la redondance sur les grosses installations",
+        "Le système DX est l'unique solution autorisée dans les datacenters de classe Tier IV"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le cours oppose les systèmes DX (détente directe à fluide frigorigène, plus simples mais gourmands et limités) aux systèmes à Eau Glacée (chilled water, plus efficients, évolutifs et adaptés aux grands sites)."
+    },
+    {
+      "question": "À partir de quel seuil de densité de puissance par baie devient-il nécessaire de mettre en œuvre des unités de refroidissement d'appoint localisées (In-Row / In-Rack) ?",
+      "theme": "04 - Climatisation & Thermique",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Au-delà de 10 kW par baie",
+        "Dès 2 kW par baie",
+        "Au-delà de 50 kW par baie uniquement",
+        "Les armoires périphériques de salle suffisent jusqu'à 100 kW par baie"
+      ],
+      "answer": 0,
+      "explanation": "Au-delà de 10 kW par rack, le brassage d'air ambiant par faux plancher ne suffit plus à dissiper la chaleur : il faut installer du refroidissement localisé au plus près des serveurs (In-Row ou baies confinées)."
+    },
+    {
+      "question": "Par quelle organisation et en quelle année le standard de classification Tier des datacenters a-t-il été créé ?",
+      "theme": "05 - Classification Tier & Sécurité",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Par l'Uptime Institute en 1995",
+        "Par l'ISO (norme ISO 27001) en 2005",
+        "Par l'IEEE en 1988",
+        "Par le consortium Green Grid en 2010"
+      ],
+      "answer": 0,
+      "explanation": "La classification Tier (de Tier I à Tier IV) est le standard mondial de référence créé en 1995 par l'Uptime Institute pour mesurer la résilience des infrastructures d'hébergement."
+    },
+    {
+      "question": "Quels sont les deux axes fondamentaux évalués par l'Uptime Institute pour attribuer un niveau de certification Tier ?",
+      "theme": "05 - Classification Tier & Sécurité",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Les infrastructures techniques critiques (chaînes d'approvisionnement électrique et frigorifique)",
+        "L'excellence opérationnelle (procédures, compétences, maintenance, dimensionnement des équipes)",
+        "Le nombre de followers sur les réseaux sociaux du datacenter",
+        "Le chiffre d'affaires annuel de l'hébergeur"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "L'Uptime Institute évalue séparément la conception des infrastructures physiques (Tier Standard) et la qualité du mode d'exploitation/opérations (Operational Sustainability). Le composant le plus faible détermine la note finale."
+    },
+    {
+      "question": "Quelle proportion des incidents survenus en datacenter est attribuée au facteur humain selon les chiffres du cours ?",
+      "theme": "05 - Classification Tier & Sécurité",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Plus de 70 % des incidents (dont 2/3 dus aux erreurs de management/organisation et 1/3 aux erreurs humaines directes)",
+        "Moins de 5 % des incidents, la majorité étant d'origine matérielle",
+        "Exactement 50 % d'erreurs humaines et 50 % de catastrophes naturelles",
+        "99 % des incidents sont causés par des cyberattaques externes"
+      ],
+      "answer": 0,
+      "explanation": "Le facteur humain représente plus de 70 % des pannes de site : la majorité (2/3) provient de défauts d'organisation et de management des procédures, le tiers restant découlant de fautes de manipulation."
+    },
+    {
+      "question": "Quels sont les taux de disponibilité mesurés et les durées d'indisponibilité annuelle associées à chaque niveau de Tier ?",
+      "theme": "05 - Classification Tier & Sécurité",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Tier I : 99,67 % de disponibilité (~28,8 heures d'arrêt par an)",
+        "Tier II : 99,75 % de disponibilité (~22 heures d'arrêt par an)",
+        "Tier III : 99,98 % de disponibilité (~1,6 heure d'arrêt par an)",
+        "Tier IV : 99,99 % de disponibilité (~0,8 heure / 48 minutes d'arrêt par an)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le tableau récapitulatif du cours tiré des statistiques sur 10 ans de 16 datacenters établit ces métriques exactes : Tier I (99,67% / 28,8h), Tier II (99,75% / 22h), Tier III (99,98% / 1,6h), Tier IV (99,99% / 0,8h)."
+    },
+    {
+      "question": "Quelles sont les mesures de sécurité incendie d'état de l'art présentées dans le cours pour protéger un bâtiment datacenter ?",
+      "theme": "05 - Classification Tier & Sécurité",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Interdiction des parkings et des cuves de fioul en sous-sol",
+        "Éloignement des locaux contenant les groupes électrogènes par rapport au bâtiment principal",
+        "Systèmes de détection précoce et d'extinction automatique par gaz inerte",
+        "Système d'extinction par aspersion d'eau lourde au-dessus des baies sous tension"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La sécurité incendie repose sur la détection précoce par aspiration (VESDA), l'extinction par gaz (pour ne pas détruire le matériel IT), le compartimentage et l'exclusion des risques majeurs (fioul/parking) sous la salle IT."
+    },
+    {
+      "question": "Dans le cas concret de l'incendie du datacenter OVHcloud à Strasbourg relaté dans le cours, quelles ont été les conséquences financières et opérationnelles majeures ?",
+      "theme": "05 - Classification Tier & Sécurité",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Interruption de 120 000 services touchant près de 65 000 clients et pertes définitives de données",
+        "Manque à gagner estimé à ~2,9 M€ et remboursements de services de ~5,2 M€",
+        "Paiement de plus de 28,3 M€ de dédommagements aux clients victimes des pertes",
+        "L'incendie n'a eu aucun impact car les sauvegardes virtuelles étaient synchronisées à la seconde près sur la Lune"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "L'incendie d'OVHcloud a illustré la criticité de la sécurité physique et des sauvegardes distantes : 120k services coupés, 65k clients impactés, plus de 36 M€ de pertes globales et dédommagements."
+    },
+    {
+      "question": "Comment se calcule exactement la densité de puissance d'un espace d'hébergement informatique ?",
+      "theme": "06 - Capacités, Coûts & Tendances IA",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Le rapport entre la Puissance IT Utile (directement utilisable par le matériel IT) et la Surface Salle IT utile (kW/m² ou kVA/m²)",
+        "La multiplication de la hauteur de plafond par le nombre de serveurs rackables",
+        "La somme de la puissance de la climatisation et de la puissance des ampoules d'éclairage",
+        "Le ratio du nombre de baies divisé par le nombre d'opérateurs en salle"
+      ],
+      "answer": 0,
+      "explanation": "La densité de puissance (kW/m²) mesure la puissance électrique utile réellement disponible pour alimenter les équipements informatiques rapportée à la surface utile de la salle IT."
+    },
+    {
+      "question": "Comment évolue le ratio 'Surface IT Utile / Surface Totale Bâtiment' lorsque la densité de puissance et le niveau de Tier augmentent ?",
+      "theme": "06 - Capacités, Coûts & Tendances IA",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "La proportion de surface IT diminue car les locaux techniques (électricité, froid) prennent de plus en plus de place (de 55 % en Tier II à 25 % en Tier IV haute densité)",
+        "La proportion de surface IT augmente jusqu'à occuper 99 % du bâtiment",
+        "La surface des locaux techniques reste stricte et invariable quel que soit le Tier",
+        "Le ratio dépend uniquement de la hauteur sous plafond des bureaux"
+      ],
+      "answer": 0,
+      "explanation": "Plus le Tier et la densité de puissance s'élèvent, plus les équipements de secours (onduleurs, transformateurs, chillers, TGBT) exigent de la surface technique : la surface IT utile tombe de ~55 % (Tier II 0,5kW/m²) à ~25 % (Tier IV 1,5kW/m²)."
+    },
+    {
+      "question": "Quels sont les ordres de grandeur des coûts de construction HT au m² pour des datacenters (>2MW, 1kW/m²) selon la classification Tier ?",
+      "theme": "06 - Capacités, Coûts & Tendances IA",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Tier II : ~10 k€ / m² HT de construction (~1,1 k€/m²/an de coûts récurrents)",
+        "Tier III : ~14 k€ / m² HT de construction (~1,4 k€/m²/an de coûts récurrents)",
+        "Tier IV : ~16 k€ / m² HT de construction (~1,6 k€/m²/an de coûts récurrents)",
+        "Le coût de construction d'un Tier IV est inférieur à 500 € par m²"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le cours fournit le benchmark de coûts de construction et d'exploitation récurrents : ~10k€/m² pour du Tier II, ~14k€/m² en Tier III et ~16k€/m² en Tier IV."
+    },
+    {
+      "question": "Quelles sont les règles de bonne pratique préconisées pour le dimensionnement et l'évolutivité de la capacité d'un datacenter ?",
+      "theme": "06 - Capacités, Coûts & Tendances IA",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Prévoir une capacité initiale arrivant à saturation à environ 5 ans",
+        "Fixer un taux de remplissage maximal conseillé de 90 %",
+        "Dimensionner le gros œuvre (terrain et béton) pour une durée de vie de 15 à 20 ans",
+        "Acheter immédiatement 100 % des serveurs dès le premier jour de la construction"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Pour éviter le surdimensionnement initial coûteux, on construit la 'coquille' pour 15-20 ans avec une cible de saturation à 5 ans et 90 % de charge max, en équipant les modules progressivement."
+    },
+    {
+      "question": "Quelle est la durée moyenne de réalisation d'un projet de construction de datacenter depuis les études initiales jusqu'à la mise en service ?",
+      "theme": "06 - Capacités, Coûts & Tendances IA",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Environ 3 ans (36 mois) : T0 à T+1an (Études, choix site, gros œuvre), T+2ans (Équipements), T+3ans (Exploitation)",
+        "Exactement 6 mois clés en main",
+        "10 à 15 ans au minimum",
+        "3 semaines en utilisant des préfabriqués en bois"
+      ],
+      "answer": 0,
+      "explanation": "Le planning type présente une trajectoire sur 3 ans : 12 mois pour le choix du site, études et autorisations/gros œuvre, 12 à 18 mois pour le second œuvre/équipements et la recette, puis la mise en exploitation."
+    },
+    {
+      "question": "Comment l'essor de l'IA générative et des serveurs GPU redéfinit-il la conception des datacenters actuels (Tendances 2026) ?",
+      "theme": "06 - Capacités, Coûts & Tendances IA",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Une explosion de la densité par baie : de 40 à 130 kW par rack GPU (contre 5 à 10 kW pour un rack traditionnel)",
+        "L'adoption massive et obligatoire du refroidissement liquide (Direct-to-chip, immersion)",
+        "Une forte pression sur la ressource en eau, les raccordements électriques et le foncier",
+        "L'abandon total des connexions réseau fibre optique au profit du Wi-Fi 7"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "L'IA transforme l'infrastructure : les racks GPU grimpent jusqu'à 130 kW/baie, rendant l'aircooling obsolète au profit du Liquid Cooling (direct-to-chip ou immersion) et créant des tensions énergétiques et hydriques majeures."
+    },
+    {
+      "question": "Quelle est la contribution estimée des datacenters à l'empreinte carbone mondiale selon les chiffres Gartner cités dans le cours ?",
+      "theme": "06 - Capacités, Coûts & Tendances IA",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Environ 2 % de l'empreinte carbone mondiale",
+        "Plus de 50 % de l'empreinte carbone mondiale",
+        "Moins de 0,001 % de l'empreinte carbone mondiale",
+        "Les datacenters ont une empreinte carbone strictement nulle"
+      ],
+      "answer": 0,
+      "explanation": "Gartner évalue l'empreinte carbone des datacenters à environ 2 % des émissions mondiales de CO2, un chiffre en forte attention face à la hausse des coûts de l'électricité (+50 % en France entre 2012 et 2020)."
+    },
+    {
+      "question": "Quels sont les avantages d'une infrastructure modulaire de datacenter ('Build larger, equip progressively') ?",
+      "theme": "06 - Capacités, Coûts & Tendances IA",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Différer les investissements en capital (CapEx) au rythme de la croissance réelle du besoin",
+        "Adapter les équipements techniques de refroidissement et d'électricité aux innovations futures lors des tranches ultérieures",
+        "Éviter les coûts d'exploitation et de gaspillage d'énergie liés au fonctionnement de salles à moitié vides",
+        "Garantir l'absence totale de besoin en climatisation"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "L'approche modulaire consiste à construire l'enveloppe globale puis à équiper les salles sous forme de tranches fonctionnelles, étalant les investissements et optimisant le rendement énergétique."
+    },
+    {
+      "question": "Quels sont les trois critères clés de sélection d'un site d'implantation pour un nouveau datacenter ?",
+      "theme": "01 - Introduction, Rôle & Enjeux",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Proximité et double adduction aux réseaux de transport d'énergie électrique à forte puissance",
+        "Présence de multiples liaisons télécoms d'opérateurs variés (PoP fibre optique)",
+        "Absence de risques naturels/technologiques majeurs et disponibilité foncière",
+        "Proximité immédiate d'un aéroport international avec piste d'atterrissage sur le toit"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "L'implantation d'un datacenter exige un triptyque foncier/énergie/télécom : capacité de raccordement électrique massif, diversité des adductions optiques et sécurité environnementale."
+    },
+    {
+      "question": "Quelle est l'équivalence moyenne en puissance électrique pour un datacenter hébergeant environ 4000 serveurs ?",
+      "theme": "06 - Capacités, Coûts & Tendances IA",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Environ 4 à 5 MW de puissance",
+        "Environ 100 kW de puissance",
+        "Plus de 500 MW de puissance",
+        "Exactement 10 kW"
+      ],
+      "answer": 0,
+      "explanation": "Le cours indique qu'un centre de données classique hébergeant environ 4000 serveurs représente un appel de puissance globale de l'ordre de 4 à 5 Mégawatts."
+    },
+    {
+      "question": "Quel est le risque principal associé à une hygrométrie trop faible dans une salle informatique ?",
+      "theme": "04 - Climatisation & Thermique",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "L'accumulation de charges d'électricité statique risquant de détruire les composants électroniques",
+        "La condensation d'eau sur les processeurs",
+        "La corrosion prématurée des baies métalliques",
+        "L'augmentation de la résistance des câbles en cuivre"
+      ],
+      "answer": 0,
+      "explanation": "Lorsque l'air est trop sec (hygrométrie trop faible), le risque de décharges électrostatiques (ESD) augmente considérablement, ce qui peut griller les puces et cartes mères."
+    },
+    {
+      "question": "Pourquoi les climatiseurs de salle IT sont-ils équipés d'obstrueurs (blanking panels / caches frontaux) dans les espaces vides des baies ?",
+      "theme": "04 - Climatisation & Thermique",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Éviter le ré-encerclement et le court-circuit aéraulique (l'air chaud repassant directement vers la face avant sans refroidir les serveurs)",
+        "Améliorer l'esthétique de la salle pour les visites clients",
+        "Réduire le poids total de la baie sur le faux plancher",
+        "Emprisonner l'air chaud à l'intérieur du serveur"
+      ],
+      "answer": 0,
+      "explanation": "Les plaques d'obturation (blanking panels) bouchent les U inoccupés pour forcer l'air froid à traverser les serveurs actifs et empêcher l'air chaud de boucler vers l'allée froide."
+    },
+    {
+      "question": "Dans un schéma d'allées chaudes / allées froides (Hot Aisle / Cold Aisle), comment les baies doivent-elles être disposées ?",
+      "theme": "02 - Urbanisation & Architecture Physiques",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Face-à-face (les avant des baies se font face sur l'allée froide) et dos-à-dos (les arrières expulsent l'air chaud dans l'allée chaude)",
+        "Toutes orientées dans le même sens en file indienne",
+        "Orientées en cercle vers le centre de la pièce",
+        "En diagonale à 45° par rapport aux murs"
+      ],
+      "answer": 0,
+      "explanation": "L'urbanisation en couloirs chaud/froid dispose les baies face-à-face (aspiration d'air froid depuis l'allée froide) et dos-à-dos (rejet de l'air chaud vers l'allée chaude et les reprises de climatisation)."
+    },
+    {
+      "question": "En cas de travaux de réhabilitation d'un datacenter existant, quels sont les inconvénients majeurs soulignés dans le cours ?",
+      "theme": "06 - Capacités, Coûts & Tendances IA",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Problématique complexe de la continuité de service pendant le chantier (maintien de la production)",
+        "Risque opérationnel très élevé d'interruption accidentelle de service",
+        "Évolutivité future généralement limitée après réhabilitation",
+        "Interdiction légale de réhabiliter un bâtiment industriel"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Réhabiliter un site en production est délicat : maintenir le MCO des serveurs pendant les travaux génère un haut risque opérationnel et débouche souvent sur une évolutivité bridée."
+    },
+    {
+      "question": "Quel est le rôle de la GTC / GTB (Gestion Technique Centralisée / Bâtiment) dans un datacenter ?",
+      "theme": "02 - Urbanisation & Architecture Physiques",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Superviser en temps réel l'ensemble des équipements techniques du bâtiment (alarmes, températures, hygrométrie, état des onduleurs et disjoncteurs)",
+        "Gérer automatiquement la paie des techniciens du site",
+        "Générer des lignes de code de bases de données pour les applications métiers",
+        "Administrer les comptes utilisateurs Active Directory de l'entreprise"
+      ],
+      "answer": 0,
+      "explanation": "La GTC/GTB est le système informatique de supervision d'infrastructure physique (DCIM/GTB) qui remonte en continu l'état des chaînes électriques, de la climatisation, des détections incendie et des accès."
+    },
+    {
+      "question": "Quelle est l'obligation stricte du Tier I en matière d'arrêts planifiés pour maintenance du datacenter ?",
+      "theme": "05 - Classification Tier & Sécurité",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Au moins un arrêt planifié complet du SI par an pour effectuer la maintenance des équipements non redondés",
+        "Aucun arrêt n'est jamais nécessaire en Tier I",
+        "Un arrêt planifié toutes les semaines",
+        "Seulement un arrêt tous les 10 ans"
+      ],
+      "answer": 0,
+      "explanation": "N'ayant aucune redondance d'équipement ni chaîne secours, le Tier I nécessite au minimum un arrêt total annuel du SI pour procéder à la révision des organes électriques et frigorifiques."
+    },
+    {
+      "question": "En cas de survenance d'une panne ou d'un incident en Tier II, quel est l'impact direct sur le système d'information ?",
+      "theme": "05 - Classification Tier & Sécurité",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Toute défaillance sur un équipement non redondé ou sur la chaîne unique provoque l'arrêt du SI",
+        "Aucun impact car la chaîne est totalement auto-cicatrisante",
+        "Seules les imprimantes de la société s'arrêtent",
+        "L'incident bascule automatiquement la charge sur un second datacenter virtuel hébergé en Tier IV"
+      ],
+      "answer": 0,
+      "explanation": "Le Tier II introduit des redondances N+1 sur certains composants (ex: onduleurs), mais conserve une chaîne de distribution unique : toute défaillance de la distribution entraîne une interruption du SI."
+    },
+    {
+      "question": "Qu'implique la notion de 'Maintenance Concurrente' présente à partir du niveau Tier III ?",
+      "theme": "05 - Classification Tier & Sécurité",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "La capacité d'effectuer des travaux de maintenance ou de remplacement sur n'importe quel composant de la chaîne sans interrompre l'alimentation du SI",
+        "L'obligation de faire concourir plusieurs prestataires de maintenance aux enchères",
+        "La maintenance simultanée de tous les serveurs virtuels par l'hyperviseur",
+        "La possibilité de couper le courant 2 heures par jour pendant la maintenance"
+      ],
+      "answer": 0,
+      "explanation": "La 'concurrent maintainability' du Tier III permet d'isoler et maintenir n'importe quel maillon de la chaîne technique (grâce à la voie passive) sans couper l'alimentation des équipements IT."
+    },
+    {
+      "question": "Quelle est la caractéristique spécifique d'un système de refroidissement par immersion (Immersion Cooling) utilisé pour les très hautes densités IA ?",
+      "theme": "06 - Capacités, Coûts & Tendances IA",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Les cartes mères et processeurs GPU sont directement immergés dans un fluide diélectrique non conducteur de l'électricité",
+        "Les baies sont plongées dans des bassins d'eau de mer salée",
+        "Les serveurs sont arrosés par un jet de liquide de refroidissement classique",
+        "Le système utilise de l'azote liquide à -196 °C sous pression"
+      ],
+      "answer": 0,
+      "explanation": "L'immersion cooling plonge l'électronique nue dans des bacs remplis de fluide diélectrique caloporteur, offrant un transfert thermique inégalé indispensable pour les supercalculateurs et clusters GPU de plus de 100 kW/rack."
+    }
+  ]
+}

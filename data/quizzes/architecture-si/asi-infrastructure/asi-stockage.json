@@ -1,0 +1,468 @@
+{
+  "metadata": {
+    "id": "asi-stockage",
+    "module": "Stockage",
+    "subjectId": "architecture-si",
+    "chapterId": "asi-infrastructure"
+  },
+  "questions": [
+    {
+      "question": "Quels sont les 3 niveaux (ou tiers) fondamentaux de la vue macroscopique de l'architecture du stockage ?",
+      "theme": "01 - Introduction & Concepts Fondamentaux",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Niveau 1 : Données temps réel (Primaire), Niveau 2 : Données actualisées périodiquement (Sauvegarde), Niveau 3 : Données rarement utilisées (Archivage)",
+        "Niveau 1 : Cloud public, Niveau 2 : Cloud privé, Niveau 3 : Disques durs locaux",
+        "Niveau 1 : Stockage Fichier, Niveau 2 : Stockage Bloc, Niveau 3 : Stockage Objet",
+        "Niveau 1 : RAM, Niveau 2 : SSD, Niveau 3 : Bandes magnétiques"
+      ],
+      "answer": 0,
+      "explanation": "Le cours divise le stockage en 3 niveaux : le Niveau 1 pour le stockage primaire (données vivantes en temps réel), le Niveau 2 pour la sauvegarde (données actualisées périodiquement pour restauration), et le Niveau 3 pour l'archivage (données rarement utilisées conservées à long terme)."
+    },
+    {
+      "question": "Quelle est la différence fondamentale entre la Sauvegarde et l'Archivage selon le cours ?",
+      "theme": "01 - Introduction & Concepts Fondamentaux",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "La sauvegarde conserve des images des données vivantes avec une rétention faible pour permettre la restauration en cas d'accident",
+        "L'archivage conserve les données n'ayant plus d'utilité immédiate sous un format pérenne et fiable, indépendamment des applications sources",
+        "La sauvegarde est destinée à la conservation légale obligatoire sur 10 ans",
+        "L'archivage s'effectue obligatoirement en mode bloc sur du stockage SAN High-End"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "La sauvegarde permet de restaurer rapidement des images récentes de données vivantes (rétention courte), tandis que l'archivage maîtrise le risque informationnel en déplaçant les données pures vers un support pérenne, sécurisé et restituable même si l'application source disparaît."
+    },
+    {
+      "question": "Comment s'appelle l'opération consistant à remettre en production des données archivées lorsqu'un besoin exceptionnel survient ?",
+      "theme": "01 - Introduction & Concepts Fondamentaux",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Réintégration",
+        "Restauration",
+        "Dépilement",
+        "Rechargement à chaud"
+      ],
+      "answer": 0,
+      "explanation": "Le schéma du cours distingue la 'Restauration' (à partir d'une Sauvegarde pour remettre en état le stockage primaire) et la 'Réintégration' (rare, pour faire revenir des données depuis l'Archivage vers les applications)."
+    },
+    {
+      "question": "Quelles sont les caractéristiques principales du stockage DAS (Direct-Attached Storage) ?",
+      "theme": "02 - Grandes Catégories de Stockage",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Attachement direct des disques dans ou sur les serveurs (SATA, SCSI)",
+        "Accès en mode bloc",
+        "Accès natif via le réseau LAN en protocole NFS/SMB",
+        "Réseau Fibre Channel dédié avec commutateurs"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Le DAS consiste à attacher directement des disques internes/externes au serveur (via SATA, SCSI, etc.) avec un accès direct en mode bloc, sans passer par un réseau de stockage dédié."
+    },
+    {
+      "question": "Quels sont les protocoles d'accès prédominants pour un stockage NAS (Network-Attached Storage) ?",
+      "theme": "02 - Grandes Catégories de Stockage",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "NFS et SMB (CIFS)",
+        "Fibre Channel et iSCSI",
+        "SATA et IDE",
+        "S3 REST et SWIFT"
+      ],
+      "answer": 0,
+      "explanation": "Le NAS est un stockage réseau connecté en Ethernet qui offre un accès en mode fichier via les protocoles de partage SMB (environnement Windows) et NFS (environnement Unix/Linux)."
+    },
+    {
+      "question": "Quels sont les principaux protocoles de transport utilisés dans une architecture SAN (Storage Area Network) ?",
+      "theme": "02 - Grandes Catégories de Stockage",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Fibre Channel (FC)",
+        "iSCSI (IP)",
+        "HTTP / REST",
+        "FTP / SFTP"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Le SAN s'appuie sur des réseaux dédiés haute performance utilisant principalement le protocole Fibre Channel (FC) ou le protocole iSCSI (encapsulation des commandes SCSI sur IP)."
+    },
+    {
+      "question": "Quels sont les principaux avantages d'une architecture de stockage SAN par rapport au DAS ?",
+      "theme": "02 - Grandes Catégories de Stockage",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Performances très élevées et accès bloc aléatoire rapide",
+        "Forte évolutivité et administration centralisée à chaud",
+        "Coût matériel très faible (jusqu'à 0,04 € / Go)",
+        "Compatibilité universelle sans matrice d'interopérabilité"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Le SAN apporte des performances élevées, une évolutivité importante, l'administration centralisée à chaud et la mutualisation des ressources, au prix d'investissements matériels et logiciels élevés."
+    },
+    {
+      "question": "Quel est l'ordre de grandeur du coût d'investissement matériel et logiciel pour une infrastructure SAN mentionné dans le cours ?",
+      "theme": "02 - Grandes Catégories de Stockage",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Jusqu'à 15 € / Go",
+        "Jusqu'à 0,70 € / Go",
+        "Jusqu'à 150 € / Go",
+        "Jusqu'à 0,04 € / Go"
+      ],
+      "answer": 0,
+      "explanation": "Le cours indique parmi les inconvénients du SAN des coûts d'investissement matériel et logiciel très élevés pouvant atteindre jusqu'à 15 € par Go."
+    },
+    {
+      "question": "Quelles sont les caractéristiques du stockage Objet (CAS / Cloud REST) ?",
+      "theme": "02 - Grandes Catégories de Stockage",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Stockage de données à distance accessible via des requêtes authentifiées en mode objet / APIs REST",
+        "Initialement prévu pour l'archivage, il réapparaît fortement avec les usages Web et applicatifs modernes",
+        "Accès bloc séquentiel sur liaisons ESCON/FICON",
+        "Nécessite impérativement un réseau Fibre Channel dédié"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Le stockage objet (CAS / Cloud REST) permet de stocker des objets de données avec leurs métadonnées via des API REST synchrones/authentifiées, très prisé pour l'archivage et les applications web."
+    },
+    {
+      "question": "En quoi consiste le 'Thin Provisioning' sur une baie de stockage d'entreprise ?",
+      "theme": "03 - Fonctionnalités Avancées SAN",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "N'écrire physiquement sur les disques que les blocs réellement écrits par le système d'exploitation",
+        "Compresser systématiquement les fichiers bureautiques avant écriture",
+        "Allouer 100% de l'espace disque immédiatement à la création du volume",
+        "Supprimer automatiquement les fichiers en double sur la baie"
+      ],
+      "answer": 0,
+      "explanation": "Le Thin Provisioning (allocation dynamique) évite de réserver physiquement de l'espace non utilisé : seuls les blocs effectivement écrits par l'OS consomment de l'espace physique sur les disques de la baie."
+    },
+    {
+      "question": "Quelle est la définition exacte du 'Snapshot' dans le contexte d'une baie de stockage SAN ?",
+      "theme": "03 - Fonctionnalités Avancées SAN",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Prise d'image instantanée d'un jeu de données ne copiant au départ que les méta-données, avec allocation d'espace pour les blocs modifiés",
+        "Copie physique intégrale bloc à bloc de l'ensemble des données sur une seconde baie",
+        "Transfert synchrone des données vers un ruban magnétique",
+        "Compression de données post-processing exécutée sous forme de batch nocturne"
+      ],
+      "answer": 0,
+      "explanation": "Le Snapshot est un instantané rapide qui ne réplique initialement que la table de pointeurs/méta-données. Un espace complémentaire est ensuite utilisé au fur et à mesure des modifications (Copy-On-Write / Redirect-On-Write)."
+    },
+    {
+      "question": "Quelle condition est nécessaire pour qu'un Snapshot puisse valablement servir de sauvegarde physique selon le cours ?",
+      "theme": "03 - Fonctionnalités Avancées SAN",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Il faut disposer d'une copie physique supplémentaire via un Clone ou une Réplication",
+        "Il faut le convertir en fichier PDF/A",
+        "Il doit être exécuté uniquement sur des disques SSD PCI-E",
+        "Il doit utiliser le protocole SMB3"
+      ],
+      "answer": 0,
+      "explanation": "Le cours précise dans la note sur le Snapshot : 'dans le cas du snap il faut disposer d'une copie physique supplémentaire via clone ou réplication pour pouvoir parler de sauvegarde'."
+    },
+    {
+      "question": "Associez chaque fonctionnalité de baie SAN à sa définition exacte :",
+      "theme": "03 - Fonctionnalités Avancées SAN",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Tiering : création de plusieurs classes/tiers de stockage dans la même baie pour aligner l'infrastructure sur les besoins",
+        "Déduplication : suppression des blocs et/ou fichiers présents en double sur la baie (souvent en post-processing batch)",
+        "Clone : copie totale de données au niveau de la baie permettant d'alimenter un environnement de dev ou réduire le temps d'interruption",
+        "Virtualisation de baies : obligation de remplacer physiquement les anciennes baies par des baies plus volumineuses"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La virtualisation de baies ne consiste PAS à remplacer des baies par des baies plus grosses, mais à placer une appliance sur le chemin des I/O pour administrer de manière centralisée un parc de baies hétérogènes."
+    },
+    {
+      "question": "Comment évolue l'hébergement des systèmes virtualisés (VMware, Hyper-V, KVM) d'après le cours ?",
+      "theme": "04 - Usages et Choix Technologiques",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Traditionnellement sur stockage SAN, ils sont de plus en plus stockés sur NAS en accès NFS",
+        "Ils abandonnent le stockage réseau pour revenir exclusivement au DAS local",
+        "Ils sont obligatoirement hébergés sur des bandes magnétiques LTO",
+        "Ils nécessitent impérativement des baies SSD reliées en eSATA"
+      ],
+      "answer": 0,
+      "explanation": "Le cours indique que si les VMs étaient traditionnellement sur SAN, le support mature du protocole NFS et les progrès des baies NAS permettent d'offrir des niveaux de service comparables au SAN pour un coût inférieur."
+    },
+    {
+      "question": "Pour l'hébergement de bases de données critiques (ex: Oracle), quelle technologie reste historiquement privilégiée ?",
+      "theme": "04 - Usages et Choix Technologiques",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Le stockage SAN pour des raisons de besoin de performance en I/O, bien que des partenariats (ex: Oracle et NetApp) garantissent des perfs équivalentes sur NAS",
+        "Le stockage Objet Cloud S3",
+        "Les bandes magnétiques sous forme de librairie virtuelle",
+        "Le stockage DAS sans carte RAID"
+      ],
+      "answer": 0,
+      "explanation": "En raison des exigences d'I/O et de latence, les bases de données clés sont historiquement sur SAN. Cependant, des alliances éditeurs/constructeurs (ex. Oracle / NetApp) permettent d'obtenir des performances similaires sur NAS."
+    },
+    {
+      "question": "Selon le tableau comparatif du cours, quels sont les temps de latence respectifs des supports de stockage ?",
+      "theme": "05 - Performances, Disques & RAID",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Disque dur SATA : 8 ms",
+        "Disque dur SAS : 2 ms",
+        "Disque SSD SATA : < 1 ms",
+        "Carte Flash PCI-E : < 0,03 ms"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Toutes ces valeurs sont rigoureusement exactes selon le tableau du cours : SATA (8ms), SAS (2ms), SSD SATA (<1ms) et Carte Flash PCI-E (<0,03ms)."
+    },
+    {
+      "question": "Quels sont les nombres d'IOPS (Input/Output Operations Per Second) associés aux différents supports dans le cours ?",
+      "theme": "05 - Performances, Disques & RAID",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Disque dur SATA : ~100 IOPS",
+        "Disque dur SAS : ~150 IOPS",
+        "Disque SSD SATA : ~100 000 IOPS",
+        "Carte Flash PCI-E : 140 000 à 9 608 000 IOPS"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le tableau comparatif du cours indique exactement ces valeurs d'IOPS, illustrant l'écart gigantesque de performance entre disques mécaniques (100-150 IOPS) et technologies Flash/SSD (100k à près de 10M IOPS)."
+    },
+    {
+      "question": "Quel est le prix au Go indicatif mentionné dans le tableau comparatif pour un disque dur SATA vs une carte Flash PCI-E ?",
+      "theme": "05 - Performances, Disques & RAID",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "SATA : 0,04 € / Go | Flash PCI-E : 10 € / Go",
+        "SATA : 0,70 € / Go | Flash PCI-E : 0,70 € / Go",
+        "SATA : 2,00 € / Go | Flash PCI-E : 15 € / Go",
+        "SATA : 0,01 € / Go | Flash PCI-E : 100 € / Go"
+      ],
+      "answer": 0,
+      "explanation": "D'après le tableau du cours : Disque SATA = 0,04€/Go, Disque SAS = 0,70€/Go, SSD SATA = 0,70€/Go, Carte Flash PCI-E = 10€/Go."
+    },
+    {
+      "question": "Comment s'organisent les classes de stockage (Nearline, Fast Class, SSD) selon les configurations RAID et le compromis Coût/Performance ?",
+      "theme": "05 - Performances, Disques & RAID",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Nearline utilise des disques SATA/NL avec du RAID 6 ou RAID 5 ; Fast Class utilise des disques SAS ; SSD offre les plus hautes perfs avec du RAID 5, RAID 6 ou RAID 1",
+        "Nearline n'utilise aucun RAID pour réduire les coûts au maximum",
+        "Fast Class est composé exclusivement de rubans magnétiques virtuels",
+        "Le RAID 0 est la seule configuration autorisée pour la classe SSD"
+      ],
+      "answer": 0,
+      "explanation": "Le graphique 'Le niveau de RAID influe sur le couple prix / performance' classe les 3 familles : Nearline (capacitif), Fast Class (SAS équilibré) et SSD (haute performance), chacune déclinée en RAID 6 (14+2, 4+2), RAID 5 (8+1, 3+1, 2+1) et RAID 1."
+    },
+    {
+      "question": "Que signifient les métriques 'PDMA' et 'DIMA' utilisées dans la construction des offres de stockage ?",
+      "theme": "06 - Offres de Service & SLAs",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "PDMA = Perte de Données Maximale Admissible (~RPO) | DIMA = Durée d'Interruption Maximale Admissible (~RTO)",
+        "PDMA = Plan de Disponibilité Matérielle Avancée | DIMA = Dispositif d'Incrémentation de Mémoire Appliquée",
+        "PDMA = Période de Maintenance Annuelle | DIMA = Débit d'Impulsion Maximale Autorisé",
+        "PDMA = Protocol Data Mode Access | DIMA = Direct Interface Memory Allocation"
+      ],
+      "answer": 0,
+      "explanation": "Dans le cadre d'un incident majeur : PDMA correspond à la Perte de Données Maximale Admissible (équivalent du RPO) et DIMA à la Durée d'Interruption Maximale Admissible (équivalent du RTO)."
+    },
+    {
+      "question": "Quelles sont les cibles PDMA et DIMA définies dans le cours pour les 'Données Critiques' (ex: Messagerie, VMs critiques, Prod) ?",
+      "theme": "06 - Offres de Service & SLAs",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "PDMA = 0 (aucune perte autorisée) | DIMA < 2 heures",
+        "PDMA < 24 heures | DIMA < 48 heures",
+        "PDMA < 1 heure | DIMA < 12 heures",
+        "PDMA = 0 | DIMA = 0 minute (instantané sans aucun délai)"
+      ],
+      "answer": 0,
+      "explanation": "Pour les données critiques (Messagerie, VMs critiques, Données de production clés), l'exigence est une perte de données nulle (PDMA = 0) et une reprise en moins de 2h (DIMA < 2h)."
+    },
+    {
+      "question": "Quelles infrastructures techniques sous-tendent respectivement les offres 'Or', 'Argent' et 'Bronze' ?",
+      "theme": "06 - Offres de Service & SLAs",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Offre 'Or' : SAN High-End avec réplication synchrone (pour données très critiques)",
+        "Offre 'Argent' : SAN Mid-Range avec réplication synchrone/asynchrone optionnelle",
+        "Offre 'Bronze' : Tête NAS sur SAN Mid-Range avec réplication asynchrone (pour bureautique et partages)",
+        "Offre 'Or' : Stockage local sur clé USB sécurisée"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le cours structure l'offre ainsi : Offre Or sur SAN High-End (Réplication synchrone), Offre Argent sur SAN Mid-Range (Secouru ou Non Secouru), et Offre Bronze s'appuyant sur une Tête NAS connectée au SAN Mid-Range."
+    },
+    {
+      "question": "Quels sont les avantages apportés par une couche de virtualisation de baies (ex: IBM SVC - SAN Volume Controller) ?",
+      "theme": "07 - Virtualisation de Baies & Cloud",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Banalisation du stockage physique et point unique de management pour baies hétérogènes",
+        "Ajout de fonctionnalités avancées (compression, déduplication, cache tiering) à des baies physiques qui en sont dépourvues",
+        "Facilitation des migrations de données et décommissionnement de baies obsolètes sans interruption",
+        "Suppression totale du besoin en électricité (kVA) dans le Data Center"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La virtualisation de baies permet de gérer un parc hétérogène de manière unifiée, d'injecter des services logiciels (cache, déduplication) sur d'anciennes baies et de migrer à chaud. En revanche, elle ajoute une brique physique supplémentaire consommant des kVA."
+    },
+    {
+      "question": "Quels sont les inconvénients ou contraintes d'une solution de virtualisation de baies selon le cours ?",
+      "theme": "07 - Virtualisation de Baies & Cloud",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Ajout d'un équipement physique supplémentaire dans le Data Center (consommation électrique / kVA en plus)",
+        "Complexification de la chaîne de liaison d'I/O ayant un impact sur le maintien en conditions opérationnelles (MCO)",
+        "Complexification de la matrice de compatibilité lors des mises à niveau (upgrades) de firmwares",
+        "Incapacité totale à gérer les volumes de plus de 10 Go"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La virtualisation inter-baies ajoute un nœud dans la chaîne I/O, ce qui exige une matrice de compatibilité firmware stricte et consomme des ressources physiques/électriques supplémentaires dans le Data Center."
+    },
+    {
+      "question": "Hormis l'archivage, quels sont les 2 principaux modes d'utilisation du stockage Cloud présentés dans le cours ?",
+      "theme": "07 - Virtualisation de Baies & Cloud",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Stockage primaire : déporter les données les moins utilisées via des appliances Cloud pour libérer de l'espace on-premise",
+        "DRaaS (Disaster Recovery As A Service) : débordement de stockage et d'infrastructure lors d'un plan de secours",
+        "Remplacement physique des processeurs des serveurs locaux",
+        "Hébergement exclusif du BIOS des serveurs x86"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Le cours identifie 2 usages majeurs du Cloud hors archivage : le délestage de stockage primaire (données froides déplacées via appliances) et le DRaaS (débordement de secours avec pile compute/réseau/stockage)."
+    },
+    {
+      "question": "Qu'appelle-t-on les 'Next Generation File Systems' (ex: HDFS) et quelle est leur particularité ?",
+      "theme": "08 - SDS & Tendances Futures",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Poussés par les usages Big Data, ils permettent d'utiliser du matériel stockage très low-cost (serveurs avec disques DAS)",
+        "L'intelligence (sécurisation, réplication, tolérance aux pannes) est gérée par le logiciel/FileSystem au lieu de la baie matérielle",
+        "Ils fonctionnent selon une architecture 'scale-out' répartie sur réseau LAN sans nécessiter de SAN",
+        "Ils imposent l'achat de baies SAN très coûteuses à base de cartes Flash PCI-E"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les systèmes de fichiers nouvelle génération (ex: HDFS) déplacent l'intelligence du matériel vers le logiciel. Répandus en Big Data et hyperconvergence (Nutanix), ils s'appuient sur des nœuds génériques (DAS) en cluster scale-out sur réseau LAN."
+    },
+    {
+      "question": "Dans une architecture HDFS (Hadoop Distributed File System), quels sont les deux composants principaux représentés dans le schéma du cours ?",
+      "theme": "08 - SDS & Tendances Futures",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Le NameNode (gestion des métadonnées) et les DataNodes (stockage des blocs de données répartis sur plusieurs racks)",
+        "Le MasterNode et les SlaveTapeUnits",
+        "Le ControlPlane et le FibreChannelSwitch",
+        "Le VolumeManager et le SANController"
+      ],
+      "answer": 0,
+      "explanation": "Le schéma d'architecture HDFS montre le NameNode (qui traite les opérations de métadonnées avec le client) et les DataNodes (qui reçoivent et répliquent les blocs de données entre différents Racks)."
+    },
+    {
+      "question": "Quels sont les principes clés de la vision 'Software-Defined Storage' (SDS) ?",
+      "theme": "09 - Synthèse & SDS",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Séparation du plan de contrôle (Control Plane) et du plan de données (Data Plane)",
+        "Abstraction des ressources physiques sous forme de pools de stockage virtuels",
+        "Gestion automatisée et proactive : découverte d'infra, équilibrage dynamique des charges et Tiering automatisé (ILM)",
+        "Liaison définitive irréversible entre une donnée et un équipement physique spécifique"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le SDS casse le lien rigide entre la donnée et le matériel physique. Le contrôleur logiciel virtualise les ressources en pools, gère l'ILM (Information Lifecycle Management) et rééquilibre dynamiquement les I/O selon la charge."
+    },
+    {
+      "question": "Facteur de croissance globale : Selon le cours, par quel facteur le volume mondial de données a-t-il augmenté entre 2015 et 2020 ?",
+      "theme": "08 - SDS & Tendances Futures",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Facteur 7 (passant de 7,3 ZB à 44 ZB)",
+        "Facteur 2 (passant de 10 ZB à 20 ZB)",
+        "Facteur 100 (passant de 1 ZB à 100 ZB)",
+        "Facteur 1,5 (passant de 30 ZB à 45 ZB)"
+      ],
+      "answer": 0,
+      "explanation": "Le cours indique explicitement dans le slide 'Demain le Software Defined Storage' : 'Entre 2015 et 2020 les volumes de données vont croître par un facteur 7 en passant de 7,3 ZB à 44 ZB'."
+    }
+  ]
+}

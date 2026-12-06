@@ -60,7 +60,7 @@ Le champ `level` est obligatoire et accepte `essentiel`, `approfondi` ou `ultra-
 
 Les propriétés supplémentaires au niveau du questionnaire ou d’une question sont rejetées.
 
-Pour ajouter un quiz intégré, placez son fichier dans `data/quizzes/<subjectId>/<chapterId>/<quizId>.json`, ajoutez ou complétez le chapitre dans `data/catalogue.json`, puis ajoutez-y une référence comprenant `id`, `module` et `file`. Les identifiants sont maintenus indépendamment des noms affichés. Le chemin doit refléter les IDs de la matière, du chapitre et du quiz, par exemple `./quizzes/architecture-si/asi-demo-fondamentaux/asi-demo-principes.json`.
+Pour ajouter un quiz intégré, placez son fichier dans `data/quizzes/<subjectId>/<chapterId>/<quizId>.json`, ajoutez ou complétez le chapitre dans `data/catalogue.json`, puis ajoutez-y une référence comprenant `id`, `module` et `file`. Les identifiants sont maintenus indépendamment des noms affichés. Le chemin doit refléter les IDs de la matière, du chapitre et du quiz, par exemple `./quizzes/architecture-si/asi-infrastructure/asi-virtualisation.json`.
 
 ## Lancer localement
 
