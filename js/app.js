@@ -22,6 +22,55 @@ import {
 } from './state.js';
 import { renderApp } from './views.js';
 
+const themeToggle = document.querySelector('#theme-toggle');
+const themeLabel = themeToggle?.querySelector('[data-theme-label]');
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+const themeStorageKey = 'quizify-theme';
+let themePreference = null;
+
+try {
+  const storedTheme = localStorage.getItem(themeStorageKey);
+  if (storedTheme === 'light' || storedTheme === 'dark') {
+    themePreference = storedTheme;
+  }
+} catch (error) {
+  console.warn('La préférence de thème enregistrée ne peut pas être lue.', error);
+}
+
+function activeTheme() {
+  return themePreference || (systemTheme.matches ? 'dark' : 'light');
+}
+
+function updateThemeControl() {
+  const isDark = activeTheme() === 'dark';
+  themeToggle.dataset.currentTheme = isDark ? 'dark' : 'light';
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+  themeLabel.textContent = isDark ? 'Mode sombre' : 'Mode clair';
+  themeColor?.setAttribute('content', isDark ? '#141821' : '#f5f7fb');
+}
+
+if (themePreference) {
+  document.documentElement.dataset.theme = themePreference;
+}
+
+updateThemeControl();
+systemTheme.addEventListener('change', () => {
+  if (!themePreference) updateThemeControl();
+});
+
+themeToggle.addEventListener('click', () => {
+  themePreference = activeTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = themePreference;
+  updateThemeControl();
+
+  try {
+    localStorage.setItem(themeStorageKey, themePreference);
+  } catch (error) {
+    console.warn('La préférence de thème ne peut pas être enregistrée.', error);
+  }
+});
+
 const app = document.querySelector('#app');
 if (!app) throw new Error('L’élément racine de l’application est introuvable.');
 
