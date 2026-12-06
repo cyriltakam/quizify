@@ -5,6 +5,17 @@
       "name": "Architecture des SI",
       "chapters": [
         {
+          "id": "asi-virtualisation",
+          "name": "Exemple — Virtualisation",
+          "quizzes": [
+            {
+              "id": "asi-demo-virtualisation",
+              "module": "Démo — Virtualisation",
+              "file": "./quizzes/architecture-si/asi-virtualisation/asi-demo-virtualisation.json"
+            }
+          ]
+        },
+        {
           "id": "asi-demo-fondamentaux",
           "name": "Exemple — Fondamentaux de l’architecture SI",
           "quizzes": [

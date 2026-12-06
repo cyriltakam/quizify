@@ -1,0 +1,892 @@
+{
+  "metadata": {
+    "id": "asi-demo-virtualisation",
+    "module": "Démo — Virtualisation",
+    "subjectId": "architecture-si",
+    "chapterId": "asi-virtualisation"
+  },
+  "questions": [
+    {
+      "question": "Comment le cours définit-il la virtualisation serveur ?",
+      "theme": "Introduction & Concepts clés",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "La consolidation d'un ensemble de serveurs sur un unique serveur hôte via des mécanismes d'isolation logique partageant les ressources physiques",
+        "Le remplacement complet des serveurs physiques par des routeurs virtuels de niveau 3",
+        "L'overclocking logiciel des processeurs pour augmenter la fréquence du serveur physique"
+      ],
+      "answer": 0,
+      "explanation": "Le cours définit la virtualisation comme la consolidation de serveurs sur une machine hôte physique partageant ses ressources (CPU, RAM, disque, réseau) via une isolation logique [2]."
+    },
+    {
+      "question": "Quelles ressources physiques du serveur hôte sont partagées entre les serveurs virtuels ?",
+      "theme": "Introduction & Concepts clés",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Processeur (CPU)",
+        "Mémoire vive (RAM)",
+        "Espace disque",
+        "Connectivité réseau"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "L'hyperviseur partage l'ensemble des 4 ressources clés de la machine hôte : CPU, RAM, disque et réseau [2]."
+    },
+    {
+      "question": "Dans le cas particulier de mutualisation présenté, de quoi dispose chaque serveur virtuel ?",
+      "theme": "Introduction & Concepts clés",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "De ses propres disques virtuels indépendants",
+        "De sa propre connectivité réseau virtuelle",
+        "De son propre socle de système d'exploitation (Guest OS)",
+        "D'une alimentation électrique dédiée raccordée au rack"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Chaque serveur virtuel émule un équipement complet avec son OS propre, sa carte réseau virtuelle et ses disques virtuels sur un châssis partagé [2]."
+    },
+    {
+      "question": "Quel composant logiciel est qualifié de 'composant essentiel' de la virtualisation d'infrastructure ?",
+      "theme": "Introduction & Concepts clés",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "L'hyperviseur",
+        "Le contrôleur de domaine Active Directory",
+        "Le commutateur SAN physique"
+      ],
+      "answer": 0,
+      "explanation": "L'hyperviseur est le composant central responsable de la virtualisation des ressources, de l'ordonnancement et de l'isolement des VM [3]."
+    },
+    {
+      "question": "Quelles sont les 3 responsabilités fondamentales de l'hyperviseur selon le cours ?",
+      "theme": "Introduction & Concepts clés",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Virtualisation des ressources matérielles",
+        "Ordonnancement des serveurs virtuels",
+        "Garantie de l'isolement étanche entre les machines virtuelles",
+        "Nettoyage automatique du registre Windows"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le cours liste explicitement ces 3 rôles de l'hyperviseur : virtualiser les ressources, ordonnancer les VM et garantir l'isolation [3]."
+    },
+    {
+      "question": "Quelle est la transparence offerte par la couche de virtualisation vis-à-vis des applications ?",
+      "theme": "Introduction & Concepts clés",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Une transparence presque totale aux applications",
+        "Aucune transparence : les applications doivent être réécrites entièrement",
+        "Une transparence limitée aux seuls serveurs web Apache"
+      ],
+      "answer": 0,
+      "explanation": "La virtualisation offre une transparence presque totale aux applications, qui s'exécutent dans la VM comme sur un serveur physique [3]."
+    },
+    {
+      "question": "Quelle est la différence majeure entre une VM et un conteneur concernant le système d'exploitation ?",
+      "theme": "Introduction & Concepts clés",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Les VM possèdent leurs propres systèmes d'exploitation (Guest OS), tandis que les conteneurs partagent un même environnement OS hôte",
+        "Les conteneurs intègrent un Guest OS lourd contrairement aux VM",
+        "Les VM ne permettent pas d'exécuter Linux"
+      ],
+      "answer": 0,
+      "explanation": "Chaque VM s'exécute avec son propre Guest OS, alors que les conteneurs partagent le même noyau OS hôte via un moteur comme Docker Engine [3, 4]."
+    },
+    {
+      "question": "Pourquoi la conteneurisation est-elle décrite comme déposant une 'empreinte faible sur l'infrastructure' ?",
+      "theme": "Introduction & Concepts clés",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Parce qu'elle partage l'OS hôte et ses bibliothèques/binaires sans surcoût de démarrage d'OS complets",
+        "Parce qu'elle désactive le processeur physique lorsque l'application est inactive",
+        "Parce qu'elle remplace les disques durs par de la mémoire RAM non volatile"
+      ],
+      "answer": 0,
+      "explanation": "En partageant le noyau et les librairies du Host OS, les conteneurs évitent d'exécuter un OS complet par application, réduisant fortement l'empreinte [4]."
+    },
+    {
+      "question": "Quelle est la relation entre conteneurisation et virtualisation soulignée dans le cours ?",
+      "theme": "Introduction & Concepts clés",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Le conteneur est un composant standardisé non incompatible avec la virtualisation et n'a pas vocation à la remplacer",
+        "La conteneurisation remplace définitivement et totalement la virtualisation serveur",
+        "La conteneurisation nécessite obligatoirement l'arrêt des hyperviseurs"
+      ],
+      "answer": 0,
+      "explanation": "Le cours précise qu'un conteneur est un composant d'infrastructure standardisé complémentaire qui ne remplace pas la virtualisation [4]."
+    },
+    {
+      "question": "Quel niveau d'isolation est le plus fort entre la virtualisation et la conteneurisation ?",
+      "theme": "Introduction & Concepts clés",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "La virtualisation par machine virtuelle",
+        "La conteneurisation par Docker",
+        "Les deux sont strictement équivalentes"
+      ],
+      "answer": 0,
+      "explanation": "L'isolement est plus fort sur une machine virtuelle car elle s'exécute dans son propre système d'exploitation invité cloisonné [3, 4]."
+    },
+    {
+      "question": "Quel composant logiciel orchestre l'exécution des conteneurs au-dessus du Host OS ?",
+      "theme": "Introduction & Concepts clés",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Le moteur de conteneurisation (ex: Docker Engine)",
+        "L'hyperviseur ESXi bare-metal",
+        "Le contrôleur SAN Fibre Channel"
+      ],
+      "answer": 0,
+      "explanation": "Les conteneurs s'appuient sur un moteur de conteneurisation comme Docker Engine installé sur le système d'exploitation hôte [4]."
+    },
+    {
+      "question": "En quoi consiste l'encapsulation d'une machine virtuelle ?",
+      "theme": "Introduction & Concepts clés",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "La consolidation de l'état complet de la VM (définition matérielle, OS, applications et données) sous forme d'un simple jeu de fichiers",
+        "Le placement physique de la carte mère dans une enveloppe en aluminium",
+        "Le chiffrement réseau systématique des trames Ethernet"
+      ],
+      "answer": 0,
+      "explanation": "L'encapsulation permet de représenter un serveur complet par un ensemble de fichiers (ex: fichiers de config et fichiers de disque virtuel) [2]."
+    },
+    {
+      "question": "Dans le schéma d'architecture typique de datacenter virtualisé, comment est structurée l'interconnexion réseau entre les salles (Room A et Room B) ?",
+      "theme": "Architecture typique Datacenter",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Par un backbone réseau Ethernet de niveau 2 (L2 Network backbone) reliant les commutateurs Ethernet des deux salles",
+        "Par des câbles coaxiaux reliés directement à chaque VM",
+        "Par un réseau satellite interne"
+      ],
+      "answer": 0,
+      "explanation": "L'architecture relie les commutateurs Ethernet de Room A et Room B à travers une dorsale réseau de Niveau 2 (L2 Network backbone) [5]."
+    },
+    {
+      "question": "Comment le stockage centralisé est-il connecté aux serveurs hôtes dans l'architecture typique ?",
+      "theme": "Architecture typique Datacenter",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Via des commutateurs SAN (SAN switches) reliés à un SAN backbone et raccordés aux baies de stockage (Storage arrays)",
+        "Par des câbles USB 3.0 reliant chaque serveur",
+        "Par des cartes mémoire SD insérées dans chaque processeur"
+      ],
+      "answer": 0,
+      "explanation": "Les hôtes physiques communiquent avec les LUNs des baies de stockage (Storage arrays) via des SAN switches et un SAN backbone [5]."
+    },
+    {
+      "question": "Que représente le terme 'LUN' dans l'architecture de stockage mutualisée du cours ?",
+      "theme": "Architecture typique Datacenter",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Logical Unit Number : un volume de stockage logique découpé et présenté par la baie de stockage",
+        "Local User Network : le VLAN de gestion des administrateurs",
+        "Light Utility Node : un processeur d'appoint"
+      ],
+      "answer": 0,
+      "explanation": "Un LUN est une unité logique de stockage configurée sur la baie SAN et présentée aux serveurs hyperviseurs comme un disque brut [5]."
+    },
+    {
+      "question": "Quels sont les composants clés représentés dans le schéma de stockage SAN du cours ?",
+      "theme": "Architecture typique Datacenter",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Storage array (Baie de stockage)",
+        "LUN",
+        "SAN ports & SAN Zones",
+        "SAN switch & SAN backbone"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le schéma d'architecture montre les baies de stockage, les LUNs, les ports SAN, le zonage SAN, les switchs et le backbone SAN [5]."
+    },
+    {
+      "question": "Pourquoi la redondance entre deux salles physiques (Room A et Room B) est-elle mise en place dans l'architecture datacenter ?",
+      "theme": "Architecture typique Datacenter",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Pour assurer la haute disponibilité en cas d'incident sur une salle physique",
+        "Pour permettre l'extension des VLANs de niveau 2 entre les deux sites",
+        "Pour offrir un stockage partagé/répliqué sur deux baies distantes",
+        "Pour doubler artificiellement la vitesse des processeurs Intel"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "L'architecture bi-site (Room A / Room B) sécurise l'infrastructure en répartissant les nœuds de calcul, le réseau L2 et le stockage SAN [5]."
+    },
+    {
+      "question": "Comment les cartes réseau virtuelles (vNIC) des VM interagissent-elles avec les cartes physiques de l'hôte ?",
+      "theme": "Architecture typique Datacenter",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "À travers des commutateurs virtuels (vSwitches / DVS) configurés dans l'hyperviseur et raccordés aux cartes physiques (pNICs)",
+        "En exigeant un câble réseau physique dédié pour chaque VM",
+        "En désactivant le protocole IP au niveau de l'hôte"
+      ],
+      "answer": 0,
+      "explanation": "L'hyperviseur crée des commutateurs virtuels (vSwitches ou Distributed Virtual Switches) qui font la jonction entre vNICs et pNICs [5, 6]."
+    },
+    {
+      "question": "Quelle condition technique sur le stockage est obligatoire pour exécuter des migrations vMotion entre hôtes ?",
+      "theme": "Architecture typique Datacenter",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Les fichiers de la VM doivent être situés sur un stockage partagé (SAN/NAS) accessible simultanément par les hôtes source et cible",
+        "Les fichiers doivent être stockés sur un disque SSD local non partagé",
+        "Les fichiers doivent être gravés sur un support optique temporaire"
+      ],
+      "answer": 0,
+      "explanation": "Un stockage partagé accessible par l'ensemble des hyperviseurs du cluster est indispensable pour migrer le calcul sans déplacer le disque [5, 7]."
+    },
+    {
+      "question": "Quel éditeur est qualifié dans le cours d' 'acteur historique et leader incontesté du marché' ?",
+      "theme": "Solutions du marché & Hyperviseurs",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "VMware (avec ESX / vSphere)",
+        "Microsoft (avec Hyper-V)",
+        "Red Hat (avec KVM)"
+      ],
+      "answer": 0,
+      "explanation": "VMware est présenté comme l'acteur historique et leader incontesté sur la virtualisation x86 [5, 6]."
+    },
+    {
+      "question": "Quelle est l'origine de VMware rappelée dans le cours ?",
+      "theme": "Solutions du marché & Hyperviseurs",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Acteur initial de la virtualisation serveur x86 venant du monde du poste de travail",
+        "Premiers déploiements en production dès 2002",
+        "Une innovation centrée sur les besoins clients (vMotion, vSwitches, vCenter)",
+        "Actuellement dans son 6ème cycle de développement (version 6)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le cours retrace l'historique de VMware : origines workstation, déploiements prod dès 2002, innovations vMotion/vCenter, 6ème cycle (v6) [6]."
+    },
+    {
+      "question": "Quels sont les atouts techniques de VMware vSphere mis en avant dans la comparaison ?",
+      "theme": "Solutions du marché & Hyperviseurs",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Approche Clusters pour la structuration logique du datacenter",
+        "Distributed Virtual Switch (DVS) pour la gestion du réseau au niveau cluster",
+        "Banalisation des ressources physiques et allocation structurée des I/O et CPU",
+        "Obligation d'acheter des processeurs propriétaires spécifiques à VMware"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "vSphere se distingue par son approche cluster, ses DVS, la simplification des châssis et la gestion fine des engagements de performance I/O et CPU [6]."
+    },
+    {
+      "question": "Selon la synthèse de l'étude Wavestone menée auprès de plus d'une dizaine de grands groupes français, quelle est la part de marché de VMware vSphere ?",
+      "theme": "Solutions du marché & Hyperviseurs",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "82 % de présence majoritaire",
+        "50 % de présence majoritaire",
+        "18 % de présence majoritaire"
+      ],
+      "answer": 0,
+      "explanation": "L'étude Wavestone indique que VMware vSphere est majoritairement présent chez 82 % des grands clients français interrogés [14]."
+    },
+    {
+      "question": "Dans cette même étude Wavestone, quelle est la part de marché de Microsoft Hyper-V ?",
+      "theme": "Solutions du marché & Hyperviseurs",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "18 % de présence majoritaire",
+        "35 % de présence majoritaire",
+        "82 % de présence majoritaire"
+      ],
+      "answer": 0,
+      "explanation": "Microsoft Hyper-V est majoritairement présent chez 18 % des grands groupes du panel Wavestone [14]."
+    },
+    {
+      "question": "Selon l'étude Wavestone, quel pourcentage des grands clients interrogés adopte une approche 'multi-hyperviseurs' ?",
+      "theme": "Solutions du marché & Hyperviseurs",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "27 % (avec un hyperviseur principal très majoritaire et un secondaire pour des silos spécifiques)",
+        "75 % (avec répartition égale entre 3 hyperviseurs)",
+        "5 % uniquement"
+      ],
+      "answer": 0,
+      "explanation": "27 % des clients sont multi-hyperviseurs, mais ils conservent tous un hyperviseur principal pour le cœur du SI et un secondaire pour des silos ciblés [14]."
+    },
+    {
+      "question": "Comment le cours résume-t-il la position des 'autres hyperviseurs du marché' chez les grands clients français ?",
+      "theme": "Solutions du marché & Hyperviseurs",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Quasi absents ou utilisés uniquement pour des silos spécifiques",
+        "En passe de détrôner VMware d'ici la fin de l'année",
+        "Totalement interdits par la réglementation européenne"
+      ],
+      "answer": 0,
+      "explanation": "En dehors de vSphere et Hyper-V, les autres technologies sont qualifiées de 'quasi absentes ou utilisées pour des silos spécifiques' [14]."
+    },
+    {
+      "question": "Pourquoi le cours parle-t-il d'un 'faux départ' pour Microsoft dans la virtualisation ?",
+      "theme": "Solutions du marché & Hyperviseurs",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Rachat de la technologie Connectix en 2003",
+        "Sortie de Microsoft Virtual Server 2005 marqué par de graves limitations",
+        "Absence de migration à chaud, de SMP et de support 64 bits",
+        "Échec commercial ayant conduit Microsoft à stopper le développement en 2006 et à le rendre gratuit"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le cours retrace l'échec de Virtual Server 2005 (Connectix 2003, pas de 64 bits, pas de SMP, pas de live migration) rendu gratuit en 2006 avant la réimplémentation Hyper-V [11]."
+    },
+    {
+      "question": "Comment le cours qualifie-t-il la solution Hyper-V réimplémentée par Microsoft ?",
+      "theme": "Solutions du marché & Hyperviseurs",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Une nouvelle technologie complètement réécrite s'appuyant sur l'expertise système de Microsoft",
+        "Un simple correctif de sécurité appliqué sur Virtual Server 2005",
+        "Une distribution Linux modifiée distribuée en open-source"
+      ],
+      "answer": 0,
+      "explanation": "Hyper-V est une réimplémentation complète au niveau technologique du marché, appuyée sur le savoir-faire système de Microsoft [12]."
+    },
+    {
+      "question": "Quelle est l'histoire et la position de Citrix XenServer résumée dans le cours ?",
+      "theme": "Solutions du marché & Hyperviseurs",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Première version en 2003 par XenSource (challenger du logiciel libre)",
+        "Achat de XenSource par Citrix en 2007 pour valoriser les synergies avec XenApp",
+        "Séparation entre l'hyperviseur et les outils associés vers une interopérabilité",
+        "Hyperviseur le plus vendu au monde chez 95% des banques"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "XenServer vient de XenSource (2003), racheté par Citrix en 2007 pour s'adosser à XenApp, mais reste très peu répandu dans le panel Wavestone [5, 12, 13]."
+    },
+    {
+      "question": "Comment le cours définit-il KVM (Kernel-based Virtual Machine) ?",
+      "theme": "Solutions du marché & Hyperviseurs",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "La réelle solution libre et intégrée directement au noyau Linux, notamment popularisée par OpenStack",
+        "Un hyperviseur propriétaire développé par IBM pour les mainframes",
+        "Un pilote graphique pour cartes NVIDIA"
+      ],
+      "answer": 0,
+      "explanation": "KVM est la solution open-source intégrée au noyau Linux, essentielle dans les architectures IaaS OpenStack [5, 13]."
+    },
+    {
+      "question": "Dans KVM, comment est implémentée une machine virtuelle et quel outil gère l'émulation des périphériques ?",
+      "theme": "Solutions du marché & Hyperviseurs",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "La VM est implémentée en tant que processus Linux standard ordonnancé par le Kernel Linux",
+        "L'émulation des périphériques (BIOS, bus PCI, SCSI, NIC) est gérée par une version modifiée de QEMU",
+        "KVM nécessite un noyau Windows Server pour fonctionner",
+        "Chaque VM KVM exige un processeur physique séparé"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Dans KVM, chaque VM est un processus Linux bénéficiant de l'ordonnanceur du Noyau, et QEMU gère l'émulation matérielle [13]."
+    },
+    {
+      "question": "Quelles sont les 5 fonctionnalités vSphere emblématiques présentées en détail dans le cours ?",
+      "theme": "Fonctionnalités vSphere",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Distributed Resource Scheduler (DRS)",
+        "vMotion",
+        "High Availability (HA)",
+        "Fault Tolerance (FT)",
+        "Storage Motion"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Le cours détaille le principe et les cas d'utilisation de ces 5 fonctionnalités majeures de VMware vSphere [7]."
+    },
+    {
+      "question": "Quel est le principe exact de la fonctionnalité vMotion ?",
+      "theme": "Fonctionnalités vSphere",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "La migration à chaud de machines virtuelles en cours d'exécution d'un hôte ESX à un autre sans interruption de service",
+        "La réplication synchrone des bases de données SQL entre deux régions Cloud",
+        "Le redémarrage automatique d'une VM après un crash matériel"
+      ],
+      "answer": 0,
+      "explanation": "vMotion déplace l'exécution et la RAM d'une VM active entre deux serveurs ESX sans aucune coupure de service [7]."
+    },
+    {
+      "question": "Quel cas d'utilisation de vMotion est illustré dans le cours pour un hôte ESX 2 ?",
+      "theme": "Fonctionnalités vSphere",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Effectuer une maintenance matérielle sur l'hôte ESX 2 en évacuant à chaud ses VM vers ESX 1 et ESX 3",
+        "Supprimer les disques virtuels inutilisés sur ESX 2",
+        "Sauvegarder les fichiers de configuration sur une clé USB"
+      ],
+      "answer": 0,
+      "explanation": "vMotion permet de vider un hôte ESX de ses VM en cours de fonctionnement pour procéder à sa maintenance sans impacter les utilisateurs [8]."
+    },
+    {
+      "question": "Quel est le principe de la fonctionnalité DRS (Distributed Resource Scheduler) ?",
+      "theme": "Fonctionnalités vSphere",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "L'allocation dynamique des ressources aux VM en les déplaçant automatiquement entre hôtes physiques selon leur consommation et leur charge",
+        "La répartition des paquets réseaux IP sur plusieurs cartes physiques",
+        "La création automatique de comptes utilisateurs dans vCenter"
+      ],
+      "answer": 0,
+      "explanation": "DRS surveille la charge CPU/RAM du cluster et déplace les VM via vMotion pour équilibrer l'utilisation des ressources physiques [8]."
+    },
+    {
+      "question": "Dans le 'Cas d'utilisation 1' de DRS, que se passe-t-il quand un serveur (ESX 3) est mis en Mode Maintenance ?",
+      "theme": "Fonctionnalités vSphere",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "DRS combiné à vMotion migre automatiquement et sans interruption les VM de l'ESX 3 vers ESX 1 et ESX 2",
+        "L'hyperviseur force l'extinction immédiate de toutes les VM installées sur ESX 3",
+        "L'ESX 3 refuse d'entrer en maintenance tant que les VM ne sont pas éteintes manuellement"
+      ],
+      "answer": 0,
+      "explanation": "DRS automatise l'évacuation par vMotion de toutes les VM hébergées sur le serveur placé en mode maintenance [8]."
+    },
+    {
+      "question": "Dans le 'Cas d'utilisation 2' de DRS, que se passe-t-il lorsqu'une VM voit ses besoins CPU/RAM augmenter considérablement ?",
+      "theme": "Fonctionnalités vSphere",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "DRS effectue des déplacements de VM au sein du Resource Pool selon des règles prédéfinies pour garantir à toutes les VM les ressources nécessaires",
+        "L'hyperviseur bride définitivement la VM gourmande pour protéger les autres",
+        "Le serveur physique s'arrête automatiquement par sécurité thermique"
+      ],
+      "answer": 0,
+      "explanation": "En cas de hausse de charge sur une VM, DRS réorganise la répartition des VM dans le pool de ressources (Resource Pool) pour respecter les engagements [9]."
+    },
+    {
+      "question": "Comment fonctionne la fonctionnalité VMware HA (High Availability) en cas de panne matérielle d'un serveur ESX ?",
+      "theme": "Fonctionnalités vSphere",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "VMware HA redémarre automatiquement les machines virtuelles de l'hôte défaillant sur d'autres hôtes sains du cluster",
+        "VMware HA maintient les VM actives sans aucun redémarrage",
+        "VMware HA restaure une sauvegarde de la veille depuis la baie de bandes"
+      ],
+      "answer": 0,
+      "explanation": "En cas de crash matériel brutal d'un serveur physique, HA détecte l'arrêt et relance le démarrage des VM impactées sur d'autres hôtes [9]."
+    },
+    {
+      "question": "Quelle est la nuance clé entre VMware HA et VMware FT (Fault Tolerance) ?",
+      "theme": "Fonctionnalités vSphere",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "HA redémarre la VM après panne (courte interruption), tandis que FT maintient une copie miroir exécutée en temps réel pour zéro temps d'arrêt",
+        "HA fonctionne sans stockage partagé, contrairement à FT",
+        "FT s'applique uniquement aux serveurs de fichiers Linux"
+      ],
+      "answer": 0,
+      "explanation": "HA implique un redémarrage (brève coupure le temps du boot), alors que FT offre une tolérance aux pannes sans aucune interruption grâce au verrouillage de cycles."
+    },
+    {
+      "question": "En quoi consiste la fonctionnalité Storage Motion (ou Storage vMotion) ?",
+      "theme": "Fonctionnalités vSphere",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "La migration à chaud des fichiers de disque d'une VM d'un datastore/baie de stockage vers un autre sans interruption de la VM",
+        "Le déplacement physique des baies de stockage dans le datacenter",
+        "La déduplication des fichiers texte stockés dans les VM"
+      ],
+      "answer": 0,
+      "explanation": "Storage Motion déplace l'emplacement des fichiers virtuels (.vmdk) sur une autre baie de stockage pendant que la VM continue de tourner [10]."
+    },
+    {
+      "question": "Quels mécanismes internes sont activés lors d'une migration Storage Motion selon le cours ?",
+      "theme": "Fonctionnalités vSphere",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "DataMover pour la copie initiale des fichiers du datastore vers la cible",
+        "Mirror Driver pour la mise en miroir temps réel des nouvelles écritures/modifications",
+        "Démarrage d'une VM fantôme sur le datastore de destination",
+        "Coupure obligatoire du réseau réseau pendant la copie"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Storage Motion active un driver avec DataMover (copie de masse) et Mirror Driver (synchronisation des blocs modifiés), et lance une VM fantôme sur la cible [10]."
+    },
+    {
+      "question": "Quelle est l'étape finale d'un Storage Motion une fois la copie terminée par DataMover ?",
+      "theme": "Fonctionnalités vSphere",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Le datastore de destination devient le seul actif et le datastore d'origine est supprimé de la baie source",
+        "Les deux baies restent synchronisées en permanence",
+        "La VM doit être redémarrée manuellement pour valider le changement"
+      ],
+      "answer": 0,
+      "explanation": "Une fois la synchronisation achevée, l'hyperviseur bascule sur le nouveau datastore et nettoie l'ancien fichier sur la baie source [11]."
+    },
+    {
+      "question": "Qu'est-ce que la 'surallocation mémoire' (Memory Overcommit) dans vSphere ?",
+      "theme": "Fonctionnalités vSphere",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "La possibilité de réserver et d'allouer aux VM cumulées plus de RAM virtuelle que la quantité de RAM physique réellement présente sur l'hôte",
+        "Une erreur de configuration entraînant le plantage de l'hyperviseur",
+        "L'obligation d'installer le double de barrettes RAM sur chaque serveur"
+      ],
+      "answer": 0,
+      "explanation": "La surallocation mémoire permet d'engager plus de RAM auprès des VM que la capacité physique brute grâce aux mécanismes d'optimisation vSphere [7]."
+    },
+    {
+      "question": "Quels sont les 4 chiffres clés de réduction matérielle apportés par la virtualisation serveur en datacenter ?",
+      "theme": "Enjeux et Risques",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "50x moins de serveurs",
+        "30x moins de place",
+        "25x moins d'énergie",
+        "15x moins de câbles"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le cours affiche précisément ces 4 facteurs de réduction matérielle : 50x serveurs, 30x place, 25x énergie, 15x câbles [15]."
+    },
+    {
+      "question": "Quelles contraintes de coût et d'infrastructure physique en datacenter sont illustrées dans le schéma du cours ?",
+      "theme": "Enjeux et Risques",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Consommation énergétique (kVA), coût de l'énergie et de la climatisation",
+        "Densité de traitement par m² et coût de l'hébergement",
+        "Connectique (câbles par rack, coût d'achat et d'opérations)",
+        "Coût des licences d'exploitation des câbles en fibre de verre"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le schéma détaille les 3 axes de contraintes : Consommation électrique (climatisation/kVA), Densité (m²/hébergement) et Connectique (câbles par rack) [15]."
+    },
+    {
+      "question": "Quels sont les apports de la virtualisation au niveau des processus opérationnels ?",
+      "theme": "Enjeux et Risques",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Provisioning virtuel accéléré (pas de commande matérielle physique à passer)",
+        "Facilité de déploiement des applications",
+        "Indépendance vis-à-vis du hardware facilitant la maintenance et le plan de secours (DRP)",
+        "Suppression du besoin de gouvernance IT"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les nouveaux outils apportent l'accélération du provisioning sans bon de commande physique et le découplage matériel facilitant le DRP [15]."
+    },
+    {
+      "question": "Quels sont les 4 risques majeurs associés à la gestion des serveurs virtuels cités dans le cours ?",
+      "theme": "Enjeux et Risques",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Prolifération des serveurs (VM Sprawl)",
+        "Perte de maîtrise du SI",
+        "Complexité à opérer et tracer les équipements virtuels",
+        "Difficulté à identifier les serveurs inutiles (VM zombies)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "La facilité de création des VM engendre ces 4 risques : prolifération, perte de visibilité, complexité de suivi et VM abandonnées [16]."
+    },
+    {
+      "question": "Pourquoi la gestion des processus est-elle qualifiée d' 'enjeu fort' avec la virtualisation ?",
+      "theme": "Enjeux et Risques",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "L'agilité attendue par les utilisateurs nécessite une automatisation poussée",
+        "La multiplication des niveaux d'abstraction risque d'entraîner une perte de visibilité sur les infras",
+        "La virtualisation est une technologie transverse touchant l'ensemble du SI"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le cours souligne que l'automatisation, la maîtrise des abstractions et le caractère transverse au SI font des processus un enjeu critique [16]."
+    },
+    {
+      "question": "Quelle est la réalité constatée par le cours concernant les coûts d'opération d'un serveur virtuel ?",
+      "theme": "Conclusions & SDDC",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Un serveur virtuel présente un coût d'opération similaire à un serveur physique équivalent (OS et applications restent à gérer)",
+        "Un serveur virtuel divise par 50 ses coûts d'exploitation logicielle",
+        "Un serveur virtuel ne nécessite plus aucune maintenance de système d'exploitation"
+      ],
+      "answer": 0,
+      "explanation": "Le cours précise que si l'hébergement physique coûte moins cher, un serveur virtuel conserve un coût d'opération similaire au physique [16]."
+    },
+    {
+      "question": "Quel facteur d'économie d'hébergement (place au sol et électricité) est considéré comme 'cible réaliste' dans le bilan du cours ?",
+      "theme": "Conclusions & SDDC",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Un facteur 10 de réduction des coûts d'hébergement pour les serveurs",
+        "Un facteur 1000 d'économie immédiate",
+        "Aucun gain financier sur l'électricité"
+      ],
+      "answer": 0,
+      "explanation": "Le bilan du cours indique qu'un facteur 10 d'économie sur les coûts d'hébergement et d'énergie est une cible réaliste."
+    },
+    {
+      "question": "Comment le cours déconstruit-il l'idée reçue 'La virtualisation, c'est lent' ?",
+      "theme": "Conclusions & SDDC",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "L'overhead (surcoût de performance) est devenu marginal et n'est plus un critère discriminant",
+        "La virtualisation est effectivement 40% plus lente que le bare-metal",
+        "Seules les petites applications légères peuvent être virtualisées"
+      ],
+      "answer": 0,
+      "explanation": "Grâce aux optimisations matérielles des processeurs, l'overhead de l'hyperviseur est négligeable et ne constitue plus un frein."
+    },
+    {
+      "question": "Quelle est la réponse du cours à l'idée reçue 'La virtualisation, c'est trois clics' ?",
+      "theme": "Conclusions & SDDC",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "L'industrialisation des opérations à l'échelle est un véritable enjeu et le point d'attention majeur des équipes IT",
+        "Oui, n'importe qui peut gérer 10 000 VM sans formation",
+        "La création d'une VM élimine le besoin d'outils de supervision"
+      ],
+      "answer": 0,
+      "explanation": "Si la création unitaire est simple, opérer, industrialiser et sécuriser des milliers de VM à l'échelle industrielle exige des règles strictes [16]."
+    },
+    {
+      "question": "Que signifie le sigle SDDC dans l'évolution moderne du Datacenter ?",
+      "theme": "Conclusions & SDDC",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Software-Defined DataCenter",
+        "System Digital Data Control",
+        "Secure Distributed Data Cloud"
+      ],
+      "answer": 0,
+      "explanation": "SDDC désigne le Software-Defined DataCenter, le nouveau paradigme de datacenter entièrement piloté par logiciel [17]."
+    },
+    {
+      "question": "Quels sont les 3 piliers logiciels du SDDC présentés dans le cours ?",
+      "theme": "Conclusions & SDDC",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Software-Defined Compute (Calcul / VMs)",
+        "Software-Defined Network & Security (Réseau & Sécurité)",
+        "Software-Defined Storage (Stockage)",
+        "Software-Defined Mainframe (Grands systèmes)"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le SDDC repose sur la virtualisation centralisée des 3 briques fondamentales : Compute, Network & Security, et Storage [17, 18]."
+    },
+    {
+      "question": "Dans le composant 'Software-Defined Network & Security', où réside l'intelligence du réseau ?",
+      "theme": "Conclusions & SDDC",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "L'intelligence est centralisée dans le contrôleur qui gère le réseau à travers des politiques (policies)",
+        "L'intelligence est gravée dans les puces matérielles des câbles réseau",
+        "Chaque serveur gère le réseau de manière totalement autonome sans contrôleur"
+      ],
+      "answer": 0,
+      "explanation": "Dans le SDNS, l'intelligence du réseau est extraite des switchs physiques et centralisée dans le contrôleur logiciel guidé par des politiques [17]."
+    },
+    {
+      "question": "Quels sont les apports du 'Software-Defined Storage' dans un SDDC ?",
+      "theme": "Conclusions & SDDC",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Un point d'accès unique à l'infrastructure de stockage",
+        "La banalisation de la couche physique de stockage",
+        "La simplification de l'administration du stockage",
+        "L'interdiction d'utiliser des baies SAN"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le SDS fournit une abstraction unifiée du stockage, banalise les matériels sous-jacents et simplifie le pilotage centralisé [18]."
+    },
+    {
+      "question": "Quelles sont les 3 couches du modèle d'orchestration SDDC décrit dans le cours ?",
+      "theme": "Conclusions & SDDC",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "SDDC Meta-Orchestration (Définition de la politique générale - 1 point de gestion)",
+        "Contrôle de l'infrastructure (Traduction de la politique globale - Plan de contrôle / Contrôleurs)",
+        "Application de la politique (Exécution matérielle - Plan Data / Points d'application distribués)",
+        "Console CLI locale sur chaque serveur"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "L'architecture logicielle SDDC s'articule en 3 niveaux : Méta-Orchestration, Contrôle de l'infrastructure (Control Plane) et Application de la politique (Data Plane) [19]."
+    },
+    {
+      "question": "Quels sont les 5 bénéfices majeurs du SDDC sur la gestion et la consommation du datacenter ?",
+      "theme": "Conclusions & SDDC",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Performance (optimisation des solutions)",
+        "Flexibilité (centralisation de l'infrastructure de gestion)",
+        "Moins d'interventions locales (pilotage centralisé)",
+        "Adaptabilité (interopérabilité des équipements)",
+        "Innovation dans les services d'infrastructure"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Le cours liste explicitement ces 5 piliers de valeur apportés par le SDDC : Performance, Flexibilité, Moins d'interventions locales, Adaptabilité et Innovation [20]."
+    },
+    {
+      "question": "Selon la citation finale ('Le mot de la fin') du cours Wavestone, quel est le bénéfice global d'une virtualisation mise en place intelligemment ?",
+      "theme": "Conclusions & SDDC",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Une réduction drastique du nombre d'équipements en datacenter, des gains financiers et une amélioration du niveau de service offert par le SI",
+        "L'externalisation automatique de toutes les équipes IT vers des prestataires externes",
+        "L'arrêt définitif des investissements informatiques pour les 10 prochaines années"
+      ],
+      "answer": 0,
+      "explanation": "Le mot de la fin conclut qu'une virtualisation réfléchie rationalise les équipements, réduit les coûts et élève la qualité de service du SI [21]."
+    }
+  ]
+}
