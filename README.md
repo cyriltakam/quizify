@@ -1,72 +1,88 @@
 # Quizify
 
-A simple, modern quiz app that runs entirely in your browser. Load a quiz from a JSON file, answer one question at a time, and get your score with explanations for anything you missed. No accounts, no servers, no uploads. Your files never leave the browser.
+Quizify est une application de révision statique en HTML, CSS et JavaScript natifs. Elle ne requiert ni framework, ni dépendance npm, ni backend. Les questionnaires importés sont lus localement dans le navigateur.
 
-**Live demo:** https://hqkh4nh.github.io/quizify/
+## Fonctionnalités
 
-## Features
+- Liste de questionnaires intégrés, définie dans `data/index.json`
+- Import local de fichiers JSON
+- QCM à choix simple et multiple
+- Mélange des questions et des choix de réponse
+- Navigation question par question
+- Score, correction complète et explications facultatives
+- Préférences de mélange conservées dans `localStorage`
 
-- Drag and drop (or browse) a JSON quiz file
-- Single-answer and multiple-answer questions
-- One question at a time with a progress bar
-- Score summary plus a review of incorrect answers with explanations
-- Light and dark mode
-- Full UTF-8 support with safe wrapping for long text, code snippets, and any language
+Les questions ouvertes, l’historique, le mode examen et les statistiques ne sont pas encore implémentés.
 
-## Quiz file format
+## Format des questionnaires
 
-A quiz is a JSON object with a `questions` array. Each question has `options` (an array of strings) and an `answer` (a 0-based index, or an array of indices for multiple answers). `title` and `explanation` are optional.
+Le format est compatible avec les fichiers JSON existants. `title` et `description` sont facultatifs. `questions` doit contenir de 1 à 200 questions. Chaque question comporte un texte, un tableau `options` de 2 à 10 chaînes non vides et une réponse (`answer`) sous forme d’index à partir de zéro ou de tableau d’indices valides.
 
 ```json
 {
-  "title": "My Quiz",
+  "title": "Mon questionnaire",
   "questions": [
     {
-      "question": "Which is a JS runtime?",
+      "question": "Quelle option est correcte ?",
       "type": "single",
-      "options": ["Node.js", "Django"],
+      "options": ["La première", "La deuxième"],
       "answer": 0,
-      "explanation": "Node.js runs JavaScript outside the browser."
+      "explanation": "La première option est correcte."
     },
     {
-      "question": "Select the even numbers.",
+      "question": "Choisissez toutes les bonnes réponses.",
       "type": "multi",
-      "options": ["1", "2", "3", "4"],
-      "answer": [1, 3]
+      "options": ["A", "B", "C"],
+      "answer": [0, 2]
     }
   ]
 }
 ```
 
-Scoring is exact match: for multiple-answer questions you must select every correct option and nothing else. Invalid files show a clear message about what to fix.
+Le champ `type` peut être omis : une réponse correcte distincte implique `single`; plusieurs réponses correctes distinctes impliquent `multi`. Le champ `explanation` est facultatif. Les réponses multiples sont corrigées par correspondance exacte, sans crédit partiel.
 
-## Getting started
+Les propriétés acceptées sont celles montrées par ce format : toute propriété supplémentaire au niveau du questionnaire ou d’une question est rejetée. Un fichier importé doit avoir l’extension `.json` et ne pas dépasser 5 Mo.
 
-Requires Node.js 20+.
+Pour ajouter un questionnaire intégré, placez son fichier JSON dans `data/`, puis ajoutez une entrée dans `data/index.json` :
 
-```bash
-npm install      # install dependencies
-npm run dev      # start the dev server
-npm run build    # type-check and build for production
-npm run preview  # preview the production build
-npm test         # run unit tests
-npm run lint     # run ESLint
+```json
+{
+  "id": "mon-questionnaire",
+  "title": "Mon questionnaire",
+  "description": "Une courte description.",
+  "file": "./mon-questionnaire.json"
+}
 ```
 
-## Tech stack
+Le nom du fichier doit rester dans `data/` et respecter le format `./nom-du-fichier.json`.
 
-- React + Vite + TypeScript
-- Tailwind CSS with shadcn UI components
-- Zustand for state, Zod for schema validation
-- Sonner for toasts, lucide-react for icons
-- Vitest for unit tests
+## Lancer localement
 
-The app is 100% client-side. Files are read locally with the FileReader API.
+Les modules ES et `fetch` des fichiers JSON nécessitent une origine HTTP; ouvrir directement `index.html` avec `file://` ne suffit pas. Pour une prévisualisation locale, utilisez un serveur de fichiers statiques déjà disponible, par exemple :
 
-## Deployment
+```bash
+python -m http.server 8000
+```
 
-The project ships with a GitHub Actions workflow (`.github/workflows/deploy.yml`) that builds and deploys to GitHub Pages on every push to `master`. To enable it, set **Settings - Pages - Source** to **GitHub Actions**. The Vite `base` is relative, so the build works under any path without extra configuration.
+Puis ouvrez `http://localhost:8000/`. Cette prévisualisation locale ne fait pas partie de l’application et n’est pas nécessaire au déploiement.
 
-## License
+## Déploiement GitHub Pages
 
-MIT License. See [LICENSE](LICENSE).
+Le workflow `.github/workflows/deploy.yml` publie directement les fichiers du dépôt, sans installation ni compilation. Il s’exécute après un push sur `main` ou `master`, ou manuellement. Dans les paramètres du dépôt, configurez **Settings → Pages → Source → GitHub Actions**.
+
+Les ressources utilisent des chemins relatifs afin de fonctionner sous le chemin de projet GitHub Pages, par exemple `/quizify/`. Les questionnaires intégrés sont chargés par `fetch` depuis le même site; les fichiers importés sont traités localement et ne sont jamais téléversés.
+
+## Vérification manuelle
+
+1. Ouvrir la page d’accueil et vérifier la présence du questionnaire d’exemple.
+2. Ouvrir le quiz; tester une réponse simple et plusieurs réponses.
+3. Revenir à une question, modifier une sélection, puis terminer et vérifier score, correction et explications.
+4. Activer les deux options de mélange et commencer un nouveau quiz.
+5. Importer un JSON valide, puis un JSON invalide.
+6. Vérifier la mise en page sur téléphone et ordinateur, et l’accès au clavier.
+
+Le dépôt ne contient pas de test runner automatisé : l’application n’a pas de dépendance de développement.
+
+## Licence
+
+MIT. Voir [LICENSE](./LICENSE).

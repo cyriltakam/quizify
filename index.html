@@ -1,39 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Quizify — a fast, private, client-side quiz player driven by your own JSON files."
+      content="Révisez avec des questionnaires interactifs, directement dans votre navigateur."
     />
-    <title>Quizify</title>
-
-    <!-- One sans family for all UI (broad Unicode for any language); mono for code only. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Apply persisted/system theme before paint to avoid a flash. -->
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem('quizify-theme')
-          var dark =
-            stored === 'dark' ||
-            (!stored &&
-              window.matchMedia('(prefers-color-scheme: dark)').matches)
-          document.documentElement.classList.toggle('dark', dark)
-        } catch (e) {}
-      })()
-    </script>
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Quizify — Réviser simplement</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script type="module" src="./js/app.js"></script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Quizify, accueil">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span>Quizify</span>
+      </a>
+      <span class="header-note">Vos révisions, à votre rythme</span>
+    </header>
+
+    <main id="app" class="page-content" tabindex="-1">
+      <p class="loading-message">Chargement des questionnaires…</p>
+    </main>
+
+    <footer class="site-footer">
+      <p>Les questionnaires sont lus dans votre navigateur. Aucun fichier n’est envoyé.</p>
+    </footer>
   </body>
 </html>
