@@ -1,0 +1,722 @@
+{
+  "metadata": {
+    "id": "asi-webservices-soa",
+    "module": "WebServices et autres briques SOA",
+    "subjectId": "architecture-si",
+    "chapterId": "asi-soa"
+  },
+  "questions": [
+    {
+      "question": "Quelle est la définition fondamentale d'un Web Service selon le cours ?",
+      "theme": "01 - Web Services : Principes, XML & Standards (WSDL, SOAP, UDDI)",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Une technologie permettant d'exposer et de solliciter des fonctions applicatives distribuées et hétérogènes via des échanges basés sur XML",
+        "Un serveur web physique dédié uniquement au stockage et à l'hébergement de fichiers statiques HTML et CSS",
+        "Un composant logiciel propriétaire compilé spécifiquement pour un système d'exploitation Windows ou Linux",
+        "Un protocole réseau de niveau 2 permettant l'interconnexion physique des baies de serveurs"
+      ],
+      "answer": 0,
+      "explanation": "Le cours définit un Web Service comme une technologie permettant d'exposer et de solliciter des fonctions applicatives distribuées et hétérogènes, indépendamment des plateformes et des langages, par l'intermédiaire d'échanges basés sur des documents XML."
+    },
+    {
+      "question": "Pour quelles raisons majeures XML est-il retenu comme format d'échange pivot dans l'architecture SOA ?",
+      "theme": "01 - Web Services : Principes, XML & Standards (WSDL, SOAP, UDDI)",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Il offre une qualité d'auto-description des données transmises",
+        "C'est un format texte qui évite toute adhérence technologique entre fournisseur et consommateur",
+        "Il permet la corrélation et la transformation de structures de données complexes",
+        "Il compresse nativement les données de 90 % par rapport aux formats binaires propriétaires"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "XML est un standard auto-descriptif au format texte qui supprime l'adhérence technologique entre le fournisseur et le consommateur. Il s'appuie sur XSD pour la conformité et XSLT pour le mapping de données complexes."
+    },
+    {
+      "question": "Parmi les technologies suivantes, lesquelles appartiennent à la 'galaxie XML' exploitée dans les architectures orientées services ?",
+      "theme": "01 - Web Services : Principes, XML & Standards (WSDL, SOAP, UDDI)",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "XSD (XML Schema Definition) pour valider la conformité des structures",
+        "XSLT pour assurer la transformation et le mapping entre structures de données",
+        "BPEL (Business Process Execution Language) pour la description de processus",
+        "JSON-LD pour le chiffrement matériel des flux réseau"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La galaxie XML s'appuie sur XSD (schémas de validation), XSLT (mapping/transformation) et BPEL (orchestration de processus). JSON-LD n'est pas un standard basé sur XML."
+    },
+    {
+      "question": "Quel est le rôle exact du langage WSDL (Web Services Description Language) ?",
+      "theme": "01 - Web Services : Principes, XML & Standards (WSDL, SOAP, UDDI)",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Fournir le contrat d'utilisation du service Web au format XML, décrivant son interface et ses opérations",
+        "Assurer le chiffrement de bout en bout des paquets réseau au niveau de la couche transport",
+        "Remplacer le serveur d'applications en exécutant directement le code métier",
+        "Servir de base de données relationnelle pour stocker l'historique des requêtes clients"
+      ],
+      "answer": 0,
+      "explanation": "Le WSDL (Web Services Description Language), sous tutelle du W3C, est un document XML qui fournit la description formelle et le contrat d'utilisation du Web Service (interfaces, opérations, types de messages)."
+    },
+    {
+      "question": "Quel est le rôle du protocole SOAP (Simple Object Access Protocol) dans la pile des services Web ?",
+      "theme": "01 - Web Services : Principes, XML & Standards (WSDL, SOAP, UDDI)",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Formater l'enveloppe technique et le protocole applicatif des messages échangés",
+        "Générer automatiquement des interfaces graphiques HTML5 pour l'utilisateur final",
+        "Allouer dynamiquement des adresses IP aux serveurs virtuels",
+        "Assurer la compilation du code Java en bytecode sur le serveur"
+      ],
+      "answer": 0,
+      "explanation": "SOAP (Simple Object Access Protocol) constitue l'enveloppe technique des services Web. Il s'agit du protocole applicatif d'échange de messages au format XML, typiquement transporté sur HTTP."
+    },
+    {
+      "question": "Quelle est la fonction première de l'annuaire UDDI (Universal Description, Discovery and Integration) ?",
+      "theme": "01 - Web Services : Principes, XML & Standards (WSDL, SOAP, UDDI)",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Fournir une interface normalisée pour la publication, le référencement et la découverte des services Web",
+        "Gérer l'équilibrage de charge au niveau des cartes réseau des serveurs",
+        "Convertir automatiquement les requêtes SQL en appels d'API RESTful",
+        "Compresser le flux vidéo des visioconférences d'entreprise"
+      ],
+      "answer": 0,
+      "explanation": "UDDI est une spécification normalisée (OASIS) qui sert de registre/annuaire de services, permettant à un consommateur de rechercher et de découvrir les services Web disponibles dans le SI."
+    },
+    {
+      "question": "Quelle est la séquence temporelle exacte des étapes lors de la consommation d'un Web Service via le triptyque classique ?",
+      "theme": "01 - Web Services : Principes, XML & Standards (WSDL, SOAP, UDDI)",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Recherche du service (UDDI) -> Réception du WSDL -> Création d'un proxy client -> Requête SOAP -> Résultat SOAP",
+        "Requête SOAP -> Recherche UDDI -> Réception du WSDL -> Création d'un proxy -> Résultat SOAP",
+        "Création d'un proxy -> Réception du WSDL -> Requête SOAP -> Recherche UDDI -> Résultat SOAP",
+        "Réception du WSDL -> Requête SOAP -> Recherche UDDI -> Résultat SOAP -> Création du proxy"
+      ],
+      "answer": 0,
+      "explanation": "La séquence du cours (diapositive 15) comporte 5 étapes clés : 1. Recherche du service dans l'annuaire UDDI, 2. Réception du document WSDL, 3. Création du proxy d'accès au service chez le client, 4. Émission de la requête SOAP, 5. Réception du résultat SOAP."
+    },
+    {
+      "question": "Quels sont les blocs et attributs XML constitutifs de la structure d'un message SOAP ?",
+      "theme": "01 - Web Services : Principes, XML & Standards (WSDL, SOAP, UDDI)",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "L'élément racine <env:Envelope>",
+        "L'en-tête technique optionnel <env:Header> (pouvant utiliser l'attribut env:mustUnderstand)",
+        "Le corps du message obligatoire <env:Body>",
+        "Le bloc de compilation binaire <env:CompilerBin>"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Un message SOAP est encapsulé dans une enveloppe XML (<env:Envelope>) contenant un en-tête optionnel (<env:Header>, qui peut spécifier env:mustUnderstand=\"true\") et un corps de message (<env:Body>)."
+    },
+    {
+      "question": "Quelles balises XML fondamentales structurent la description d'un fichier WSDL 1.1 ?",
+      "theme": "01 - Web Services : Principes, XML & Standards (WSDL, SOAP, UDDI)",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "<types> qui définit les types de données via des schémas XSD",
+        "<message> qui définit les données transmises pour chaque opération",
+        "<portType> qui regroupe un ensemble d'opérations et leurs messages d'entrée/sortie",
+        "<binding> et <service> qui spécifient le protocole de transport et l'adresse réseau (<soap:address>)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Un document WSDL est structuré en <definitions> englobant les <types>, les <message>, les <portType> (opérations/interfaces), le <binding> (liaison protocolaire comme SOAP over HTTP) et le <service> avec son <port> et son adresse (<soap:address>)."
+    },
+    {
+      "question": "Quel avantage d'infrastructure majeur procure l'activation de SOAP sur le protocole HTTP par rapport aux protocoles RPC propriétaires ?",
+      "theme": "01 - Web Services : Principes, XML & Standards (WSDL, SOAP, UDDI)",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Il facilite l'administration de la sécurité en réutilisant le port HTTP standard (80/443) ouvert sur les pare-feux",
+        "Il garantit une vitesse de transmission 100 fois supérieure aux sockets bruts",
+        "Il élimine complètement le besoin de serveurs d'applications",
+        "Il permet de chiffrer la mémoire RAM du client à distance"
+      ],
+      "answer": 0,
+      "explanation": "Le transport de SOAP sur HTTP permet de réutiliser les infrastructures web existantes et franchit aisément les pare-feux d'entreprise (sur les ports 80/443), facilitant ainsi la sécurité et l'ouverture vers l'extérieur."
+    },
+    {
+      "question": "Quel était le rôle principal du consortium WS-I (Web Services Interoperability) ?",
+      "theme": "02 - Interopérabilité WS-I & Standards Avancés (WS-*)",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Édicter des règles et recommandations (Basic Profile) pour garantir l'interopérabilité effective entre différentes implémentations (Java, .NET, etc.)",
+        "Remplacer le consortium W3C pour la gestion du langage HTML",
+        "Vendre des licences d'utilisation pour le protocole TCP/IP",
+        "Standardiser la fabrication des puces processeurs pour serveurs"
+      ],
+      "answer": 0,
+      "explanation": "Comme l'interopérabilité n'était pas garantie au début en raison d'interprétations diverses des normes, le consortium WS-I a créé le 'Basic Profile' afin de définir des règles strictes permettant aux plateformes comme JAX-WS et .NET de communiquer sans erreur."
+    },
+    {
+      "question": "Quelles règles majeures font partie des recommandations du Basic Profile WS-I ?",
+      "theme": "02 - Interopérabilité WS-I & Standards Avancés (WS-*)",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "L'exclusion stricte du 'SOAP encoding'",
+        "L'utilisation des modes RPC-literal ou Document-literal pour le WSDL",
+        "L'obligation d'utiliser le statut HTTP 500 pour retourner des messages d'erreur SOAP Fault",
+        "L'utilisation exclusive de la méthode HTTP POST pour transmettre les messages SOAP HTTP"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le Basic Profile WS-I impose : exclusion du SOAP encoding, usage de RPC-literal ou Document-literal, requêtes SOAP via HTTP POST, et retour des SOAP Fault avec le code HTTP 500."
+    },
+    {
+      "question": "Quelle est la différence fondamentale entre la sécurisation via HTTPS (SSL) et la norme WS-Security ?",
+      "theme": "02 - Interopérabilité WS-I & Standards Avancés (WS-*)",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "HTTPS assure une sécurité au niveau de la couche transport en mode point-à-point",
+        "HTTPS est inadapté lorsqu'un message SOAP traverse plusieurs nœuds intermédiaires",
+        "WS-Security assure une sécurité au niveau du message SOAP lui-même de bout en bout",
+        "WS-Security est un protocole réseau de couche 3 (IP) qui remplace le pare-feu"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "HTTPS sécurise uniquement le canal de transport point-à-point (entre deux nœuds adjacents). Dès lors qu'un message traverse des intermédiaires, WS-Security est nécessaire car il sécurise l'en-tête et le corps du message SOAP de bout en bout."
+    },
+    {
+      "question": "Quels mécanismes et formats de sécurité sont pris en charge et décrits dans le standard WS-Security ?",
+      "theme": "02 - Interopérabilité WS-I & Standards Avancés (WS-*)",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "L'insertion de tokens de sécurité dans les en-têtes SOAP (couple login/password, certificats X509, tickets Kerberos v5)",
+        "Le chiffrement sélectif du corps de message basé sur XML-Encryption",
+        "La signature numérique partielle ou totale du message basée sur XML-Signature",
+        "L'empreinte biométrique obligatoire gravée dans le microprocesseur client"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "WS-Security permet d'insérer dans l'en-tête SOAP divers tokens d'authentification (X509, Kerberos, SAML, login/pass), de signer partiellement le message via XML-Signature et de chiffrer des parties du message via XML-Encryption."
+    },
+    {
+      "question": "Quel est l'apport spécifique du standard WS-Addressing ?",
+      "theme": "02 - Interopérabilité WS-I & Standards Avancés (WS-*)",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Définir des mécanismes d'adressage dans les en-têtes SOAP indépendants du transport, permettant l'utilisation de nœuds de routage intermédiaires",
+        "Attribuer automatiquement des noms de domaine DNS aux serveurs web",
+        "Gérer la géolocalisation GPS des utilisateurs d'applications mobiles",
+        "Formater les adresses postales pour les services de livraison"
+      ],
+      "answer": 0,
+      "explanation": "WS-Addressing inclut des balises d'adressage (<wsa:MessageID>, <wsa:To>, <wsa:Action>, <wsa:ReplyTo>, <wsa:FaultTo>) directement dans l'en-tête SOAP, ce qui rend le message autonome et routable indépendamment du transport HTTP/SMTP/JMS."
+    },
+    {
+      "question": "Quel est l'objectif du standard WS-Agreement dans un contexte d'architecture de services ?",
+      "theme": "02 - Interopérabilité WS-I & Standards Avancés (WS-*)",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Définir des contrats de service (SLA) négociés entre clients et fournisseurs portant sur les garanties de ressources (temps de réponse, CPU, bande passante, mémoire)",
+        "Signer des contrats commerciaux électroniques à valeur légale devant notaire",
+        "Garantir que le code source du service Web est distribué sous licence open-source",
+        "Bloquer l'accès aux services Web pendant les heures non ouvrées"
+      ],
+      "answer": 0,
+      "explanation": "WS-Agreement définit la structure des contrats de niveau de service (SLA), permettant de garantir et de mesurer des métriques techniques telles que les temps de réponse, la mémoire réservée, le nombre de CPUs ou la bande passante."
+    },
+    {
+      "question": "Quelles sous-spécifications constituent le triptyque de la norme WS-Transaction ?",
+      "theme": "02 - Interopérabilité WS-I & Standards Avancés (WS-*)",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "WS-Coordination",
+        "WS-AtomicTransaction",
+        "WS-BusinessActivity",
+        "WS-Accounting"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "WS-Transaction s'appuie sur trois briques : WS-Coordination (contexte général), WS-AtomicTransaction (transactions courtes et strictes de type ACID) et WS-BusinessActivity (transactions longues à compensation)."
+    },
+    {
+      "question": "À quoi sert le standard WSDM (WS-Distributed Management) ?",
+      "theme": "02 - Interopérabilité WS-I & Standards Avancés (WS-*)",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Définir l'architecture et l'interface d'administration des points de terminaison (identification, état, configuration, métriques et relations)",
+        "Gérer la distribution des salaires des développeurs de Web Services",
+        "Remplacer le système de fichiers distribué NFS",
+        "Assurer la traduction automatique des commentaires de code en plusieurs langues"
+      ],
+      "answer": 0,
+      "explanation": "WSDM définit comment chaque endpoint de service Web expose une interface d'administration permettant de consulter son identité, son état (state), ses métriques, sa configuration et ses relations de dépendance."
+    },
+    {
+      "question": "Quel standard permet d'invoquer à distance des portlets de portail d'entreprise et travaille en coordination avec la JSR 168 ?",
+      "theme": "02 - Interopérabilité WS-I & Standards Avancés (WS-*)",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "WSRP (Web Services Remote Portal)",
+        "WS-Security",
+        "WS-BPEL",
+        "WS-Eventing"
+      ],
+      "answer": 0,
+      "explanation": "WSRP (Web Services Remote Portal) décrit le procédé d'invocation à distance de composants d'interface utilisateur (portlets), en parfaite coordination avec la spécification Java JSR 168."
+    },
+    {
+      "question": "Quelle est la définition et la position de l'Enterprise Service Bus (ESB) dans une SOA ?",
+      "theme": "03 - Enterprise Service Bus (ESB) & Orchestration",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Une infrastructure d'intégration centrale reposant sur les standards Web/J2EE, responsable d'assurer les échanges sans couplage fort entre applications",
+        "Un câble réseau physique en fibre optique reliant les serveurs de la salle informatique",
+        "Un logiciel de traitement de texte partagé par l'ensemble des collaborateurs",
+        "Une base de données centrale unique stockant toutes les tables de l'entreprise"
+      ],
+      "answer": 0,
+      "explanation": "L'ESB (Enterprise Service Bus) constitue le cœur du socle technique SOA. C'est un bus d'intégration logiciel intermédiaire qui médiatise et découple les échanges entre consommateurs et fournisseurs de services."
+    },
+    {
+      "question": "Quelles sont les quatre responsabilités fondamentales gérées par l'ESB au niveau des échanges applicatifs ?",
+      "theme": "03 - Enterprise Service Bus (ESB) & Orchestration",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Le Transport (gestion des protocoles de communication)",
+        "Le Routage (acheminement dynamique des messages)",
+        "La Transformation (adaptation des formats de données/flux)",
+        "La Connectique (fourniture de connecteurs sous forme d'appels de services)",
+        "La fabrication physique des composants matériels"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "L'ESB assume quatre rôles majeurs : le transport des messages, leur routage intelligent, la transformation/conversion des données et la connectique (adaptateurs et connecteurs applicatifs)."
+    },
+    {
+      "question": "Quels types de connecteurs applicatifs ou techniques un ESB peut-il intégrer dans son socle ?",
+      "theme": "03 - Enterprise Service Bus (ESB) & Orchestration",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Connecteurs Web Services (SOAP / REST)",
+        "Connecteurs orientés messages ou composants (JMS, JCA)",
+        "Connecteurs pour bases de données (JDBC)",
+        "Connecteurs spécifiques pour progiciels (ex: BAPI pour SAP)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Selon le schéma d'architecture du cours, l'ESB s'interface via des connecteurs Web Services, des connecteurs JCA/JMS pour le messaging, JDBC pour les bases de données et des connecteurs propriétaires pour progiciels comme SAP (BAPI)."
+    },
+    {
+      "question": "Qu'est-ce que le concept d'orchestration dans le contexte d'un ESB ou d'un moteur d'intégration ?",
+      "theme": "03 - Enterprise Service Bus (ESB) & Orchestration",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "L'agencement et l'enchaînement dynamique d'appels de services contrôlés par un moteur exécutant la logique applicative et métier",
+        "Le formatage graphique des diapositives de présentation pour le comité de direction",
+        "La répartition physique des baies de serveurs dans les baies de brassage",
+        "La numérotation automatique des factures clients dans un tableur"
+      ],
+      "answer": 0,
+      "explanation": "L'orchestration représente la logique applicative et fonctionnelle. Elle coordonne et enchaîne les appels de services selon des étapes contrôlées, en maintenant le contexte et l'état de l'exécution."
+    },
+    {
+      "question": "Comment le moteur d'orchestration de l'ESB gère-t-il le contexte lors de l'exécution d'un enchaînement de services ?",
+      "theme": "03 - Enterprise Service Bus (ESB) & Orchestration",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Il conserve et persiste les données nécessaires tout au long de la durée de vie du processus afin de pouvoir reprendre l'état en cas d'interruption",
+        "Il efface la mémoire RAM après chaque appel de service pour des raisons de confidentialité",
+        "Il envoie un courrier électronique à l'administrateur à chaque variable modifiée",
+        "Il délègue la gestion de toutes les variables au navigateur web de l'utilisateur"
+      ],
+      "answer": 0,
+      "explanation": "Pour gérer la logique applicative sur plusieurs appels distants, un bon orchestrateur doit obligatoirement avoir la capacité de conserver et de persister son état et ses données de contexte."
+    },
+    {
+      "question": "Dans le cadre de la gestion transactionnelle distribuée, quelle est la différence entre un Rollback technique et une stratégie de Compensation ?",
+      "theme": "03 - Enterprise Service Bus (ESB) & Orchestration",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Le Rollback technique annule les opérations ACID immédiatement en mémoire/SGBD, tandis que la Compensation exécute des actions logiques inverses pour annuler les effets de services déjà validés",
+        "Le Rollback technique est utilisé uniquement pour le réseau wifi, tandis que la Compensation gère les salaires",
+        "Il n'y a aucune différence, les deux termes désignent exactement le même protocole binaire",
+        "La Compensation est automatique au niveau du processeur, alors que le Rollback nécessite une intervention humaine"
+      ],
+      "answer": 0,
+      "explanation": "Pour les transactions courtes (2PC), le Rollback annule directement la transaction technique. Pour des services distribués à couplage lâche déjà exécutés, on ne peut pas faire un rollback ACID : on applique un processus de Compensation (ex: annuler une réservation d'hôtel déjà confirmée)."
+    },
+    {
+      "question": "Quelle est la définition d'un système BPM (Business Process Management) ?",
+      "theme": "04 - Business Process Management (BPM) & BPMS",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Un système permettant de gérer, modéliser, automatiser et optimiser les processus métier de l'entreprise de bout en bout",
+        "Un utilitaire d'antivirus installé sur les postes de travail",
+        "Un langage de programmation orienté objet dérivé du C++",
+        "Un composant d'affichage 3D pour cartes graphiques"
+      ],
+      "answer": 0,
+      "explanation": "Le BPM (Business Process Management) est un système global permettant de piloter et de gérer les processus métier de bout en bout, c'est-à-dire les traitements organisationnels de haut niveau de l'entreprise."
+    },
+    {
+      "question": "Quels sont les trois grands volets qui composent une offre complète de BPM ?",
+      "theme": "04 - Business Process Management (BPM) & BPMS",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "La modélisation des processus métier (BPMN)",
+        "L'automatisation des processus (intégration, orchestration BPEL, workflow)",
+        "Le suivi de la performance (Activity Based Costing, simulation, BAM)",
+        "La virtualisation du stockage SAN et NAS"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Une solution BPM complète associe : 1. La modélisation fonctionnelle, 2. L'automatisation/orchestration (moteur de workflow/BPEL), et 3. L'analyse et l'optimisation de la performance (suivi des coûts, simulation, BAM)."
+    },
+    {
+      "question": "Dans le cycle projet BPM, quelles sont les 4 phases canoniques et les acteurs associés présentés dans le cours ?",
+      "theme": "04 - Business Process Management (BPM) & BPMS",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Modéliser : portée par les consultants, experts métier et Business Analysts",
+        "Informatiser & personnaliser (Générer/Déployer) : portée par les informaticiens et intégrateurs",
+        "Fédérer & utiliser (Exploiter) : portée par les opérateurs exploitants",
+        "Administrer & optimiser (Analyser) : portée par les managers et administrateurs"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le cycle projet BPMS décrit 4 phases : Modéliser (Business Analysts), Informatiser/Personnaliser (Intégrateurs), Fédérer/Utiliser (Opérateurs) et Administrer/Optimiser (Managers/Administrateurs)."
+    },
+    {
+      "question": "Quels composants techniques doivent idéalement être présents dans une infrastructure d'exécution BPMS ?",
+      "theme": "04 - Business Process Management (BPM) & BPMS",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Moteur de processus et coordinateur de processus distribués",
+        "Gestionnaire de ressources et ordonnanceur",
+        "Gestionnaire d'audit, de sécurité et gestionnaire d'erreurs",
+        "Moteur de gravure de CD-ROM pour l'archivage"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Selon la diapositive 103, l'infrastructure BPMS nécessite : moteur de processus, coordinateur distribué, gestionnaire de ressources, ordonnanceur, gestionnaire d'audit, de sécurité et gestionnaire d'erreurs."
+    },
+    {
+      "question": "Quelles sont les deux contraintes majeures de l'infrastructure d'exécution d'un BPMS identifiées dans le cours ?",
+      "theme": "04 - Business Process Management (BPM) & BPMS",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "La disponibilité (haute disponibilité du moteur)",
+        "L'extensibilité (scalabilité de la plate-forme)",
+        "La compatibilité exclusive avec les terminaux Minitel",
+        "L'obligation d'un hébergement local sur disquettes"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Le cours identifie explicitement deux contraintes majeures pour l'infrastructure d'exécution du BPMS : La disponibilité et L'extensibilité (scalabilité)."
+    },
+    {
+      "question": "Quel est le rôle fondamental d'un annuaire / référentiel de services dans une SOA ?",
+      "theme": "05 - Annuaire & Référentiel de Services (Registry / Repository)",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Référencer l'ensemble des services et des contrats associés disponibles au sein du SI et servir de tiers d'intermédiation",
+        "Stocker le système d'exploitation de tous les postes de travail de l'entreprise",
+        "Générer le code des formulaires utilisateur en HTML",
+        "Assurer la sauvegarde physique sur bande magnétique"
+      ],
+      "answer": 0,
+      "explanation": "Dans la SOA, l'annuaire/référentiel sert de catalogue central et de tiers d'intermédiation, référençant tous les services disponibles avec leurs contrats d'accès (WSDL, XSD, politiques)."
+    },
+    {
+      "question": "Comment le marché des annuaires de services a-t-il évolué depuis les premiers annuaires UDDI ?",
+      "theme": "05 - Annuaire & Référentiel de Services (Registry / Repository)",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Ils ont évolué d'une simple fonction de découverte (UDDI) vers des solutions complètes de type 'Registry / Repository' intégrant la gestion du cycle de vie complet du service",
+        "Ils ont été totalement abandonnés et remplacés par des fichiers texte envoyés par e-mail",
+        "Ils sont désormais intégrés directement dans les cartes mères sous forme de puces binaire",
+        "Ils ne servent plus qu'à l'annuaire téléphonique des salariés"
+      ],
+      "answer": 0,
+      "explanation": "Historiquement focalisés sur la découverte (UDDI), les annuaires ont évolué vers les concepts de 'Registry / Repository', couvrant le cycle de vie du service de la conception/modélisation à l'exécution."
+    },
+    {
+      "question": "Quelles fonctionnalités avancées sont prises en charge par un référentiel de services (Registry/Repository) moderne ?",
+      "theme": "05 - Annuaire & Référentiel de Services (Registry / Repository)",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Gestion des dépendances, classification et analyse d'impacts",
+        "Découverte automatique, identification et recherche de services",
+        "Gestion du cycle de vie, des transitions et règles de validation",
+        "Run Time Policies (virtualisation, application des contrats, sécurité) et pilotage/supervision (monitoring, audit)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Selon le schéma détaillé du référentiel de services (diapositive 109), les fonctions couvrent : le référencement (dépendances, classification, analyse d'impact, découverte), le cycle de vie, les Run Time Policies et le pilotage/supervision."
+    },
+    {
+      "question": "Quelle est la définition et l'objectif du Business Activity Monitoring (BAM) ?",
+      "theme": "06 - Business Activity Monitoring (BAM)",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Suivre en temps quasi-réel l'évolution des processus métier et contrôler en permanence leurs indicateurs clés de performance (KPI)",
+        "Surveiller la température physique des processeurs des serveurs du datacenter",
+        "Bloquer l'accès à Internet pour les employés pendant leurs heures de travail",
+        "Auditer le code source Java pour y détecter les fautes de frappe"
+      ],
+      "answer": 0,
+      "explanation": "Le BAM a pour objet le suivi en temps quasi-réel des activités et processus métier. Il offre des tableaux de bord alimentés par des KPI pour contrôler la performance des processus clés de l'entreprise."
+    },
+    {
+      "question": "Quelles formes concrètes peuvent prendre les indicateurs clés de performance (KPI) suivis par une solution BAM ?",
+      "theme": "06 - Business Activity Monitoring (BAM)",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Les durées d'exécution d'une ou plusieurs étapes d'un processus",
+        "Les volumes d'objets métier, de messages ou de fichiers traités à une étape",
+        "Les volumes et taux d'erreur constatés",
+        "Les montants financiers liés aux volumes d'objets métier traités"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Selon la diapositive 111, les KPI en temps réel du BAM mesurent les durées d'étapes, les volumes d'objets/fichiers/messages, les taux d'erreur ainsi que les montants financiers associés."
+    },
+    {
+      "question": "Quels sont les trois piliers fonctionnels majeurs offerts par une solution de BAM d'entreprise ?",
+      "theme": "06 - Business Activity Monitoring (BAM)",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Supervision des processus en temps réel et qualification/mesure du respect des SLA",
+        "Fonctions prédictives et d'aide au diagnostic (analyse de cause, d'impact et de risque)",
+        "Génération de tableaux de bord de pilotage avec restitution graphique avancée",
+        "Redémarrage électrique automatique des routeurs réseau"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le BAM repose sur : 1. La supervision temps réel et mesure du SLA, 2. Les fonctions prédictives (analyse de cause racine, d'impact et de risque de retard), et 3. La génération de tableaux de bord synthétiques."
+    },
+    {
+      "question": "Quels sont les trois axes de la proposition de valeur ('value proposition') de l'architecture micro-services d'après le cours ?",
+      "theme": "07 - Architecture Micro-services & Conteneurs (Docker, Kubernetes)",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Agilité (réduction du time-to-market et adaptation de l'échelle)",
+        "Gestion de la complexité (découpage en petits composants autonomes assimilables par une petite équipe)",
+        "Efficacité (stack technologique dédiée par besoin et réduction des adhérences)",
+        "Centralisation absolue de l'ensemble du code source dans un exécutable unique"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La proposition de valeur des micro-services repose sur le triptyque : Agilité (simpler, faster), Tackling complexity (petits composants par petite équipe) et Efficacité (choix de la meilleure stack technique)."
+    },
+    {
+      "question": "Quelles caractéristiques fondamentales définissent un micro-service ?",
+      "theme": "07 - Architecture Micro-services & Conteneurs (Docker, Kubernetes)",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "C'est un petit composant logiciel déployable de manière totalement indépendante",
+        "Il possède sa propre base de données dédiée pour garantir un couplage lâche",
+        "Il expose ses fonctionnalités via des API claires",
+        "Il est obligatoirement limité à moins de 100 lignes de code"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Un micro-service est un composant de taille réduite, géré par une équipe et déployable indépendamment. Il possède ses propres données (sa base) et expose ses fonctionnalités via une API. La taille ne se mesure pas en lignes de code."
+    },
+    {
+      "question": "Quels principes de conception doivent être mis en œuvre pour garantir la résilience ('Design for Failure') et la scalabilité des micro-services ?",
+      "theme": "07 - Architecture Micro-services & Conteneurs (Docker, Kubernetes)",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Mise en place d'API idempotentes et de dégradation élégante ('graceful degradation')",
+        "Conception d'architectures 'Design for Failure' capables de survivre à des pannes partielles",
+        "Développement de services sans état ('stateless') pour faciliter le scaling horizontal (H-Scaling)",
+        "Maintien de sessions d'état lourdes en mémoire partagée entre tous les serveurs"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Pour supporter les systèmes distribués, les micro-services appliquent le 'Design for Failure' (API idempotentes, dégradation élégante) et privilégient le modèle 'stateless' pour assurer la scalabilité horizontale."
+    },
+    {
+      "question": "Comment le cours compare-t-il l'évolution historique des paradigmes architecturaux (Monolithique vs SOA vs Micro-services) ?",
+      "theme": "07 - Architecture Micro-services & Conteneurs (Docker, Kubernetes)",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Monolithique (1980, couplage fort, centralisé) -> SOA (2000, couplage plus lâche, partiellement centralisé, périmètre IS) -> Micro-services (2010, découplé, totalement distribué, périmètre application)",
+        "Micro-services (1980) -> SOA (2000) -> Monolithique (2010)",
+        "SOA (1980, totalement distribué) -> Monolithique (2000, couplage lâche) -> Micro-services (2010, centralisé)",
+        "Tous ces paradigmes sont apparus simultanément en 2015"
+      ],
+      "answer": 0,
+      "explanation": "Le comparatif historique du cours (diapositive 123) présente : Monolithique (1980, tight coupling, fully centralized), SOA (2000, looser coupling, partially centralized, IS scope) et Micro-services (2010, decoupled, fully distributed, application scope)."
+    },
+    {
+      "question": "Quel est le triptyque de déploiement des conteneurs introduit par Docker ?",
+      "theme": "07 - Architecture Micro-services & Conteneurs (Docker, Kubernetes)",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Build (packager le micro-service en conteneur) -> Ship (déplacer le conteneur) -> Run (exécuter le conteneur n'importe où sur Linux/Cloud)",
+        "Compile -> Debug -> Delete",
+        "Download -> Install -> Reboot",
+        "Design -> Code -> Test"
+      ],
+      "answer": 0,
+      "explanation": "Docker popularise le slogan et le triptyque : Build (packager l'application et ses dépendances), Ship (transférer l'image), et Run (exécuter le conteneur sur n'importe quel environnement Linux/Cloud)."
+    },
+    {
+      "question": "En termes d'optimisation des ressources, quel gain de consommation de mémoire RAM apporte la conteneurisation Docker par rapport à la virtualisation par hyperviseur (VM) ?",
+      "theme": "07 - Architecture Micro-services & Conteneurs (Docker, Kubernetes)",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Une baisse de la consommation de RAM de 4 à 30 fois grâce à un très faible overhead",
+        "Une hausse de 50 % de la consommation de mémoire",
+        "Aucun changement, la consommation de mémoire est strictement identiquement égale",
+        "Une réduction exacte de 100 % annulant le besoin en barrettes de RAM"
+      ],
+      "answer": 0,
+      "explanation": "La diapositive 174 indique explicitement que grâce à l'absence d'OS invité complet (faible overhead), Docker permet une baisse de la consommation de RAM de 4 à 30 fois par rapport aux machines virtuelles."
+    },
+    {
+      "question": "Quels sont les bénéfices majeurs apportés par l'utilisation de Docker dans une architecture orientée micro-services ?",
+      "theme": "07 - Architecture Micro-services & Conteneurs (Docker, Kubernetes)",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "L'isolation stricte des environnements d'exécution",
+        "La disparition du problème classique 'chez moi, ça marche'",
+        "La portabilité et la compatibilité avec le cloud public, privé et les serveurs physiques",
+        "Des mises à jour et déploiements fluides sans temps d'arrêt"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Docker apporte : isolation des environnements, homogénéisation dev/recette/prod (fin du 'chez moi ça marche'), haute portabilité cloud/on-premise et déploiements sans interruption de service."
+    },
+    {
+      "question": "Pourquoi la mise en œuvre de conteneurs Docker à grande échelle nécessite-t-elle obligatoirement une solution d'orchestration (ex: Kubernetes, Swarm, Mesos, Nomad, Rancher) ?",
+      "theme": "07 - Architecture Micro-services & Conteneurs (Docker, Kubernetes)",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Pour gérer dynamiquement le cycle de vie de conteneurs volatils et éphémères",
+        "Pour assurer la découverte de services ('service discovery') et la gestion de cluster",
+        "Pour réaliser les mises à jour évolutives sans interruption ('rolling updates') et le provisionnement",
+        "Pour remplacer le noyau Linux hôte par un micronoyau propriétaire"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Dans un écosystème micro-services où les conteneurs sont courts-vivants et volatils, un orchestrateur (CaaS/PaaS) tel que Kubernetes est indispensable pour piloter le cluster, la découverte de service, les rolling updates, le monitoring et le rééquilibrage."
+    }
+  ]
+}

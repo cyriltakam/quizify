@@ -1,0 +1,526 @@
+{
+  "metadata": {
+    "id": "asi-serveurs",
+    "module": "Serveurs",
+    "subjectId": "architecture-si",
+    "chapterId": "asi-infrastructure"
+  },
+  "questions": [
+    {
+      "question": "Quelles sont les trois grandes familles d'architectures de serveurs présentées dans le cours ?",
+      "theme": "01 - Grandes Familles de Serveurs & Historique",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Mainframe, UNIX (RISC), et x86 / Open (CISC)",
+        "Cloud Privé, Cloud Public, et Hybride",
+        "Serveurs Web, Serveurs d'Applications, et Serveurs de Base de données",
+        "Rack, Blade, et Tower"
+      ],
+      "answer": 0,
+      "explanation": "Le cours catégorise les serveurs en 3 grandes familles d'origine historique différente : le Mainframe (depuis ~1960), l'architecture UNIX/RISC (depuis ~1980), et l'architecture x86/Open/CISC (depuis ~1990)."
+    },
+    {
+      "question": "Quelle est la principale caractéristique de disponibilité (résilience) de l'architecture Mainframe ?",
+      "theme": "01 - Grandes Familles de Serveurs & Historique",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Elle est la seule plateforme atteignant 99,999% de disponibilité",
+        "Elle s'appuie sur la tolérance aux pannes native des OS Linux grand public",
+        "Elle requiert au minimum 10 serveurs de secours en cluster x86",
+        "Elle offre une disponibilité maximale garantie de 99,9%"
+      ],
+      "answer": 0,
+      "explanation": "Le Mainframe est reconnu comme la seule plateforme matérielle et logicielle conçue pour atteindre une disponibilité de 99,999% (les '5 nines'), garantissant la continuité des systèmes les plus critiques."
+    },
+    {
+      "question": "Quels sont les domaines d'application privilégiés des serveurs Mainframes selon le cours ?",
+      "theme": "01 - Grandes Familles de Serveurs & Historique",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Les transactions financières et bancaires",
+        "Les systèmes de réservation (billetterie, hôtellerie, transporteurs)",
+        "Les applications legacy à forte exigence de stabilité",
+        "L'hébergement de sites web légers et blogs grand public"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les Mainframes sont principalement utilisés pour les transactions financières (banques, bourses), les grands systèmes de réservation et les applications legacy stratégiques dont l'interruption coûterait des millions de dollars par heure."
+    },
+    {
+      "question": "Quel constructeur détient une position de quasi-monopole avec environ 90 % de parts de marché sur les Mainframes ?",
+      "theme": "01 - Grandes Familles de Serveurs & Historique",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "IBM",
+        "Hewlett Packard Enterprise (HPE)",
+        "Dell EMC",
+        "Oracle"
+      ],
+      "answer": 0,
+      "explanation": "IBM est le leader ultra-dominant du marché du Mainframe avec environ 90% des parts de marché (avec des gammes phares comme le System z10)."
+    },
+    {
+      "question": "Quels sont les facteurs majeurs qui ont causé la perte de vitesse de l'architecture Mainframe à partir des années 1980 ?",
+      "theme": "01 - Grandes Familles de Serveurs & Historique",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "L'introduction et l'essor des systèmes UNIX et des réseaux d'interconnexion",
+        "L'apparition des processeurs ARM à très basse consommation",
+        "L'interdiction légale du langage COBOL dans le secteur bancaire",
+        "La faillite de la division hardware d'IBM dans les années 1980"
+      ],
+      "answer": 0,
+      "explanation": "Apparu dans les années 1950 et en essor dans les années 1960, le Mainframe a connu une perte de vitesse dès 1980 en raison de l'introduction des serveurs UNIX RISC interconnectés, avant de se stabiliser vers 2000."
+    },
+    {
+      "question": "Quels sont les composants internes et sous-systèmes caractéristiques de l'anatomie d'un Mainframe IBM z10 ?",
+      "theme": "01 - Grandes Familles de Serveurs & Historique",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Books de processeurs, de mémoire et cartes HCA",
+        "Processeurs I/O intégrés et caches de contrôleurs LAN",
+        "Réseau d'interconnexion interne Infiniband et batteries internes intégrées",
+        "Cartes mères au format ATX standard et disques dur 3,5 pouces grand public"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "L'anatomie d'un Mainframe z10 comprend des 'books' de processeurs/mémoire, des cartes HCA, des processeurs I/O intégrés, un réseau interne Infiniband, des caches d'I/O et des batteries internes pour une résilience maximale."
+    },
+    {
+      "question": "Quelles caractéristiques définissent l'architecture des systèmes UNIX (RISC) ?",
+      "theme": "01 - Grandes Familles de Serveurs & Historique",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Un système pensé verticalement, du matériel à l'environnement applicatif",
+        "Un constructeur et éditeur d'OS unique garantissant un support homogène",
+        "Le support du partitionnement et du micro-partitionnement d'OS",
+        "Une scalabilité exclusivement pensée de manière horizontale sur matériel bas de gamme"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les serveurs UNIX sont intégrés verticalement avec un constructeur/éditeur unique, gérant le matériel, l'OS et le partitionnement complexe (plusieurs instances d'OS sur une machine physique)."
+    },
+    {
+      "question": "Quels sont les trois principaux systèmes d'exploitation historiques représentant le monde UNIX propriétaire ?",
+      "theme": "01 - Grandes Familles de Serveurs & Historique",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Solaris (Oracle/Sun), AIX (IBM), et HP-UX (HP)",
+        "z/OS, Windows Server, et Ubuntu Linux",
+        "Debian, RedHat Enterprise Linux, et macOS Server",
+        "MS-DOS, OS/2, et AIX"
+      ],
+      "answer": 0,
+      "explanation": "Le cours identifie explicitement Solaris (Sun/Oracle), AIX (IBM) et HP-UX (HP) comme les trois OS phares associés aux serveurs UNIX RISC propriétaires."
+    },
+    {
+      "question": "Par quels éléments l'architecture UNIX se trouve-t-elle bloquée et prise en étau sur le marché ?",
+      "theme": "01 - Grandes Familles de Serveurs & Historique",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Attaquée par les serveurs x86/Open par le bas, et bloquée par le maintien du Mainframe par le haut",
+        "Concurrencée par l'arrivée des microcontrôleurs embarqués IoT",
+        "Remplacée directement par des supercalculateurs quantiques",
+        "Interdite en entreprise en raison de l'absence de cartes réseau compatibles"
+      ],
+      "answer": 0,
+      "explanation": "L'architecture UNIX est en perte de vitesse (représentant environ 6% du marché selon le cours) car elle subit une forte pression par le bas de la part du x86/Open et reste bloquée par le haut par le Mainframe sur l'ultra-critique."
+    },
+    {
+      "question": "Quelle est la philosophie de scalabilité prédominante de l'architecture x86 / Open ?",
+      "theme": "01 - Grandes Familles de Serveurs & Historique",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "La scalabilité horizontale (scale-out) : 'multiplier les boîtes au lieu de les faire grossir'",
+        "La scalabilité verticale (scale-up) : remplacer le serveur unique par une machine géante",
+        "La scalabilité temporelle : accélérer la fréquence d'horloge du processeur unique",
+        "L'absence totale de scalabilité"
+      ],
+      "answer": 0,
+      "explanation": "La force du x86 repose sur la scalabilité horizontale ('multiplier les boîtes au lieu de les faire grossir'), s'appuyant sur du matériel standard à faible coût et une forte dynamique d'innovation de masse."
+    },
+    {
+      "question": "Selon les données de marché 2018 fournies dans le cours, quels étaient les deux principaux constructeurs de serveurs x86 en part de marché ?",
+      "theme": "01 - Grandes Familles de Serveurs & Historique",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "HP (28%) et Dell (25%)",
+        "IBM (40%) et Apple (30%)",
+        "Cisco (28%) et Lenovo (25%)",
+        "Fujitsu (50%) et Sun (40%)"
+      ],
+      "answer": 0,
+      "explanation": "Le graphique du marché des serveurs x86 en 2018 indique HP (HPE) en tête avec 28%, suivi de près par Dell avec 25%, IBM (17%), Lenovo (6%) et Cisco (1%)."
+    },
+    {
+      "question": "Quelle était la part de marché d'AMD sur les processeurs de serveurs x86 au deuxième trimestre 2018 ?",
+      "theme": "01 - Grandes Familles de Serveurs & Historique",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "20,60 %",
+        "50,00 %",
+        "5,10 %",
+        "80,00 %"
+      ],
+      "answer": 0,
+      "explanation": "Le graphique 'AMD vs Intel Market Share' indique qu me 3 mai 2018 (Q2 2018), AMD atteignait 20,60% de part de marché face à Intel (environ 79,4%)."
+    },
+    {
+      "question": "Qu'est-ce que le modèle 'Hyperscale' et quelle est sa spécificité dans la chaîne d'approvisionnement des serveurs ?",
+      "theme": "01 - Grandes Familles de Serveurs & Historique",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Les géants du Web (Google, Amazon, Meta) achètent directement des serveurs non grifés ('Unbranded Vendors' comme Foxconn, Quanta), contournant les marques traditionnelles",
+        "Les entreprises traditionnelles fabriquent leurs propres microprocesseurs dans leurs locaux",
+        "La vente exclusive de serveurs d'occasion réhabilités pour les universités",
+        "L'obligation d'utiliser des câbles réseau en cuivre de catégorie 5 uniquement"
+      ],
+      "answer": 0,
+      "explanation": "La chaîne d'approvisionnement Hyperscale montre que les géants des services Cloud s'approvisionnent directement chez les 'Unbranded Vendors' (Foxconn, Quanta, Wistron, Inventec), réduisant la part des 'Brand Vendors' (Dell, IBM, HP) livrant les clients traditionnels."
+    },
+    {
+      "question": "Quelle est la hauteur standard d'une unité de rack (1U) dans les Data Centers ?",
+      "theme": "02 - Form Factors & Infrastructure Physique (Rack vs Blade)",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "1,75 pouce (soit environ 4,445 cm)",
+        "1,00 pouce (soit 2,54 cm)",
+        "3,50 pouces (soit 8,89 cm)",
+        "5,00 centimètres exacts"
+      ],
+      "answer": 0,
+      "explanation": "L'unité U (Rack Unit) est la norme universelle de hauteur en Datacenter : 1U correspond exactement à 1,75 pouce (44,45 mm)."
+    },
+    {
+      "question": "Quelles sont les hauteurs typiques de châssis et serveurs présentées selon la catégorie de matériel ?",
+      "theme": "02 - Form Factors & Infrastructure Physique (Rack vs Blade)",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "1U (1.75\") pour les serveurs x86 d'entrée de gamme",
+        "4U (7\") pour les serveurs Open high-end",
+        "De 4U à Full Rack pour les serveurs UNIX et Mainframes",
+        "7U à 10U pour la plupart des châssis Blade"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le cours détaille ces dimensions : 1U pour l'entrée de gamme, 4U pour le haut de gamme x86, de 4U au rack complet pour Unix/Mainframes, et 7U à 10U pour les châssis Blade."
+    },
+    {
+      "question": "En quoi consiste la structure physique d'une solution de type Blade (lames) ?",
+      "theme": "02 - Form Factors & Infrastructure Physique (Rack vs Blade)",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Un châssis partagé accueillant des lames insérées verticalement pour une consolidation poussée",
+        "Une série de serveurs sous forme de boîtiers tours posés sur une étagère",
+        "Un câble réseau unique connecté à un ordinateur portable d'administration",
+        "Un assemblage de disques durs sans processeur ni alimentation"
+      ],
+      "answer": 0,
+      "explanation": "Le format Blade associe un châssis mutualisé (7U à 10U) et des cartes verticales (lames serveur ou stockage) permettant de loger plus d'un serveur par U."
+    },
+    {
+      "question": "Quels sont les composants clés intégrés directement au sein d'un châssis Blade mutualisé ?",
+      "theme": "02 - Form Factors & Infrastructure Physique (Rack vs Blade)",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Modules d'alimentation redondés (minimum 2 modules 1450W)",
+        "Modules I/O (switches Ethernet / Fibre Channel pour connecter les blades au LAN/SAN)",
+        "Modules de ventilation/refroidissement hot-swap (blowers)",
+        "Module d'administration avancé centralisé (Advanced Management Module)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Un châssis Blade centralise les alimentations redondées, les ventilateurs hot-swap, les modules I/O réseau/SAN et le module d'administration centralisé pour l'ensemble des lames."
+    },
+    {
+      "question": "Quelles sont les deux typologies de lames pouvant être insérées dans un châssis Blade ?",
+      "theme": "02 - Form Factors & Infrastructure Physique (Rack vs Blade)",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Lames Serveur (compute x86) et Lames Stockage (stockage complémentaire)",
+        "Lames Graphiques et Lames Onduleur",
+        "Lames Wi-Fi et Lames Bluetooth",
+        "Lames Optiques et Lames Mécaniques"
+      ],
+      "answer": 0,
+      "explanation": "Le cours distingue les lames serveur (qui embarquent CPU, mémoire et OS) et les lames stockage (conçues pour associer du stockage volumétrique aux lames serveurs de l'enclosure)."
+    },
+    {
+      "question": "En comparant les formats Rack et Blade, quel est l'avantage majeur des serveurs Blade en matière de câblage ?",
+      "theme": "02 - Form Factors & Infrastructure Physique (Rack vs Blade)",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Un câblage simple et mutualisé au niveau du châssis pour 10 à 20 serveurs",
+        "L'absence totale de câbles, le châssis fonctionnant entièrement sans fil",
+        "La nécessité de brancher 10 câbles d'alimentation par lame individuelle",
+        "Un coût de câblage identique au format Rack traditionnel"
+      ],
+      "answer": 0,
+      "explanation": "Alors qu'un serveur Rack exige jusqu'à 2 alims, 3 câbles Ethernet et 2 fibres SAN par serveur (câblage très complexe), le châssis Blade mutualise toute la connectique pour 10 à 20 lames."
+    },
+    {
+      "question": "Quelles sont les contraintes majeures et dépendances liées à l'adoption du format Blade ?",
+      "theme": "02 - Form Factors & Infrastructure Physique (Rack vs Blade)",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Forte densification nécessitant une importante capacité de refroidissement du Datacenter",
+        "Dépendance au châssis et lock-in constructeur",
+        "Coût d'entrée initial (investissement dans le châssis)",
+        "Impossibilité d'héberger des applications virtualisées"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les contraintes des lames incluent le ticket d'entrée pour le châssis, la dépendance au châssis/constructeur et la très forte concentration thermique requérant un refroidissement adapté du Datacenter."
+    },
+    {
+      "question": "Quels sont les deux axes clés de l'industrialisation des serveurs en Data Center ?",
+      "theme": "03 - Administration, Industrialisation & Consolidation",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "L'Automatisation (réduction des délais) et la Normalisation (réduction des risques)",
+        "Le Recrutement de techniciens et l'Achat au coup par coup",
+        "La Virtualisation intégrale et l'Arrêt des sauvegardes",
+        "L'Externalisation offshore et la Sous-traitance"
+      ],
+      "answer": 0,
+      "explanation": "L'industrialisation vise l'augmentation du service rendu et la réduction des coûts via 2 axes majeurs : l'Automatisation (réduction des délais) et la Normalisation (réduction des risques)."
+    },
+    {
+      "question": "Quelles fonctionnalités sont apportées par une carte d'administration déportée hors-bande (ex: iLO, DRAC, BMC) ?",
+      "theme": "03 - Administration, Industrialisation & Consolidation",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Contrôle d'alimentation à distance (Power ON / OFF)",
+        "Déport d'affichage console / KVM over IP",
+        "Montage de médias virtuels via le réseau (ISO, Virtual Floppy/CDROM)",
+        "Accès à distance au BIOS et à la configuration RAID matérielle"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "L'administration déportée (illustrée avec Dell DRAC) permet d'allumer/éteindre la machine, déporter l'écran, monter des ISO à distance et configurer le BIOS/RAID sans se déplacer."
+    },
+    {
+      "question": "Quel est le bénéfice opérationnel direct de l'administration déportée pour l'équipe système ?",
+      "theme": "03 - Administration, Industrialisation & Consolidation",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Elle élimine toutes les interventions physiques en salle informatique, à l'exception des câblages",
+        "Elle remplace intégralement le système d'exploitation par un micro-code BIOS",
+        "Elle supprime la consommation électrique des processeurs",
+        "Elle impose la présence physique d'un technicien devant le serveur pour chaque démarrage"
+      ],
+      "answer": 0,
+      "explanation": "Le cours précise explicitement que l'administration déportée 'élimine toutes les interventions sauf les câblages' matériels."
+    },
+    {
+      "question": "Comment se définit une Infrastructure Convergée selon le cours ?",
+      "theme": "04 - Infrastructures Convergées & Hyperconvergées (HCI)",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Une solution d'architecture 'All inclusive' réunissant matériel (compute, stockage, réseau) et logiciel (hyperviseur, gestion) dans un bloc standardisé",
+        "Un ensemble de serveurs totalement indépendants reliés par des liaisons satellite",
+        "Un logiciel de traitement de texte partagé sur un réseau local",
+        "Un modèle de tarification au forfait mensuel sans composant physique"
+      ],
+      "answer": 0,
+      "explanation": "L'infrastructure convergée est une architecture 'All inclusive' pré-validée réunissant compute, stockage, réseau, hyperviseur et administration dans un bloc unifié."
+    },
+    {
+      "question": "Quels sont les avantages opérationnels majeurs des infrastructures convergées et hyperconvergées ?",
+      "theme": "04 - Infrastructures Convergées & Hyperconvergées (HCI)",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Un unique point de contact pour le support (garantie de compatibilité pour mises à jour et MCO)",
+        "Une gestion simplifiée à travers un panel unique et centralisé",
+        "Une durée de projet réduite facilitant l'intégration de nouveaux équipements",
+        "Le passage d'équipes en silos séparés à une équipe unique gérant Compute, Stockage et Réseau"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "L'HCI unifie l'équipe d'administration (Compute & Stockage & Réseau gérés ensemble), simplifie le management via une console unique et fournit un support constructeur unifié."
+    },
+    {
+      "question": "Quelles sont les 3 catégories de design d'infrastructure convergée présentées dans le document ?",
+      "theme": "04 - Infrastructures Convergées & Hyperconvergées (HCI)",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Intégrée, Hyper-convergée, et App-centric",
+        "Virtuelle, Physique, et Hybride",
+        "Bas de gamme, Milieu de gamme, et Haut de gamme",
+        "Monolithique, Microservices, et Serverless"
+      ],
+      "answer": 0,
+      "explanation": "Le cours identifie 3 catégories de design d'infrastructures convergées : Intégrée, Hyper-convergée et App-centric."
+    },
+    {
+      "question": "Selon l'étude de cas Nutanix présentée dans le cours, quel est le pourcentage de réduction du TCO sur 5 ans apporté par l'hyperconvergence ?",
+      "theme": "04 - Infrastructures Convergées & Hyperconvergées (HCI)",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "58,3 % de réduction du TCO (passant de 5,48M$ à 2,29M$ par organisation)",
+        "10,0 % de réduction uniquement sur les licences",
+        "90,0 % d'économie d'énergie uniquement",
+        "Aucune réduction globale des coûts"
+      ],
+      "answer": 0,
+      "explanation": "L'infographie indique une réduction du TCO de 58,3% sur 5 ans (coût total passant de 5,48M$ à 2,29M$ par entreprise)."
+    },
+    {
+      "question": "Quels chiffres clés illustrent les gains d'exploitation et d'urbanisation d'une solution hyperconvergée ?",
+      "theme": "04 - Infrastructures Convergées & Hyperconvergées (HCI)",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "71 % de temps en moins pour la gestion continue (ongoing management)",
+        "53 % de consommation électrique en moins",
+        "69 % d'espace Data Center économisé",
+        "100 % de réduction du besoin en personnel d'exploitation"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le cours met en avant 3 métriques phares : -71% de temps de gestion continue, -53% d'électricité et -69% d'espace Datacenter occupé."
+    },
+    {
+      "question": "Quels sont les enjeux d'ordre 'physique' associés à l'hébergement des serveurs en Data Center ?",
+      "theme": "05 - Enjeux Physiques, Processus & Structure des Coûts (TCO)",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Consommation énergétique (kVA) et coût de l'électricité / climatisation",
+        "Densité de traitement par m² et limite de capacité du Data Center",
+        "Volume de la connectique et coût des câbles par rack",
+        "Image de marque et bilan environnemental (Green IT)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Les enjeux physiques incluent la puissance électrique (kVA), le refroidissement, la densité spatiale (traitement/m²), les câbles et l'image de marque."
+    },
+    {
+      "question": "Quels ordres de grandeur du nombre de serveurs sont cités pour illustrer l'échelle des géants du Web ?",
+      "theme": "05 - Enjeux Physiques, Processus & Structure des Coûts (TCO)",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Google et Microsoft : > 1 000 000 de serveurs chacun ; Amazon : > 450 000 serveurs",
+        "Google : 10 000 serveurs ; Amazon : 5 000 serveurs",
+        "Google et Microsoft : 100 000 serveurs au total",
+        "Google : 50 000 000 de serveurs par Data Center"
+      ],
+      "answer": 0,
+      "explanation": "Le cours mentionne plus d'un million de serveurs chez Google et Microsoft, et plus de 450 000 chez Amazon, imposant une gestion de processus hyper-industrialisée."
+    },
+    {
+      "question": "Quels sont les 3 processus cruciaux identifiés pour la gestion du cycle de vie des serveurs ?",
+      "theme": "05 - Enjeux Physiques, Processus & Structure des Coûts (TCO)",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Provisioning (déployer rapidement, optimiser les stocks pour répondre aux besoins métier)",
+        "Gestion des incidents (anticiper, détecter, traiter, capitaliser pour limiter l'indisponibilité)",
+        "Renouvellement (maintien opérationnel, limiter la prolifération, garantir le support pour maîtriser les coûts)",
+        "Recrutement des développeurs d'applications mobiles"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les 3 processus cruciaux décrits dans le cours sont le Provisioning, la Gestion des incidents et le Renouvellement des serveurs."
+    },
+    {
+      "question": "Dans l'analyse du TCO mensuel d'un grand Datacenter (exemple basé sur 50 000 serveurs), quels sont les 4 postes budgétaires de fonctionnement ?",
+      "theme": "05 - Enjeux Physiques, Processus & Structure des Coûts (TCO)",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Coût des serveurs (amortissement sur 3 ans)",
+        "Infrastructure d'énergie et de refroidissement (Power & Cooling Infrastructure amortie sur 15 ans)",
+        "Électricité consommée (Power)",
+        "Autres infrastructures"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le graphique de structure des coûts mensuels ($284,686/mois dans l'exemple) se décompose entre les serveurs (~2,99M$), l'infra énergie/froid (~1,30M$), l'électricité pure (~1,04M$) et autres infrastructures."
+    },
+    {
+      "question": "Quel est le levier stratégique majeur mis en avant dans la conclusion du cours pour permettre aux DSI de maîtriser leurs coûts ?",
+      "theme": "05 - Enjeux Physiques, Processus & Structure des Coûts (TCO)",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "La consolidation (permettant d'agir efficacement sur tous les axes de coûts)",
+        "L'achat continu de serveurs physiques dédiés par application",
+        "L'abandon du support constructeur pour réduire les factures",
+        "La suppression des infrastructures de secours et de climatisation"
+      ],
+      "answer": 0,
+      "explanation": "Le cours conclut que la maîtrise des coûts est un enjeu clé pour les DSI et que 'la consolidation permet d'agir sur les différents axes de coûts'."
+    }
+  ]
+}

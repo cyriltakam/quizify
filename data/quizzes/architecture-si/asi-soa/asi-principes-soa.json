@@ -1,0 +1,623 @@
+{
+  "metadata": {
+    "id": "asi-principes-soa",
+    "module": "Principes SOA",
+    "subjectId": "architecture-si",
+    "chapterId": "asi-soa"
+  },
+  "questions": [
+    {
+      "question": "Qu'est-ce qui caractérise principalement un Système d'Information (SI) de typologie « spécifique » selon le cours ?",
+      "theme": "01 - Architecture du SI : Typologies, Réalités & Modélisation",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Le choix privilégié du développement sur mesure/maison pour répondre aux besoins métiers",
+        "La centralisation exclusive autour d'un unique progiciel de gestion intégré (ERP)",
+        "L'intégration native de plusieurs progiciels du marché du type Best of Breed",
+        "L'absence totale de bases de données relationnelles dans l'entreprise"
+      ],
+      "answer": 0,
+      "explanation": "Dans un SI de type « spécifique », l'entreprise privilégie le développement sur mesure/maison pour répondre à ses besoins, ce qui entraîne souvent des bases de données dispersées et des connexions ad hoc."
+    },
+    {
+      "question": "Quelles sont les conséquences généralement observées dans un SI à dominante « tout intégré » (ERP) ?",
+      "theme": "01 - Architecture du SI : Typologies, Réalités & Modélisation",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Des bases de données plutôt consolidées",
+        "Une informatique plutôt centralisée autour du progiciel",
+        "Une culture IT mono-éditeur très forte",
+        "Une dispersion généralisée des compétences sur des dizaines de langages maison"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Un SI centré sur l'ERP (tout intégré) se caractérise par des bases de données consolidées, une informatique centralisée et une forte culture mono-éditeur."
+    },
+    {
+      "question": "Dans quel contexte d'entreprise le style d'architecture « Best of Breed » est-il le plus fréquemment retenu ?",
+      "theme": "01 - Architecture du SI : Typologies, Réalités & Modélisation",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Lorsque le SI est un vecteur critique de création de valeur nécessitant les meilleurs progiciels spécialisés",
+        "Lorsque l'entreprise souhaite bannir toute forme d'intégration inter-applicative",
+        "Lorsque le budget IT est très faible et impose le développement 100 % interne",
+        "Lorsque l'ensemble des activités métiers peut être couvert par un formulaire papier unique"
+      ],
+      "answer": 0,
+      "explanation": "Le style « Best of Breed » est retenu lorsque le SI est fortement créateur de valeur et nécessite la sélection des meilleurs progiciels du marché pour chaque domaine métiers, rendant l'intégration applicative critique."
+    },
+    {
+      "question": "Selon la matrice de Porter & Millar citée dans le cours, quel style de SI domine dans les secteurs où l'impact IT et le contenu informationnel sont très élevés (ex. Banque, Assurance, Téléphonie) ?",
+      "theme": "01 - Architecture du SI : Typologies, Réalités & Modélisation",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Style « Spécifique » ou « Best of Breed »",
+        "Style « ERP / Tout intégré » exclusif",
+        "Style « Batch traditionnel » sans réseau",
+        "Style « P2P décentralisé »"
+      ],
+      "answer": 0,
+      "explanation": "Pour les secteurs à fort contenu informationnel et forte création de valeur par l'IT (banque, assurance, téléphonie), les architectures dominantes sont de style Spécifique et Best of Breed."
+    },
+    {
+      "question": "Quelles réalités et difficultés majeures caractérisent les SI non urbanisés selon le cours ?",
+      "theme": "01 - Architecture du SI : Typologies, Réalités & Modélisation",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Difficultés à implémenter et intégrer rapidement de nouveaux services",
+        "Persistance et accroissement de la non-qualité ainsi que des vulnérabilités",
+        "Surcoûts d'exploitation et de maintenance",
+        "Absence totale de serveurs physiques dans les Data Centers"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les SI non urbanisés souffrent de difficultés d'intégration rapide, d'accroissement de la non-qualité/vulnérabilités, de surcoûts d'exploitation et de problèmes de communication entre MOA, MOE et Production."
+    },
+    {
+      "question": "Quelles sont les 4 couches d'abstraction (ou vues) de la modélisation du SI présentées dans le cours ?",
+      "theme": "01 - Architecture du SI : Typologies, Réalités & Modélisation",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Vue Métier (Processus et organisation)",
+        "Vue Fonctionnelle (Fonctions supportant les processus)",
+        "Vue Applicative (Blocs applicatifs, messages, données)",
+        "Vue Technique (Matériels, logiciels, socle d'infrastructure)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "La modélisation du SI s'articule rigoureusement autour de 4 vues : Métier, Fonctionnelle, Applicative et Technique."
+    },
+    {
+      "question": "À quels interlocuteurs et rôles au sein de la DSI correspond principalement la vue « fonctionnelle » ?",
+      "theme": "01 - Architecture du SI : Typologies, Réalités & Modélisation",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "L'Assistance à Maîtrise d'Ouvrage (AMOA) et les Architectes Fonctionnels",
+        "Les exploitants et administrateurs système",
+        "Les développeurs et intégrateurs logiciels",
+        "Uniquement les utilisateurs finaux métiers"
+      ],
+      "answer": 0,
+      "explanation": "La vue fonctionnelle correspond aux interlocuteurs de l'AMOA et aux architectes fonctionnels qui définissent les fonctions du SI supportant les processus métier."
+    },
+    {
+      "question": "Quelles sont les 3 exigences fortes et récurrentes qui dictent la rédaction des Schémas Directeurs informatiques ?",
+      "theme": "01 - Architecture du SI : Typologies, Réalités & Modélisation",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Alignement SI-Métier & Transformation Digitale",
+        "Maîtrise du TCO (Total Cost of Ownership)",
+        "Engagement sur le niveau de service via des SLA (Service Level Agreement)",
+        "Externalisation obligatoire de 100 % de l'infrastructure vers le Cloud public"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les Schémas Directeurs actuels sont guidés par l'alignement SI-métier, la maîtrise du TCO (coût global de fonctionnement) et l'engagement de service Garanti par des SLA."
+    },
+    {
+      "question": "Quels sont les 4 enjeux majeurs auxquels doit faire face l'architecture des SI selon le cours ?",
+      "theme": "01 - Architecture du SI : Typologies, Réalités & Modélisation",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "L'agilité (capacité d'évolution des applications)",
+        "La maîtrise des coûts (compromis coût / niveau de service)",
+        "La maîtrise du niveau de service (pilotage du SLA)",
+        "La maîtrise des risques (sinistres, attaques, risques techniques)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Les 4 enjeux majeurs des architectures de SI sont l'agilité, la maîtrise des coûts, la maîtrise du niveau de service et la maîtrise des risques."
+    },
+    {
+      "question": "Quelle est la conséquence directe de l'organisation historique des applications en « silos » cloisonnés ?",
+      "theme": "02 - Principes SOA : Définition, Décloisonnement & Bénéfices",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Une duplication inutile des fonctions métiers et des composants techniques à travers le SI",
+        "Une réutilisation systématique des composants logiciels entre services",
+        "Une réduction drastique du coût total de possession (TCO)",
+        "L'absence d'outils de développement dans les DSI"
+      ],
+      "answer": 0,
+      "explanation": "Le cloisonnement en silos fonctionnels et techniques entraîne une duplication des fonctions applicatives et des composants d'infrastructure au sein du SI."
+    },
+    {
+      "question": "Quelle est la définition exacte d'une Architecture Orientée Service (SOA) d'après le cours ?",
+      "theme": "02 - Principes SOA : Définition, Décloisonnement & Bénéfices",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Une architecture technico-fonctionnelle dans laquelle les fonctions réutilisables du SI sont modélisées et exposées via des standards pour contribuer aux processus Métier",
+        "Un framework propriétaire développé par un éditeur unique pour remplacer la base de données",
+        "Un ensemble de scripts Shell automatisant l'extinction nocturne des serveurs physiques",
+        "Un protocole réseau de niveau 3 remplaçant le protocole IP"
+      ],
+      "answer": 0,
+      "explanation": "La SOA est définie comme une architecture technico-fonctionnelle dans laquelle les fonctions réutilisables du SI sont modélisées et exposées via des standards pour contribuer aux processus métiers."
+    },
+    {
+      "question": "Quels sont les bénéfices intrinsèques apportés par la mise en œuvre d'une architecture SOA ?",
+      "theme": "02 - Principes SOA : Définition, Décloisonnement & Bénéfices",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Favoriser la mutualisation et la réutilisation des fonctions métier",
+        "Contribuer à maîtriser les coûts d'intégration et de maintenance applicative",
+        "Améliorer la réactivité et la qualité des développements",
+        "Recentrer la conception des applications autour des processus métiers"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Les bénéfices intrinsèques de la SOA incluent la mutualisation/réutilisation, la maîtrise des coûts d'intégration/maintenance, la réactivité/fiabilité des développements et le recentrage sur les processus métiers."
+    },
+    {
+      "question": "Parmi les éléments suivants, lesquels constituent des bénéfices indirects d'une SOA déployée à grande échelle ?",
+      "theme": "02 - Principes SOA : Définition, Décloisonnement & Bénéfices",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Favoriser une plus grande standardisation du SI (patterns, formats pivots)",
+        "Améliorer la disponibilité en passant d'un mode Batch nocturne au traitement au fil de l'eau / asynchrone",
+        "Permettre une meilleure ouverture du SI vers ses partenaires extérieurs et filiales",
+        "Supprimer la nécessité de former les équipes informatiques aux nouvelles méthodes"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les bénéfices indirects regroupent la standardisation (formats pivots), l'ouverture du SI aux partenaires et le passage de traitements Batch lourds à des flux événementiels au fil de l'eau."
+    },
+    {
+      "question": "Comment la SOA permet-elle de contourner les contraintes et servitudes des architectures Mainframe historiques ?",
+      "theme": "02 - Principes SOA : Définition, Décloisonnement & Bénéfices",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "En faisant évoluer le SI d'une logique de traitements Batch nocturnes vers un mode de traitement au fil de l'eau et asynchrone",
+        "En remplaçant physiquement tous les Mainframes par des téléphones portables",
+        "En interdisant l'accès aux données de gestion pendant la journée",
+        "En supprimant la couche réseau de l'entreprise"
+      ],
+      "answer": 0,
+      "explanation": "La SOA permet d'amener le SI depuis une architecture Batch à traitements nocturnes vers un mode au fil de l'eau et asynchrone plus souple, libérant l'accès aux données Mainframe."
+    },
+    {
+      "question": "Quelles préoccupations organisationnelles et méthodologiques représentent des risques pour l'adoption de la SOA ?",
+      "theme": "02 - Principes SOA : Définition, Décloisonnement & Bénéfices",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "La gestion d'un changement lourd au niveau des collaborateurs et processus de développement",
+        "Le manque potentiel de support ou de compréhension de la part des Directions Métiers (MOA)",
+        "La nécessité d'investissements initiaux importants pour le socle d'infrastructure (bus, annuaire)",
+        "L'incompatibilité totale entre la SOA et l'utilisation de bases de données"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les freins à l'adoption de la SOA touchent à la conduite du changement, la pédagogie vis-à-vis des MOA (accepter la mutualisation), et les investissements initiaux requis pour les composants d'infrastructure."
+    },
+    {
+      "question": "Quelles craintes récurrentes sont exprimées quant à l'impact de la SOA sur l'architecture technique et applicative ?",
+      "theme": "02 - Principes SOA : Définition, Décloisonnement & Bénéfices",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Difficulté de traçabilité et de suivi d'un traitement de bout en bout dans un environnement distribué",
+        "Risque de dégradation des performances liée à l'ajout d'une couche logique d'indirection",
+        "Complexité d'identification des applicatifs impactés lors de la panne d'un composant mutualisé",
+        "Risques accrus de sécurité dans le contrôle d'accès aux services exposés"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Les craintes techniques concernent le suivi de bout en bout (tracing distribué), les dégradations de performance causées par la couche de services, l'impact des pannes sur composants mutualisés et la sécurité."
+    },
+    {
+      "question": "Quels sont les risques majeurs identifiés dans le cours à « ne pas faire » de SOA au sein d'une DSI ?",
+      "theme": "02 - Principes SOA : Définition, Décloisonnement & Bénéfices",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Voir le SI se complexifier par l'apparition d'initiatives de services isolées et non cadrées",
+        "Maintenir le SI dans une logique d'organisation en silos étanches incapable d'évoluer en mode matriciel",
+        "Limiter la portée des projets transverses (BPM, GED, Portail) par manque de cadre d'exposition structuré",
+        "Rendre impossible l'achat de matériels informatiques de bureau"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Ne pas cadrer la SOA expose la DSI au développement sauvage de services non normés, au maintien des silos applicatifs et à l'inefficacité des grands projets transverses."
+    },
+    {
+      "question": "Que signifie la propriété « stateless » (sans état) pour un service au sens de la SOA ?",
+      "theme": "03 - Définition, Caractéristiques & Gouvernance des Services",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Le service fonctionne de manière autonome et son hébergeur ne doit mémoriser aucune information de contexte liée à l'appelant",
+        "Le service n'a pas le droit d'effectuer de calculs mathématiques",
+        "Le service s'arrête définitivement dès qu'une erreur réseau survient",
+        "Le service est obligatoirement stocké dans une mémoire morte non réinscriptible"
+      ],
+      "answer": 0,
+      "explanation": "Un service est stateless lorsqu'il ne préjuge pas de l'état de l'appelant et ne conserve pas d'information de contexte entre deux appels : son résultat dépend uniquement des paramètres d'entrée."
+    },
+    {
+      "question": "Quelles sont les quatre caractéristiques fondamentales d'un service SOA selon le cours ?",
+      "theme": "03 - Définition, Caractéristiques & Gouvernance des Services",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Réutilisable",
+        "Composable",
+        "Autonome / Indépendant",
+        "À granularité variable"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Les 4 caractéristiques clés d'un service SOA sont d'être Réutilisable, Composable, Autonome/Indépendant et à Granularité variable."
+    },
+    {
+      "question": "Que précise le contrat d'interface d'un service dans sa dimension « sémantique » ?",
+      "theme": "03 - Définition, Caractéristiques & Gouvernance des Services",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Les règles et contraintes d'exécution du service, incluant les pré-conditions, post-conditions et exceptions",
+        "Uniquement la structure XML/WSDL du message d'entrée",
+        "Le coût financier exact en euros de chaque appel système",
+        "La marque du serveur physique hébergeant le code source"
+      ],
+      "answer": 0,
+      "explanation": "Tandis que la dimension syntaxique gère les structures de messages (WSDL), la dimension sémantique précise les règles métiers, contraintes, pré/post-conditions et gestion des exceptions."
+    },
+    {
+      "question": "Quels éléments sont définis au niveau du contrat de Qualité de Service (QoS) d'un service SOA ?",
+      "theme": "03 - Définition, Caractéristiques & Gouvernance des Services",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Les engagements de temps de réponse maximum et les conditions de montée en charge",
+        "Les plages horaires d'ouverture et de disponibilité du service",
+        "Le temps de reprise après interruption (GTR)",
+        "Les règles de gestion des évolutions et du versioning"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le contrat de QoS encadre les temps de réponse, la montée en charge, les plages de disponibilité, la reprise sur incident et les règles d'évolution du service."
+    },
+    {
+      "question": "Comment le cours distingue-t-il la typologie des services entre Service Métier, Service Applicatif et Service Technique ?",
+      "theme": "03 - Définition, Caractéristiques & Gouvernance des Services",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Le Service Métier participe à un processus fonctionnel, le Service Applicatif expose une fonction informatique support, et le Service Technique expose un composant d'infrastructure",
+        "Le Service Métier est codé en Java, le Service Applicatif en C# et le Service Technique en SQL",
+        "Le Service Métier s'exécute la nuit, le Service Applicatif le matin et le Service Technique l'après-midi",
+        "Il n'existe aucune différence, les trois termes sont rigoureusement synonymes"
+      ],
+      "answer": 0,
+      "explanation": "La typologie hiérarchise : Service Métier/Fonctionnel (processus métier), Service Applicatif (fonction informatique exposée) et Service Technique (composant technique réutilisable)."
+    },
+    {
+      "question": "Comment s'effectue le découplage entre consommateur et fournisseur au sein d'une SOA ?",
+      "theme": "03 - Définition, Caractéristiques & Gouvernance des Services",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Par l'absence d'adressage direct (médiation via Annuaire/ESB) et par l'indépendance technologique assurée par des standards",
+        "Par un câblage physique dédié entre chaque poste client et la base de données",
+        "En interdisant aux consommateurs de connaître le nom fonctionnel du service",
+        "En obligeant l'utilisation du même langage de programmation des deux côtés"
+      ],
+      "answer": 0,
+      "explanation": "Le découplage SOA est à la fois logique/physique (pas d'adressage direct via l'annuaire/ESB) et technologique (échanges basés sur des standards comme les Web Services)."
+    },
+    {
+      "question": "Quelles sont les 4 étapes fondamentales de la gestion du cycle de vie d'un service SOA ?",
+      "theme": "03 - Définition, Caractéristiques & Gouvernance des Services",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Identifier et concevoir (méthodologie, contrats)",
+        "Développer (homogénéité, réutilisation)",
+        "Intégrer et déployer (sécurité, orchestration)",
+        "Exploiter et superviser (SLA, KPI, versioning)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "La gouvernance du cycle de vie comprend : 1. Identifier/Concevoir, 2. Développer, 3. Intégrer/Déployer, et 4. Exploiter/Superviser."
+    },
+    {
+      "question": "Quels sont les composants clés d'infrastructure constituant le socle technique d'une architecture SOA ?",
+      "theme": "03 - Définition, Caractéristiques & Gouvernance des Services",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Bus de services (ESB/EAI) pour le routage et la transformation",
+        "Référentiel / Annuaire de services pour la découverte",
+        "Moteur BPM d'orchestration et de workflow humain",
+        "Moteur de règles métier (BRMS) et Supervision (BAM)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le socle d'infrastructure SOA comprend l'ESB, l'Annuaire/Registry, le Moteur d'orchestration/Workflow BPM, le Moteur de règles et les outils de supervision/monitoring (BAM)."
+    },
+    {
+      "question": "Quel est le rôle spécifique du moteur d'orchestration (BPM) au sein du socle SOA ?",
+      "theme": "03 - Définition, Caractéristiques & Gouvernance des Services",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Modéliser et exécuter des processus complexes en enchaînant des services avec gestion transactionnelle et de compensation",
+        "Remplacer les cartes réseau des serveurs d'application",
+        "Stocker les fichiers de log au format texte brut",
+        "Chiffrer les disques durs physiques du Data Center"
+      ],
+      "answer": 0,
+      "explanation": "Le moteur d'orchestration modélise et exécute les processus métiers complexes en coordonnant l'appel aux différents services, en gérant le contexte de processus et les mécanismes de compensation transactionnelle."
+    },
+    {
+      "question": "Quelle est la question centrale que se pose l'Urbaniste du SI vis-à-vis de l'architecture SOA ?",
+      "theme": "04 - Urbanisation & Accostage SOA",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Comment s'assurer que les visions processus et fonctionnelles s'accosteront de manière pertinente avec les architectures applicatives et techniques",
+        "Quel est le prix au mètre carré de la salle des serveurs",
+        "Comment interdire toute évolution des logiciels existants",
+        "Comment supprimer les couches fonctionnelles du modèle"
+      ],
+      "answer": 0,
+      "explanation": "L'urbaniste cherche à garantir l'accostage et l'alignement entre les cibles fonctionnelles/processus et l'architecture applicative et technique sous-jacente."
+    },
+    {
+      "question": "Quel risque court une DSI qui mène une démarche d'urbanisation SANS vision ni cible SOA sous-jacente ?",
+      "theme": "04 - Urbanisation & Accostage SOA",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "L'urbanisation reste théorique et est vécue par les équipes MOE comme une contrainte sans valeur ajoutée",
+        "Le SI devient instantanément trop rapide pour les utilisateurs",
+        "Les serveurs tombent immédiatement en panne matérielle",
+        "Les langages de programmation ne peuvent plus être compilés"
+      ],
+      "answer": 0,
+      "explanation": "Une démarche d'urbanisation menée sans cible SOA technique produit des modèles fonctionnels déconnectés du terrain, perçus par la MOE comme une contrainte théorique sans apport opérationnel."
+    },
+    {
+      "question": "Quel est le risque de lancer une démarche SOA SANS vision préalable d'urbanisme du SI ?",
+      "theme": "04 - Urbanisation & Accostage SOA",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Les services métiers ne sont pas définis de manière exhaustive par méconnaissance des processus, et l'orchestration devient un sujet purement technique",
+        "Les licences logicielles deviennent gratuites",
+        "Les bases de données s'effacent automatiquement",
+        "Les utilisateurs métiers refusent d'utiliser leurs ordinateurs"
+      ],
+      "answer": 0,
+      "explanation": "Sans urbanisme, l'identification des services est incomplète (manque de cartographie processus), et les projets SOA dérivent vers de l'intégration technique de bas niveau."
+    },
+    {
+      "question": "Quels outils d'urbanisme servent de support pour réaliser l'« accostage » entre la vision fonctionnelle et les services SOA ?",
+      "theme": "04 - Urbanisation & Accostage SOA",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Le Plan d'Occupation des Sols (POS) pour la découpe en domaines fonctionnels",
+        "Le Modèle d'Objets Métier (MOM) pour la structuration des données",
+        "L'analyse des processus métiers (BPMN) comme première étape d'identification",
+        "Le manuel de câblage électrique des baies"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "L'accostage Urbanisme-SOA repose sur le POS (Plan d'Occupation des Sols), le MOM (Modèle d'Objets Métier) et la modélisation des processus métiers."
+    },
+    {
+      "question": "Quel piège d'architecture survient si l'on systématise l'usage du moteur d'orchestration pour tous les services du SI ?",
+      "theme": "04 - Urbanisation & Accostage SOA",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Des problèmes majeurs de dégradation des performances pour des services simples qui n'en nécessitent pas",
+        "Une baisse immédiate du coût des serveurs",
+        "L'impossibilité de créer des fichiers XML",
+        "Une obligation légale de changer d'éditeur logiciel"
+      ],
+      "answer": 0,
+      "explanation": "Systématiser l'orchestrateur centralisé pour des appels de services simples introduit de la latence inutile et crée un goulot d'étranglement qui nuit gravement aux performances globale."
+    },
+    {
+      "question": "Quelle est la différence fondamentale entre l'approche « Top-Down » et l'approche « Bottom-Up » dans la mise en œuvre de la SOA ?",
+      "theme": "05 - Démarches de Mise en Œuvre & Organisation",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "L'approche Top-Down part des processus métiers pour identifier les services, tandis que le Bottom-Up part des applications existantes pour exposer des services applicatifs",
+        "Le Top-Down est réservé aux serveurs Linux et le Bottom-Up aux serveurs Windows",
+        "Le Top-Down est exécuté la nuit et le Bottom-Up le jour",
+        "Il s'agit de deux termes désignant exactement la même méthode d'agilité"
+      ],
+      "answer": 0,
+      "explanation": "L'approche Top-Down descend du périmètre métier (processus) vers les services, tandis que la démarche Bottom-Up remonte des applications existantes vers l'exposition de services réutilisables."
+    },
+    {
+      "question": "En quoi consiste la démarche d'identification des services SOA dite « Meet in the Middle » ?",
+      "theme": "05 - Démarches de Mise en Œuvre & Organisation",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Elle combine la vision haut en bas des processus fonctionnels (MOA) avec la vision bas en haut des applications existantes (MOE) pour faire émerger les services",
+        "Elle impose de réunir tous les développeurs au milieu de la salle de réunion",
+        "Elle consiste à supprimer la couche applicative intermédiaire",
+        "Elle sous-traite la conception des services à deux prestataires concurrents"
+      ],
+      "answer": 0,
+      "explanation": "L'approche « Meet in the Middle » réconcilie la démarche fonctionnelle (processus/SFG) de la MOA et la réalité applicative du SI existant portée par la MOE."
+    },
+    {
+      "question": "Lors de l'Étape 0 de la méthode « Meet in the Middle », quelle règle de granularité stricte est fixée pour la description des activités fonctionnelles (BPMN/SFG) ?",
+      "theme": "05 - Démarches de Mise en Œuvre & Organisation",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Une activité ne doit manipuler plus d'un objet métier et ne doit pas détailler de fonctions techniques de bas niveau (ex. copie de fichier)",
+        "Chaque activité doit contenir au moins 50 lignes de code SQL",
+        "Chaque activité doit impérativement durer plus de 24 heures",
+        "Les activités ne doivent comporter aucun nom ni description"
+      ],
+      "answer": 0,
+      "explanation": "Au niveau SFG/BPMN, la granularité exige qu'une activité manipulât un seul objet métier du MOM à la fois et s'abstienne de décrire la tuyauterie technique."
+    },
+    {
+      "question": "À l'Étape 2c de la démarche, quelles opérations doivent être automatiquement définies pour chaque nouvel objet métier du MOM non porté par un système externe ?",
+      "theme": "05 - Démarches de Mise en Œuvre & Organisation",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Les opérations CRUD (Create, Read, Update, Delete)",
+        "Les opérations de transition d'état du diagramme d'état-transition de l'objet",
+        "L'archivage physique sur bande magnétique",
+        "La réécriture complète du système d'exploitation"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Pour tout nouvel objet métier du MOM, il convient d'exposer les services élémentaires d'accès (CRUD) et les services de transition d'état associés à son cycle de vie."
+    },
+    {
+      "question": "À l'Étape 4 de la méthode Meet in the Middle, que convient-il de faire si un service applicatif existant ne couvre qu'une partie d'une activité du processus ?",
+      "theme": "05 - Démarches de Mise en Œuvre & Organisation",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Définir un nouveau service composite ad hoc avec son contrat de service spécifique",
+        "Annuler l'ensemble du projet d'urbanisation",
+        "Modifier le code de l'application sans documenter le contrat",
+        "Forcer l'utilisateur à effectuer l'action manuellement"
+      ],
+      "answer": 0,
+      "explanation": "En cas de décalage entre service existant et activité requise, on crée un service composite qui assemble les éléments nécessaires et expose le contrat adéquat."
+    },
+    {
+      "question": "Quelles nouvelles structures ou rôles organisationnels émergent dans la DSI avec la gouvernance d'une démarche SOA ?",
+      "theme": "05 - Démarches de Mise en Œuvre & Organisation",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Cellule Urbanisme (maintien des référentiels, cartographie)",
+        "Cellule Architecture (garante de la cohésion, des frameworks et du socle SOA)",
+        "Architecte de services (rôle transversal garant de la réutilisabilité)",
+        "Comité de gouvernance des services et gestion du cycle de vie"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "La SOA transforme l'organisation en instaurant ou renforçant les cellules d'Urbanisme, d'Architecture, les rôles d'Architecte de services et les instances de gouvernance du cycle de vie."
+    },
+    {
+      "question": "Sur quels grands piliers de la DSI la SOA a-t-elle un impact structurant selon la rétrospective du cours ?",
+      "theme": "05 - Démarches de Mise en Œuvre & Organisation",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Organisation (nouveaux rôles, répartition MOA/MOE)",
+        "Méthodologie (spécification des services, granularité, taxonomie)",
+        "Gouvernance (cycle de vie, comités, accompagnement au changement)",
+        "Architecture Technique & Financement (socle SOA, modèles de facturation/recouvrement)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "La SOA n'est pas qu'une technologie : elle réimpacte profondément l'Organisation, la Méthodologie projet, la Gouvernance et les modèles de Financement de la DSI."
+    }
+  ]
+}

@@ -1,0 +1,505 @@
+{
+  "metadata": {
+    "id": "asi-architecture-logicielle-patterns-echange",
+    "module": "Architecture logicielle et Patterns d'échange",
+    "subjectId": "architecture-si",
+    "chapterId": "asi-architecture-logicielle"
+  },
+  "questions": [
+    {
+      "question": "Selon la frise chronologique de l'évolution du SI, dans quel ordre historique sont apparues ces étapes technologiques clés ?",
+      "theme": "Historique du SI",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Mainframe (70s) -> Micro-informatique (80s) -> Client-Serveur/ERP (90s) -> Internet (1996) -> EAI/ESB (1997) -> Serveurs d'Applications (1998) -> SOA (2001) -> Virtualisation/Cloud (2010)",
+        "Client-Serveur (70s) -> Mainframe (80s) -> Internet (1990) -> Cloud (1995) -> SOA (2010)",
+        "Micro-informatique (70s) -> ERP (1980) -> Mainframe (1990) -> Serveurs d'Applications (2000)",
+        "Internet (70s) -> Mainframe (80s) -> SOA (1990) -> Client-Serveur (2000)"
+      ],
+      "answer": 0,
+      "explanation": "Le cours retrace l'évolution historique du SI : Années 70 (Mainframe), Années 80 (Micro-informatique), Années 90 (Client-serveur et ERP), 1996 (Internet), 1997 (EAI/ESB), 1998 (Serveurs d'applications), 2001 (SOA), et 2010 (Virtualisation / Cloud)."
+    },
+    {
+      "question": "Quelles sont les caractéristiques fondamentales d'une application de type Mainframe (Host) ?",
+      "theme": "Architecture Mainframe",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Le serveur prend tout en charge : tous les traitements s'exécutent sur le mainframe et les données y sont hébergées.",
+        "L'application est centralisée par définition.",
+        "Le poste utilisateur ne s'occupe que de l'affichage en mode caractère.",
+        "Les traitements métier sont exécutés en local sur le poste de travail de l'utilisateur."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "En architecture Mainframe, le serveur centralisé héberge les données et exécute la totalité des traitements métier. Le poste de travail agit comme un simple terminal passif assurant uniquement l'affichage en mode caractère."
+    },
+    {
+      "question": "Quel est l'impact réseau d'une application Mainframe accédant au Host en mode caractère ?",
+      "theme": "Architecture Mainframe",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "La bande passante requise est très faible (9,6 kbit/s par session) et le trafic réseau est très prévisible.",
+        "La bande passante requise est de 64 kbit/s par session et le trafic est très instable.",
+        "Elle nécessite impérativement une liaison fibre optique dédiée de 1 Gbit/s.",
+        "Le trafic réseau est totalement imprévisible et dépend des graphismes de l'écran."
+      ],
+      "answer": 0,
+      "explanation": "Puisque seuls des caractères texte sont transmis entre le terminal et le mainframe, la bande passante requise est extrêmement faible (9,6 kbit/s par session) et le trafic réseau s'avère très prévisible."
+    },
+    {
+      "question": "Quels inconvénients et lourdeurs de l'architecture Client-Serveur (C/S) ont poussé le SI vers les technologies Web ?",
+      "theme": "Architecture Client-Serveur",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Technologies propriétaires (ex: Forté, PowerBuilder, SQLWindows, Progress, Delphi, Natstar).",
+        "Trafic réseau lourd (64 kbit/s par session) inadapté aux contraintes de bande passante du réseau étendu WAN (cantonné au LAN).",
+        "Déploiement et maintenance coûteux de logiciels clients lourds sur des postes Windows.",
+        "Incapacité absolue à se connecter à un SGBD relationnel."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les trois lourdeurs majeures du client-serveur sont : des technologies propriétaires locked-in, un trafic réseau incompatible avec le WAN (64 kbit/s par session limitant le C/S au réseau local LAN), et la gestion complexe/coûteuse du déploiement de clients lourds Windows."
+    },
+    {
+      "question": "Dans une architecture applicative N-tiers, quelles sont les 3 logiques de traitement strictement dissociées et pour quelles raisons ?",
+      "theme": "Architecture Client-Serveur",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Logique de présentation, logique métier et logique d'accès aux BDD ; pour mieux répartir la charge et maximiser la ré-utilisation.",
+        "Logique réseau, logique stockage et logique sécurité ; pour réduire les coûts de licence Microsoft.",
+        "Logique batch, logique synchrone et logique asynchrone ; pour éliminer les serveurs d'applications.",
+        "Logique HTML, logique CSS et logique JavaScript ; pour exécuter le code sans serveur."
+      ],
+      "answer": 0,
+      "explanation": "L'architecture N-tiers isole la présentation (écrans), la logique métier (calculs et règles de gestion) et l'accès aux bases de données (persistance) afin de mieux répartir la charge de calcul et de favoriser la réutilisation des composants."
+    },
+    {
+      "question": "Parmi ces technologies, lesquelles sont des exemples historiques de langages/outils Client-Serveur cités dans le cours ?",
+      "theme": "Architecture Client-Serveur",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "PowerBuilder et Delphi",
+        "Forté et SQLWindows",
+        "Progress et Natstar",
+        "React Native et Flutter"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le cours cite explicitement Forté, PowerBuilder, SQLWindows, Progress, Delphi et Natstar comme exemples de technologies propriétaires client-serveur."
+    },
+    {
+      "question": "Comment le binôme HTML / HTTP est-il caractérisé dans le cadre des technologies du Web 1.0 ?",
+      "theme": "Client Léger Web 1.0",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "HTML est un langage à base de balises définissant le rendu visuel (standard, évolue lentement) ; HTTP est un protocole de transfert stateless (standard, évolue peu).",
+        "HTML est un protocole d'interconnexion réseau ; HTTP est un langage de programmation orienté objet.",
+        "HTML et HTTP sont des standards propriétaires développés par Microsoft pour Windows Server.",
+        "HTML est un moteur de base de données ; HTTP est un format d'échange de fichiers batch."
+      ],
+      "answer": 0,
+      "explanation": "Les technologies du Web reposent sur le navigateur et le binôme HTML (langage de balisage standard pour le rendu visuel) et HTTP (protocole standard de transfert hypertexte sans état / stateless)."
+    },
+    {
+      "question": "Quelles sont les trois étapes de l'introduction progressive des technologies Web dans le système d'information ?",
+      "theme": "Client Léger Web 1.0",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Étape 1 : diffusion d'informations plates (sites statiques) -> Étape 2 : diffusion d'informations à la volée (sites dynamiques SGBDR) -> Étape 3 : standardisation autour d'un modèle centré Web avec serveur d'applications.",
+        "Étape 1 : Web3 -> Étape 2 : Web2 -> Étape 3 : Web1.",
+        "Étape 1 : applications mobiles -> Étape 2 : sites statiques -> Étape 3 : Mainframe.",
+        "Étape 1 : Web Services SOAP -> Étape 2 : sites PHP -> Étape 3 : fichiers batch."
+      ],
+      "answer": 0,
+      "explanation": "L'intégration du Web dans le SI s'est faite par : 1) Sites statiques (HTML simple envoyé par le serveur web), 2) Sites dynamiques (pages générées à la volée via des scripts comme PHP et une BDD), 3) Modèle applicatif centré Web articulé autour d'un serveur d'applications."
+    },
+    {
+      "question": "Qu'est-ce qu'un serveur d'applications d'entreprise et quel est son apport principal pour le développement logiciel ?",
+      "theme": "Serveur d'Applications & J2EE",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "C'est un super-système d'exploitation qui mutualise des services techniques récurrents (sécurité, transactions, messagerie) ; l'application est écrite pour cet environnement standardisé et non pour un OS spécifique.",
+        "C'est une machine physique dédiée uniquement au stockage de fichiers PDF.",
+        "C'est un logiciel installé sur le poste client pour accélérer l'affichage des images PNG.",
+        "C'est un outil d'automatisation des envois d'emails marketing de masse."
+      ],
+      "answer": 0,
+      "explanation": "Le serveur d'applications offre un super-OS applicatif qui prend en charge les services techniques communs (transactions, sécurité, annuaire, messaging). L'application d'entreprise n'est plus liée à un OS physique (Windows, Unix) mais s'exécute dans ce conteneur standardisé."
+    },
+    {
+      "question": "Quelle est la relation entre Java, J2EE et le serveur d'applications ?",
+      "theme": "Serveur d'Applications & J2EE",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Java est le langage de programmation utilisé.",
+        "J2EE (Java 2 Enterprise Edition) regroupe les spécifications de services nécessaires à une application Web d'entreprise.",
+        "Le serveur d'applications met en œuvre et exécute l'application J2EE écrite en Java.",
+        "En pratique, une application J2EE fonctionne toujours de manière totalement transparente sur n'importe quel serveur d'applications certifié."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Java est le langage, J2EE regroupe les services d'entreprise et le serveur d'applications exécute le tout. Le cours note une réserve importante : si en théorie la certification garantit la portabilité parfaite entre serveurs J2EE, en pratique ce n'est jamais le cas sans adaptations."
+    },
+    {
+      "question": "Quels sont les avantages qui ont expliqué le succès du modèle J2EE dans l'industrie logicielle d'après le cours ?",
+      "theme": "Serveur d'Applications & J2EE",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "C'est un modèle éprouvé (plus de 15 ans de maturité).",
+        "Il permet une rationalisation efficace des développements.",
+        "Les compétences sont abordables car Java est largement enseigné.",
+        "Il produit des applications qui sont 'naturellement' Web."
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le modèle J2EE s'est imposé grâce à sa maturité (+15 ans), la rationalisation des développements, la disponibilité des compétences Java sur le marché du travail et la nature nativement Web des applications produites."
+    },
+    {
+      "question": "Comment la réponse de Microsoft (.NET) se structure-t-elle par rapport au modèle serveur d'applications J2EE ?",
+      "theme": "Technologies .NET",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Le produit 'serveur d'applications' n'existe pas en tant que tel chez Microsoft : la technologie .NET est intégrée directement dans ses produits (Windows Server, SQL Server, Exchange) avec une machine virtuelle multi-langage.",
+        "Microsoft vend un serveur d'applications externe appelé 'J2EE Microsoft Server'.",
+        "Microsoft impose l'usage exclusif du langage Java dans son environnement .NET.",
+        ".NET fonctionne uniquement sous les systèmes d'exploitation Linux et Mainframe."
+      ],
+      "answer": 0,
+      "explanation": "Chez Microsoft, il n'existe pas de produit autonome 'serveur d'applications' : la plateforme .NET est intégrée aux briques serveur (Windows Server, SQL Server...). Elle s'appuie sur une machine virtuelle basée sur le multi-langage, offrant de nombreux services mais restant plus restrictive et peu utilisée dans les SI très industrialisés."
+    },
+    {
+      "question": "Quelles étaient les limitations majeures des interfaces de type 'Client léger' de première génération (Web 1.0) ?",
+      "theme": "Web 2.0 & HTML5",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Peu d'éléments dynamiques, pas d'animation ni de multimédia natif.",
+        "Nécessité de demander/recharger une page complète pour obtenir de nouvelles données.",
+        "Absence de mode de fonctionnement hors ligne (offline).",
+        "Incompatibilité avec les bases de données Oracle et SQL Server."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les limitations du Web 1.0 concernaient la pauvreté dynamique des interfaces, l'obligation de recharger la page complète HTTP à chaque échange de données et l'impossibilité de travailler en mode hors ligne."
+    },
+    {
+      "question": "Avant l'arrivée de HTML5, quelle technologie propriétaire s'était imposée de fait sur 98% des postes de travail pour pallier les manques du Web 1.0 ?",
+      "theme": "Web 2.0 & HTML5",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Flash Player (Adobe Flash/Flex)",
+        "Silverlight (Microsoft)",
+        "Java Applets",
+        "ActiveX"
+      ],
+      "answer": 0,
+      "explanation": "Pour offrir de la richesse multimédia et dynamique (Rich Internet Application), Flash Player s'était imposé de fait sur 98% des postes connectés, entraînant un problème de dé-standardisation au profit d'une technologie propriétaire."
+    },
+    {
+      "question": "Quelles sont les avancées majeures apportées par la révision majeure HTML5 selon le cours ?",
+      "theme": "Web 2.0 & HTML5",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Lecteur vidéo et audio propre et personnalisable par CSS.",
+        "Balise Canvas permettant d'intégrer des dessins vectoriels et graphismes dynamiques programmables en JS.",
+        "Prise en charge du mode hors ligne et persistance des données via des variables de stockage supérieures aux cookies.",
+        "Widgets insérés dans iFrames pouvant communiquer entre eux par envoi de messages."
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "HTML5 ré-impose le standard grâce à la vidéo/audio native, la balise Canvas interactive JS, la communication inter-widgets par messages, le mode offline, et le stockage de session/local étendu."
+    },
+    {
+      "question": "Concernant le développement mobile cross-platform, quelles sont les caractéristiques techniques de la solution Xamarin ?",
+      "theme": "Développement Mobile Cross-Platform",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Rachetée en 2016 par Microsoft, elle utilise le langage C# avec environ 75% de code commun.",
+        "Le code C# est compilé en un langage intermédiaire (ECMA CIL).",
+        "Sous Android, MonoVM et JIT compilent en natif (avec les ACWs pour invoquer les méthodes natives) ; sous iOS, le SDK Mtouch convertit le CIL en natif (AOT).",
+        "Son rendu est hybride à travers un composant WebView Chromium."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Xamarin (Microsoft 2016) utilise C# (75% code commun) compilé en CIL. Sur Android, MonoVM + JIT (avec ACW) gère l'exécution ; sur iOS, Mtouch effectue une compilation AOT (Ahead-Of-Time). Le rendu final de Xamarin est NATIF (et non hybride)."
+    },
+    {
+      "question": "Quelles sont les caractéristiques clés de la solution mobile React Native (Facebook) ?",
+      "theme": "Développement Mobile Cross-Platform",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Développé en 2015 par Facebook, langage JS / ReactJS avec 100% de code commun.",
+        "Ses librairies JavaScript invoquent et orchestrent des composants UI natifs via un Bridge.",
+        "Le moteur JavaScript sous Android et iOS est JavaScriptCore.",
+        "Elle est utilisée par Facebook (Events), Instagram (Push notification settings, Edit profile) et Airbnb (navigation)."
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "React Native (FB 2015) repose sur JS/ReactJS (100% code commun). Son moteur JavaScriptCore fait communiquer le code JS avec les composants UI natifs via un Bridge. Le cours mentionne les retour d'expérience (REX) de Facebook, Instagram et Airbnb."
+    },
+    {
+      "question": "Comment fonctionnent les solutions mobiles Cordova (PhoneGap) et NativeScript (Telerik) ?",
+      "theme": "Développement Mobile Cross-Platform",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Cordova (2009, Apache) ouvre une WebView (Chromium/Safari) avec rendu Hybride (100% HTML/CSS/JS) ; NativeScript (2014, Telerik) orchestre des composants natifs en JS/TS/Angular2 avec rendu Natif (90% code commun, V8/JavaScriptCore).",
+        "Cordova et NativeScript sont deux outils de compilation C++ pour serveurs Mainframe.",
+        "Cordova fait du rendu natif sans WebView tandis que NativeScript nécessite obligatoirement l'installation d'un plugin Flash.",
+        "NativeScript a été développé par Microsoft en 2016 pour remplacer C#."
+      ],
+      "answer": 0,
+      "explanation": "Cordova (Apache 2009) s'appuie sur une WebView embarquée pour un rendu hybride. NativeScript (Telerik 2014) utilise JS/TS/Angular2 pour invoquer directement des composants natifs (rendu natif, 90% code commun)."
+    },
+    {
+      "question": "En matière d'intégration du SI, quelle est la distinction exacte entre un flux de données privé et un flux de données public ?",
+      "theme": "Flux de données & Typologie",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Flux privé : flux intra-application (ex: entre modules d'un ERP) ; Flux public : flux entre N applications distinctes.",
+        "Flux privé : flux chiffré SSL ; Flux public : flux lisible en clair sur Internet.",
+        "Flux privé : flux de moins de 1 Mo ; Flux public : flux de plus de 10 Go.",
+        "Flux privé : flux exécuté le jour ; Flux public : flux exécuté la nuit."
+      ],
+      "answer": 0,
+      "explanation": "Un flux privé circule au sein d'une même application (ex: entre modules d'un ERP). Un flux public s'échange entre des applications indépendantes qui produisent/consomment des données ; la gestion des flux publics est le cœur de la flexibilité du SI."
+    },
+    {
+      "question": "Quelle est la différence entre un flux AtoA (Application to Application) et un flux BtoB (Business to Business) ?",
+      "theme": "Flux de données & Typologie",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "AtoA : flux inter-applications sur un périmètre intra-entreprise ; BtoB : flux inter-applications sur un périmètre inter-entreprises/filiales (sort d'un site géographique).",
+        "AtoA : flux de données texte ; BtoB : flux de données vocales.",
+        "AtoA : flux gratuit ; BtoB : flux payant.",
+        "AtoA : flux synchrone ; BtoB : flux obligatoirement manuel."
+      ],
+      "answer": 0,
+      "explanation": "Les flux AtoA relient les applications à l'intérieur du périmètre de l'entreprise. Les flux BtoB gèrent les échanges de données avec l'extérieur (partenaires, clients, fournisseurs, filiales distant) ce qui implique une sortie du site géographique."
+    },
+    {
+      "question": "Quelles sont les définitions exactes des paires de concepts caractérisant la typologie des flux dans le SI ?",
+      "theme": "Flux de données & Typologie",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Masse (lots/grands volumes, ex: DWH) vs Unitaire (transmises 1 à 1, ex: commandes/production).",
+        "Cadencé (heure prédéterminée) vs Au fil de l'eau (transmis dès mise à jour à la source).",
+        "Synchrone (A et B simultanément disponibles en live) vs Asynchrone (différé via zone tampon).",
+        "Transactionnel (impossible que A émette sans que B ne reçoive : atomicité de l'opération)."
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le cours définit précisément ces dimensions : Masse/Unitaire (granularité), Cadencé/Fil de l'eau (déclenchement), Synchrone/Asynchrone (mode temporel et disponibilité), et Transactionnel (garantie fonctionnelle d'atomicité d'échange)."
+    },
+    {
+      "question": "Quelles sont les caractéristiques fondamentales et les 2 grandes qualités d'un Middleware Orienté Message (MOM) ?",
+      "theme": "Middleware & MOM",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "C'est un bus logiciel de transport (le transport public par excellence du SI).",
+        "Il est conçu pour transporter de petits messages (quelques Méga-octets tout au plus).",
+        "Qualité 1 : Il garantit la livraison des messages.",
+        "Qualité 2 : Il gère des files d'attente permettant des échanges asynchrones entre applications non disponibles simultanément."
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le MOM est le 'transport public' du SI pour de petits messages (quelques Mo max). Ses 2 atouts majeurs sont la garantie formelle d'acheminement des messages et le découplage temporel asynchrone via la gestion de files d'attente (queues)."
+    },
+    {
+      "question": "Quels sont les principaux éditeurs de MOM et que désigne l'expression 'MOM JMS' ?",
+      "theme": "Middleware & MOM",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "WebSphere MQ (IBM), MSMQ (Microsoft) et TIBCO sont des fournisseurs majeurs.",
+        "Le terme 'MOM JMS' fait allusion au standard J2EE (Java Message Service) relatif à ces bus asynchrones.",
+        "WebSphere JMS et TIBCO EMS sont des implémentations de JMS.",
+        "JMS est un langage de programmation compilé créé par Microsoft."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les MOM phares sont WebSphere MQ (IBM), MSMQ (Microsoft) et TIBCO. Le standard J2EE associé à ces bus asynchrones est JMS (Java Message Service), mis en œuvre par des produits comme WebSphere JMS ou TIBCO EMS."
+    },
+    {
+      "question": "Que signifie le sigle ETL et quel est le rôle d'un progiciel d'ETL ?",
+      "theme": "ETL & Batch",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Extract, Transform, Load : progiciel qui industrialise le Batch pour extraire l'information d'une base A, la mettre en forme et la charger dans une base B.",
+        "Enterprise Total Logging : outil de surveillance du réseau LAN.",
+        "Electronic Transfer Level : couche matérielle des routeurs CISCO.",
+        "Encryption Tools Library : bibliothèque de clés de chiffrement."
+      ],
+      "answer": 0,
+      "explanation": "ETL signifie Extract, Transform, Load. C'est un progiciel qui industrialise les traitements Batch pour les grands volumes de données en fournissant des connecteurs BDD, des outils de transformation sophistiqués et une supervision."
+    },
+    {
+      "question": "Parmi les suivants, quels sont des fournisseurs et produits de progiciels ETL cités dans le cours ?",
+      "theme": "ETL & Batch",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Informatica (PowerCenter, PowerMart)",
+        "IBM (Information Integration) et Oracle ODI",
+        "Business Objects, Hummingbird et Information Builders",
+        "BEA Tuxedo et IBM CICS"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Informatica, IBM, Oracle (ODI), Business Objects, Hummingbird et Information Builders sont des acteurs ETL cités dans le cours. BEA Tuxedo et IBM CICS sont quant à eux des moniteurs transactionnels (TP)."
+    },
+    {
+      "question": "Quelles sont les fonctions assumées par un progiciel d'EAI (Enterprise Application Integration) ?",
+      "theme": "EAI & ESB",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Transport des messages",
+        "Transformation des formats de données",
+        "Routage des messages",
+        "Orchestration des processus métier (BPM)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Progiciel d'intégration ambitieux ('îlotier du SI'), l'EAI est l'outil par excellence des échanges événementiels de petits messages. Il cumule 4 fonctions : Transport, Transformation, Routage et Orchestration de processus."
+    },
+    {
+      "question": "Quelles briques et technologies composent l'infrastructure standardisée d'un Enterprise Service Bus (ESB) ?",
+      "theme": "EAI & ESB",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Socle J2EE avec connecteurs et transports : MOM JMS, connecteurs JCA, SOAP/HTTP (Web Services).",
+        "Routage & Transformation : XSL, XSLT, XQuery, WS-Routing.",
+        "Orchestration de processus & supervision : BPML, BPEL4WS, BPM / BAM.",
+        "Processeurs graphiques GPU pour le rendu Canvas."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "L'ESB définit une infrastructure d'EAI normalisée autour de standards : Socle J2EE, transports JMS/JCA/SOAP, langages de transformation XML (XSLT/XQuery) et normes d'orchestration (BPEL4WS, BPML)."
+    },
+    {
+      "question": "Quel est le rôle premier d'un Moniteur Transactionnel (Moniteur TP) et quels sont les deux produits leaders cités ?",
+      "theme": "Moniteur TP & Transactions",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Garantir la réalisation parfaite et sans perte des flux de nature transactionnelle (unitaires et synchrones) ; solutions : BEA Tuxedo et IBM CICS.",
+        "Générer des rapports PDF nocturnes ; solutions : Jaspersoft et Crystal Reports.",
+        "Exécuter des scripts PHP dans un serveur Apache ; solutions : Zend et IIS.",
+        "Gérer le routage des câbles réseau ; solutions : Cisco IOS et Juniper."
+      ],
+      "answer": 0,
+      "explanation": "Le Moniteur TP (Moniteur transactionnel ou serveur transactionnel) garantit l'exécution absolue et atomique des flux transactionnels. Ses références historiques sont Tuxedo (BEA) et CICS (IBM), briques clés en Banque/Finance/Telco."
+    },
+    {
+      "question": "Pourquoi le langage XML (eXtensible Markup Language) est-il devenu central dans toutes les solutions d'intégration d'après le cours ?",
+      "theme": "XML & Standards",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Il permet de dépasser les limites d'HTML en dissociant strictement la structuration et la présentation des documents.",
+        "C'est un méta-langage évolutif et adaptatif.",
+        "Il s'impose comme standard dans les portails, la GED, l'intégration EAI/ESB et le workflow.",
+        "Il permet d'exécuter directement du code C# sur le poste client sans machine virtuelle."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "XML s'est imposé car c'est un méta-langage extensible dissociant la structure de la donnée de sa présentation, permettant un échange universel et structuré de documents complexes entre briques SI (Portail, GED, EAI, Workflow)."
+    },
+    {
+      "question": "Selon le tableau récapitulatif des solutions d'intégration du cours, quel procédé correspond à chaque type de flux ?",
+      "theme": "Solutions d'intégration (Synthèse)",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Batch : Échanges en masse, plutôt asynchrones.",
+        "ETL : Échanges en masse avec transformation de données, plutôt synchrones.",
+        "MOM : Échanges plutôt unitaires avec nécessité de garantir la livraison, plutôt asynchrones.",
+        "EAI/ESB : Échanges événementiels avec forte complexité de routage, synchrones et/ou asynchrones."
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le tableau de synthèse récapitule les correspondances exactes entre procédés d'intégration (Batch, ETL, MOM, EAI/ESB, Moniteur TP) et leurs caractéristiques typiques de flux (masse vs unitaire, synchrone vs asynchrone, routage/transformation)."
+    }
+  ]
+}

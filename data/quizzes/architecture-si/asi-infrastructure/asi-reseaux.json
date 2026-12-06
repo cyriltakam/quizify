@@ -1,0 +1,608 @@
+{
+  "metadata": {
+    "id": "asi-reseaux",
+    "module": "Réseaux",
+    "subjectId": "architecture-si",
+    "chapterId": "asi-infrastructure"
+  },
+  "questions": [
+    {
+      "question": "Qu'est-ce qu'un réseau informatique selon la définition générale introduite dans le cours ?",
+      "theme": "01 - Introduction & Notions de Base",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Un moyen de connecter des équipements afin qu'ils puissent communiquer entre eux",
+        "Un ensemble exclusivement constitué de serveurs physiques hébergés dans le Cloud",
+        "Un protocole logiciel de sécurité permettant de chiffrer les bases de données",
+        "Une architecture de câblage strictement limitée à l'interconnexion des baies de stockage"
+      ],
+      "answer": 0,
+      "explanation": "Le cours définit un réseau informatique comme un moyen de connecter des équipements afin de leur permettre de communiquer et d'échanger des informations."
+    },
+    {
+      "question": "Quels sont les cas d'usage majeurs des échanges réseau au sein des applications modernes présentés dans le cours ?",
+      "theme": "01 - Introduction & Notions de Base",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Accéder à des serveurs distants comme des bases de données",
+        "Permettre le développement et le fonctionnement d'applications web",
+        "Échanger des données directement entre différentes applications",
+        "Remplacer l'utilisation des cartes mères et des bus mémoire physiques des serveurs"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les échanges réseau permettent notamment l'accès aux bases de données et services distants, le fonctionnement d'applications web et l'échange de données inter-applicatif."
+    },
+    {
+      "question": "Quel protocole réseau est identifié comme étant majoritairement utilisé pour assurer les échanges applicatifs ?",
+      "theme": "02 - Protocole IP, Adressage & Subnetting",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Le protocole IP (Internet Protocol)",
+        "Le protocole FC (Fibre Channel)",
+        "Le protocole IPX/SPX",
+        "Le protocole ATM"
+      ],
+      "answer": 0,
+      "explanation": "Le cours indique explicitement que les échanges applicatifs utilisent majoritairement le protocole IP."
+    },
+    {
+      "question": "Quelles sont les caractéristiques de taille et de format respectives des adresses IPv4 et IPv6 ?",
+      "theme": "02 - Protocole IP, Adressage & Subnetting",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "IPv4 utilise 32 bits (4 octets) et IPv6 utilise 128 bits (16 octets / hexadécimal)",
+        "IPv4 utilise 64 bits et IPv6 utilise 256 bits",
+        "IPv4 est codé sur 48 bits (adresse MAC) et IPv6 sur 64 bits",
+        "IPv4 et IPv6 sont tous deux codés sur 32 bits mais avec un codage différent"
+      ],
+      "answer": 0,
+      "explanation": "Une adresse IPv4 est codée sur 32 bits (4 octets séparés par des points), tandis qu'une adresse IPv6 est codée sur 128 bits (16 octets représentés en hexadécimal)."
+    },
+    {
+      "question": "Combien d'adresses uniques l'espace d'adressage IPv6 permet-il exactement de générer selon le cours ?",
+      "theme": "02 - Protocole IP, Adressage & Subnetting",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "340 282 366 920 938 463 463 374 607 431 768 211 456 adresses (2^128)",
+        "4 294 967 296 adresses (2^32)",
+        "18 446 744 073 709 551 616 adresses (2^64)",
+        "1 000 000 000 000 000 adresses"
+      ],
+      "answer": 0,
+      "explanation": "IPv6 offre 2^128 adresses uniques, soit exactement 340 282 366 920 938 463 463 374 607 431 768 211 456 adresses."
+    },
+    {
+      "question": "Sous Windows, quelle commande exécutée dans l'invite de commande (cmd) permet d'afficher rapidement son adresse IP ?",
+      "theme": "02 - Protocole IP, Adressage & Subnetting",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "ipconfig",
+        "ifconfig",
+        "netstat",
+        "ping localhost"
+      ],
+      "answer": 0,
+      "explanation": "La commande Windows permettant de voir son adresse IP est 'ipconfig'."
+    },
+    {
+      "question": "Qu'est-ce qu'un sous-réseau (subnetwork ou subnet) ?",
+      "theme": "02 - Protocole IP, Adressage & Subnetting",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Une subdivision logique d'un réseau IP",
+        "Un câble physique reliant deux cartes réseau",
+        "Un serveur de nom de domaine dédié au routage",
+        "Un commutateur virtuel intégré dans l'hyperviseur"
+      ],
+      "answer": 0,
+      "explanation": "Un sous-réseau ou 'subnet' est défini comme une subdivision logique d'un réseau IP."
+    },
+    {
+      "question": "Quel est le rôle principal du masque de sous-réseau (subnetwork mask) ?",
+      "theme": "02 - Protocole IP, Adressage & Subnetting",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Distinguer la partie réseau de la partie hôte et identifier à quel sous-réseau appartient une adresse",
+        "Chiffrer les entêtes des paquets IP transmis sur Internet",
+        "Attribuer automatiquement une adresse MAC à chaque carte réseau",
+        "Convertir les noms de domaine en adresses IP publiques"
+      ],
+      "answer": 0,
+      "explanation": "Le masque de sous-réseau permet de distinguer la partie réseau et d'identifier rapidement à quel réseau appartient une adresse IP."
+    },
+    {
+      "question": "Quels sont les masques de sous-réseau par défaut associés aux classes d'adresses historiques A, B et C ?",
+      "theme": "02 - Protocole IP, Adressage & Subnetting",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Classe A : /8 soit 255.0.0.0",
+        "Classe B : /16 soit 255.255.0.0",
+        "Classe C : /24 soit 255.255.255.0",
+        "Classe D : /32 soit 255.255.255.255"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les tailles de masques des classes historiques sont Classe A (/8 - 255.0.0.0), Classe B (/16 - 255.255.0.0) et Classe C (/24 - 255.255.255.0)."
+    },
+    {
+      "question": "Quelles sont les trois plages d'adresses IP privées réservées à un usage interne (RFC 1918) selon le cours ?",
+      "theme": "02 - Protocole IP, Adressage & Subnetting",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "10.0.0.0 /8",
+        "172.16.0.0 /12",
+        "192.168.0.0 /16",
+        "127.0.0.0 /8"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les adresses privées réservées par la RFC 1918 sont 10.0.0.0/8, 172.16.0.0/12 et 192.168.0.0/16. L'adresse 127.0.0.0/8 est quant à elle réservée au loopback."
+    },
+    {
+      "question": "Dans un sous-réseau /24 classique (256 adresses totales, ex: 200.100.10.0/24), combien d'adresses IP peuvent être réellement affectées aux machines hôtes ?",
+      "theme": "02 - Protocole IP, Adressage & Subnetting",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "254 adresses (de .1 à .254, car .0 est l'adresse Réseau et .255 est l'adresse de Broadcast)",
+        "256 adresses (toutes les adresses sont utilisables)",
+        "255 adresses (seule l'adresse réseau .0 est réservée)",
+        "128 adresses (la moitié est réservée au routage)"
+      ],
+      "answer": 0,
+      "explanation": "Dans un sous-réseau /24, la première adresse (.0) désigne le Subnet ID et la dernière (.255) l'adresse de Broadcast. Il reste donc 254 adresses attribuables aux hôtes (.1 à .254)."
+    },
+    {
+      "question": "Si l'on découpe un bloc 200.100.10.0/24 (256 adresses) en deux sous-réseaux égaux (/25), puis l'un d'eux en /26, quels sont les masques et nombres d'adresses correspondants ?",
+      "theme": "02 - Protocole IP, Adressage & Subnetting",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "/25 donne 128 adresses (masque 255.255.255.128) et /26 donne 64 adresses (masque 255.255.255.192)",
+        "/25 donne 64 adresses (masque 255.255.255.192) et /26 donne 32 adresses (masque 255.255.255.224)",
+        "/25 donne 200 adresses (masque 255.255.255.100) et /26 donne 100 adresses",
+        "/25 et /26 conservent tous deux le masque 255.255.255.0"
+      ],
+      "answer": 0,
+      "explanation": "Le premier découpage en /25 crée 2 sous-réseaux de 128 adresses (masque .128). Le second découpage en /26 sépare un bloc de 128 en 2 blocs de 64 adresses (masque .192)."
+    },
+    {
+      "question": "Par quel équipement un poste doit-il obligatoirement passer pour communiquer en dehors de son propre sous-réseau ?",
+      "theme": "03 - Routage IP, Couche Ethernet & VLANs",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Sa passerelle par défaut (default gateway), qui est un routeur",
+        "Son serveur DNS local",
+        "Un commutateur de couche 2 non manageable",
+        "Un répartiteur de charge (Load Balancer)"
+      ],
+      "answer": 0,
+      "explanation": "Pour sortir de son sous-réseau, un équipement doit obligatoirement passer par sa passerelle par défaut (default gateway), c'est-à-dire un routeur."
+    },
+    {
+      "question": "Quelle opération binaire est exécutée entre une adresse IP et son masque pour déterminer son préfixe réseau ?",
+      "theme": "03 - Routage IP, Couche Ethernet & VLANs",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Un 'ET' logique (bitwise AND)",
+        "Un 'OU' logique (bitwise OR)",
+        "Un 'OU EXCLUSIF' (bitwise XOR)",
+        "Une complémentation à deux"
+      ],
+      "answer": 0,
+      "explanation": "L'adresse IP et le masque de sous-réseau sont combinés via un 'ET' binaire (AND) pour extraire le préfixe réseau."
+    },
+    {
+      "question": "Quelles commandes sous Windows permettent d'afficher la table de routage d'un poste ?",
+      "theme": "03 - Routage IP, Couche Ethernet & VLANs",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "netstat -rn",
+        "route print",
+        "ipconfig /allroutings",
+        "tracert -table"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Sur un poste Windows, la table de routage est consultable via les commandes 'netstat -rn' ou 'route print'."
+    },
+    {
+      "question": "Quel type d'adresse physique est utilisé par la couche Ethernet pour adresser les équipements au niveau local ?",
+      "theme": "03 - Routage IP, Couche Ethernet & VLANs",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "L'adresse MAC (Media Access Control, codée sur 48 bits / 6 octets)",
+        "L'adresse IP de loopback",
+        "Le port TCP/UDP",
+        "L'identifiant VLAN 802.1Q"
+      ],
+      "answer": 0,
+      "explanation": "La couche Ethernet utilise les adresses physiques MAC (6 octets hexadécimaux) pour acheminer les trames."
+    },
+    {
+      "question": "Quel protocole est responsable de la correspondance entre une adresse IP et l'adresse MAC correspondante ?",
+      "theme": "03 - Routage IP, Couche Ethernet & VLANs",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "ARP (Address Resolution Protocol)",
+        "DHCP (Dynamic Host Configuration Protocol)",
+        "ICMP (Internet Control Message Protocol)",
+        "BGP (Border Gateway Protocol)"
+      ],
+      "answer": 0,
+      "explanation": "Le protocole ARP (Address Resolution Protocol) permet de trouver la correspondance entre une adresse IP et une adresse MAC."
+    },
+    {
+      "question": "Qu'est-ce qu'un VLAN (Virtual LAN) au niveau de la commutation Ethernet ?",
+      "theme": "03 - Routage IP, Couche Ethernet & VLANs",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Une segmentation virtuelle d'un commutateur permettant de créer plusieurs domaines de broadcast indépendants",
+        "Un protocole d'encapsulation de paquets sur fibre optique longue distance",
+        "Une carte réseau virtuelle dédiée au stockage SAN",
+        "Un algorithme de chiffrement des liaisons montantes entre routeurs"
+      ],
+      "answer": 0,
+      "explanation": "Un VLAN permet d'isoler logiquement des équipements sur un même switch physique en créant plusieurs domaines de diffusion (broadcast) distincts."
+    },
+    {
+      "question": "Quel est le rôle d'un lien 'Trunk' entre deux commutateurs Ethernet ?",
+      "theme": "03 - Routage IP, Couche Ethernet & VLANs",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Transporter le trafic de plusieurs VLANs sur une seule liaison physique en étiquetant les trames",
+        "Dédier une liaison physique à un seul sous-réseau IP pour augmenter la sécurité",
+        "Relier directement deux serveurs sans passer par un switch",
+        "Fournir l'alimentation électrique PoE aux points d'accès Wi-Fi"
+      ],
+      "answer": 0,
+      "explanation": "Un lien Trunk permet de faire circuler les trames appartenants à plusieurs VLANs différents entre deux commutateurs."
+    },
+    {
+      "question": "Quelles informations principales sont enregistrées dans la table CAM (Content Addressable Memory) d'un commutateur ?",
+      "theme": "03 - Routage IP, Couche Ethernet & VLANs",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "L'adresse MAC de la machine source/destination",
+        "Le numéro de port du switch sur lequel elle est connectée",
+        "Le numéro de VLAN associé",
+        "L'adresse de la passerelle par défaut du routeur distant"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La table CAM d'un switch associe l'adresse MAC détectée au numéro de port physique et au numéro de VLAN correspondant."
+    },
+    {
+      "question": "Quel est le rôle principal du service DNS (Domain Name System) ?",
+      "theme": "04 - Services Réseau (DNS, Ports) & Diagnostic",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Associer un nom de domaine lisible par l'humain à une adresse IP",
+        "Attribuer dynamiquement des masques de sous-réseau aux postes de travail",
+        "Réguler la bande passante globale entre deux sites distants",
+        "Superviser l'état de santé électrique des baies serveurs"
+      ],
+      "answer": 0,
+      "explanation": "Le DNS agit comme l'annuaire du réseau en traduisant les noms de domaine (ex: Google.com) en adresses IP (ex: 216.58.209.238)."
+    },
+    {
+      "question": "Quels sont les numéros de ports standards associés respectivement aux services Web HTTP et HTTPS ?",
+      "theme": "04 - Services Réseau (DNS, Ports) & Diagnostic",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Port 80 pour HTTP et Port 443 pour HTTPS",
+        "Port 21 pour HTTP et Port 22 pour HTTPS",
+        "Port 25 pour HTTP et Port 110 pour HTTPS",
+        "Port 53 pour HTTP et Port 8080 pour HTTPS"
+      ],
+      "answer": 0,
+      "explanation": "Les ports applicatifs standards pour le web sont le port 80 (HTTP non sécurisé) et le port 443 (HTTPS sécurisé par TLS/SSL)."
+    },
+    {
+      "question": "Quelles associations entre numéros de ports applicatifs et services sont exactes selon le cours ?",
+      "theme": "04 - Services Réseau (DNS, Ports) & Diagnostic",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Ports 20/21 = FTP",
+        "Port 22 = SSH",
+        "Port 25 = SMTP",
+        "Port 53 = DNS"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le cours récapitule : 20/21 = FTP, 22 = SSH, 23 = Telnet, 25 = SMTP, 53 = DNS, 80 = HTTP, 443 = HTTPS."
+    },
+    {
+      "question": "Quelles commandes de diagnostic réseau Windows présentées dans les travaux pratiques permettent d'analyser la connectivité et la résolution réseau ?",
+      "theme": "04 - Services Réseau (DNS, Ports) & Diagnostic",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "arp -a (affiche la table de correspondance MAC / IP)",
+        "nslookup (effectue une résolution DNS)",
+        "ipconfig /displaydns (affiche le cache DNS local)",
+        "netstat -a (liste les sessions réseau actives)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Toutes ces commandes font partie du TP présenté dans le cours pour vérifier les configurations IP, les tables ARP, le cache DNS et les sessions actives."
+    },
+    {
+      "question": "Quelles sont les trois couches constitutives du modèle hiérarchique classique de LAN Datacenter ?",
+      "theme": "05 - Architecture LAN Datacenter & Urbanisation",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Cœur (Core)",
+        "Fédération (Agrégation)",
+        "Accès (Access)",
+        "Stockage (SAN)"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le modèle de conception 'Hardware' et d'urbanisation du LAN Datacenter repose sur 3 couches : Cœur, Fédération (Agrégation) et Accès."
+    },
+    {
+      "question": "Quel est le rôle spécifique de la couche 'Cœur' (Core) dans une architecture LAN Datacenter ?",
+      "theme": "05 - Architecture LAN Datacenter & Urbanisation",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Composer le backbone du LAN et assurer l'acheminement à très haute vitesse des paquets",
+        "Assurer le routage fin entre les différents VLANs applicatifs",
+        "Connecter directement les serveurs et les postes de travail aux commutateurs de baie",
+        "Gérer le filtrage applicatif de niveau 7 (Firewall WAF)"
+      ],
+      "answer": 0,
+      "explanation": "La couche Cœur compose le backbone du LAN Datacenter et a pour mission principale le transport et l'acheminement à très haute vitesse des paquets."
+    },
+    {
+      "question": "Quel est le rôle principal de la couche 'Fédération' (ou Agrégation) ?",
+      "theme": "05 - Architecture LAN Datacenter & Urbanisation",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Assurer le routage des paquets entre les différents sous-réseaux et/ou VLANs",
+        "Connecter physiquement les câbles réseau des serveurs en fond de panier",
+        "Assurer l'interconnexion optique longue distance vers les utilisateurs distants",
+        "Terminer les tunnels VPN IPsec des clients mobiles"
+      ],
+      "answer": 0,
+      "explanation": "La couche Fédération / Agrégation prend en charge le routage inter-VLAN et l'interconnexion des sous-réseaux au sein du Datacenter."
+    },
+    {
+      "question": "Dans le cas d'un Datacenter de petite taille (< 500 serveurs), quelle simplification d'architecture est préconisée par le cours ?",
+      "theme": "05 - Architecture LAN Datacenter & Urbanisation",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Agréger la couche Cœur et la couche Fédération sur les mêmes équipements physiques",
+        "Supprimer la couche Accès et raccorder les serveurs directement au routeur de bordure",
+        "Mutualiser la couche Accès et la couche Fédération (cas le plus fréquent)",
+        "Utiliser un seul commutateur non redondé pour l'ensemble du bâtiment"
+      ],
+      "answer": 0,
+      "explanation": "Pour les Data Centers de faible taille (< 500 serveurs), on agrège les rôles de Cœur et de Fédération sur les mêmes équipements physiques (la mutualisation accès/fédération étant plus rare)."
+    },
+    {
+      "question": "Comment se comparent les trois approches d'urbanisation physiques en rack (1 switch par salle vs 1 switch par rangée vs 1 switch par rack Top-of-Rack) ?",
+      "theme": "05 - Architecture LAN Datacenter & Urbanisation",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "1 switch par salle : ticket d'entrée faible, évolutivité faible, câblage complexe à 3 sauts",
+        "1 switch par rangée (MoR/EoR) : ticket moyen, évolutivité moyenne, câblage à 2 sauts",
+        "1 switch par rack (ToR - Top of Rack) : ticket fort, évolutivité forte, câblage simple à 1 saut, bande passante quasi-illimitée",
+        "Le choix du ToR augmente la complexité du câblage inter-salles"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le cours compare ces 3 modèles : le ToR (Top of Rack) offre la plus forte évolutivité et simplifie le câblage (1 saut), malgré un coût d'équipement initial (ticket d'entrée) plus élevé."
+    },
+    {
+      "question": "Quelle est la différence fondamentale entre les flux d'échanges 'Nord-Sud' et 'Est-Ouest' dans un Data Center ?",
+      "theme": "05 - Architecture LAN Datacenter & Urbanisation",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Nord-Sud désigne les flux Clients <-> Serveurs, tandis que Est-Ouest désigne les flux entre Serveurs au sein du DC",
+        "Nord-Sud concerne uniquement le trafic SAN Fibre Channel, tandis que Est-Ouest concerne le réseau LAN",
+        "Nord-Sud désigne la réplication entre deux Data Centers distants, et Est-Ouest le trafic local",
+        "Nord-Sud désigne les flux montants vers Internet, et Est-Ouest les flux descendants vers le réseau d'administration"
+      ],
+      "answer": 0,
+      "explanation": "Les flux Nord-Sud représentent les échanges traditionnels entre clients externes et serveurs, alors que les flux Est-Ouest désignent les communications transversales de serveur à serveur."
+    },
+    {
+      "question": "Quelle technologie d'interconnexion optique point-à-point permet de transporter simultanément du SAN (Fibre Channel) et de l'Ethernet sur une fibre optique dédiée sans overbooking ?",
+      "theme": "06 - Interconnexion DC (xWDM & MPLS)",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "xWDM (Wavelength Division Multiplexing)",
+        "MPLS (Multiprotocol Label Switching)",
+        "VLAN 802.1Q",
+        "BGP EVPN"
+      ],
+      "answer": 0,
+      "explanation": "La technologie xWDM utilise le multiplexage de longueurs d'onde sur liaisons optiques point-à-point, offrant une bande passante dédiée sans surréservation (overbooking) pour transporter FC et Ethernet."
+    },
+    {
+      "question": "Quelles sont les caractéristiques majeures de la technologie d'interconnexion réseau MPLS selon le cours ?",
+      "theme": "06 - Interconnexion DC (xWDM & MPLS)",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Fonctionnement en mode nuage (point-à-multipoint)",
+        "Bande passante mutualisée sur liaisons opérateurs avec overbooking natif",
+        "Gestion avancée de la Qualité de Service (QoS)",
+        "Multiplexage optique de longueurs d'onde sur fibre noire dédiée"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le MPLS fonctionne en mode nuage (point-à-multipoint), s'appuie sur des liaisons opérateurs mutualisées (overbooking natif) et intègre une gestion avancée de la QoS."
+    },
+    {
+      "question": "Comment se différencient xWDM et MPLS pour l'interconnexion de Data Centers distants ?",
+      "theme": "06 - Interconnexion DC (xWDM & MPLS)",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "xWDM offre une bande passante dédiée sans overbooking sur fibre propre (point-à-point), alors que MPLS repose sur des liaisons opérateurs mutualisées (point-à-multipoint) avec overbooking natif",
+        "xWDM est un réseau virtuel de niveau 3, alors que MPLS est un protocole physique de niveau 1 exclusivement",
+        "xWDM est limité à 10 Mbit/s, alors que MPLS permet des débits illimités sans coût opérateur",
+        "xWDM requiert l'encapsulation IPsec, alors que MPLS ne permet aucun chiffrement"
+      ],
+      "answer": 0,
+      "explanation": "xWDM fournit du multiplexage optique point-à-point dédié à très haut débit (sans overbooking), tandis que le MPLS propose du point-à-multipoint mutualisé sur réseau opérateur avec gestion de QoS."
+    },
+    {
+      "question": "Quel est le problème principal causé par le protocole Spanning-Tree (STP) dans les architectures LAN hiérarchiques traditionnelles de Data Center ?",
+      "theme": "07 - Enjeux, Ethernet Fabric (Leaf-Spine), SDN & NFV",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Il bloque les liens physiques redondants pour éviter les boucles, ce qui provoque la désactivation de 50% de la bande passante et crée des congestions",
+        "Il empêche l'attribution des adresses IP par le serveur DHCP",
+        "Il interdit le routage des paquets entre les différents VLANs de la couche agrégation",
+        "Il ralentit la vitesse des processeurs des cartes réseau"
+      ],
+      "answer": 0,
+      "explanation": "En bloquant logiquement les ports redondants pour éviter les boucles L2, Spanning-Tree condamne une grande partie des liens physiques à rester inactifs, provoquant des congestions."
+    },
+    {
+      "question": "Quelles sont les caractéristiques clés de l'architecture 'Leaf-Spine' (Ethernet Fabric) conçue pour surmonter les limites des modèles traditionnels ?",
+      "theme": "07 - Enjeux, Ethernet Fabric (Leaf-Spine), SDN & NFV",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Chaque commutateur de la couche 'Leaf' est connecté à chaque commutateur de la couche 'Spine'",
+        "Suppression du besoin de Spanning-Tree au profit de l'utilisation simultanée de 100% des liens (ECMP)",
+        "Latence prévisible et constante (exactement 1 saut inter-commutateurs entre deux Leafs)",
+        "Obligation de passer par un routeur central de Cœur pour chaque échange de serveur à serveur"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "L'architecture Leaf-Spine élimine Spanning-Tree, interconnecte chaque Leaf à l'ensemble des Spines, permet d'utiliser 100% de la bande passante et garantit un temps de traversée constant."
+    },
+    {
+      "question": "Quel est le principe fondamental du concept de Software Defined Networking (SDN) ?",
+      "theme": "07 - Enjeux, Ethernet Fabric (Leaf-Spine), SDN & NFV",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Détacher et séparer le plan de contrôle (Control Plane) du plan de données (Data Plane) pour centraliser l'intelligence dans un contrôleur logiciel",
+        "Remplacer les commutateurs réseau physiques par des liaisons satellite",
+        "Supprimer la couche d'isolation des VLANs au profit d'un domaine de broadcast unique mondial",
+        "Dédier un serveur physique complet par protocole applicatif"
+      ],
+      "answer": 0,
+      "explanation": "Le SDN vise à découpler le plan de contrôle (intelligence de décision) du plan de données (acheminement physique des trames) en centralisant la gestion dans un contrôleur logiciel."
+    },
+    {
+      "question": "Quelles sont les distinctions fondamentales entre l'approche SDN 'mixte/hardware' (ex: OpenFlow) et l'approche SDN 'virtuelle' (overlay) ?",
+      "theme": "07 - Enjeux, Ethernet Fabric (Leaf-Spine), SDN & NFV",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Approche mixte/hardware : le contrôleur logiciel pilote les tables de transfert d'équipements physiques 'SDN-Ready' via des protocoles comme OpenFlow",
+        "Approche virtuelle : les fonctions réseau sont construites sur un réseau virtuel encapsulé (Virtual Overlay, ex: VXLAN) au-dessus d'un LAN physique réduit aux fonctions de transport basiques",
+        "Approche virtuelle : elle est notamment exploitée dans les environnements Cloud (ex: VMware vSwitch / vCloud)",
+        "Approche mixte : elle impose de remplacer 100% des câbles en cuivre par des liaisons infrarouges"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "L'approche mixte pilote le matériel physique SDN-Ready (OpenFlow), tandis que l'approche virtuelle crée un sur-réseau (overlay) encapsulé au-dessus du réseau physique basique (underlay)."
+    },
+    {
+      "question": "Quel est l'objectif principal du concept de Network Functions Virtualization (NFV) ?",
+      "theme": "07 - Enjeux, Ethernet Fabric (Leaf-Spine), SDN & NFV",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Virtualiser des fonctions réseau matérielles dédiées (Firewalls, Load Balancers, IPS) sous forme d'unités logicielles (VNFs) s'exécutant sur du matériel standard 'commodity hardware' x86",
+        "Augmenter le nombre de ports physiques des commutateurs de baie sans ajouter de cartes",
+        "Remplacer les routeurs de bordure par des baies de stockage SAN",
+        "Forcer l'utilisation du langage COBOL pour la programmation des routeurs"
+      ],
+      "answer": 0,
+      "explanation": "NFV permet d'exécuter des fonctions réseau (VNFs) sous forme logicielle sur des serveurs x86 standard (commodity hardware), réduisant les coûts d'équipements propriétaires et accélérant les déploiements."
+    },
+    {
+      "question": "Quels exemples de fonctions réseau virtualisées (VNFs) sont cités dans le cours pour les environnements Datacenter et Opérateurs ?",
+      "theme": "07 - Enjeux, Ethernet Fabric (Leaf-Spine), SDN & NFV",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Fonctions Datacenter : Firewall, IPS/IDS, Load Balancers",
+        "Fonctions Carrier Grade / Opérateur : IMS (VoIP), DPI, Session Border Control, Evolved Packet Core (EPC), Carrier Grade NAT",
+        "Fonctions de stockage : baies SAN virtuelles Fibre Channel pures",
+        "Fonctions physiques : alimentations électriques secourues virtuelles"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Le cours récapitule les fonctions NFV : en DC (Firewall, IPS, IDS, Load Balancer) et chez les opérateurs (IMS, DPI, SBC, EPC, GGSN, Carrier Grade NAT)."
+    }
+  ]
+}
