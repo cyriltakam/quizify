@@ -8,6 +8,7 @@
   "questions": [
     {
       "question": "Que représente principalement une cartographie applicative ?",
+      "level": "essentiel",
       "type": "single",
       "options": [
         "Les applications et leurs relations dans le système d’information",
@@ -19,6 +20,7 @@
     },
     {
       "question": "Dans une cartographie applicative, un flux représente généralement…",
+      "level": "approfondi",
       "type": "single",
       "options": [
         "Un échange de données ou de services entre des composants",
@@ -30,6 +32,7 @@
     },
     {
       "question": "Pourquoi repérer les applications qui couvrent des besoins similaires ?",
+      "level": "ultra-exhaustif",
       "type": "single",
       "options": [
         "Pour éclairer les choix de rationalisation et limiter les redondances",

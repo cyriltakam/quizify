@@ -1,9 +1,15 @@
 const CATALOG_URL = new URL('../data/catalogue.json', import.meta.url);
-const MAX_QUESTIONS = 200;
 const MAX_OPTIONS_PER_QUESTION = 10;
+const QUESTION_LEVELS = new Set([
+  'essentiel',
+  'approfondi',
+  'ultra-exhaustif',
+]);
 const QUIZ_KEYS = new Set(['metadata', 'title', 'description', 'questions']);
 const QUESTION_KEYS = new Set([
   'question',
+  'theme',
+  'level',
   'type',
   'options',
   'answer',
@@ -84,12 +90,6 @@ export function validateQuiz(raw, expectedMetadata = null) {
     errors.push('« questions » doit être un tableau non vide.');
     return { ok: false, errors };
   }
-  if (raw.questions.length > MAX_QUESTIONS) {
-    return {
-      ok: false,
-      errors: [`Un questionnaire ne peut pas contenir plus de ${MAX_QUESTIONS} questions.`],
-    };
-  }
 
   const questions = [];
 
@@ -108,6 +108,17 @@ export function validateQuiz(raw, expectedMetadata = null) {
       rawQuestion.question.trim().length === 0
     ) {
       errors.push(`${location} : « question » doit contenir du texte.`);
+    }
+    if (
+      rawQuestion.theme !== undefined &&
+      !isNonEmptyText(rawQuestion.theme)
+    ) {
+      errors.push(`${location} : « theme » doit contenir du texte non vide.`);
+    }
+    if (!QUESTION_LEVELS.has(rawQuestion.level)) {
+      errors.push(
+        `${location} : « level » doit être « essentiel », « approfondi » ou « ultra-exhaustif ».`,
+      );
     }
     if (
       rawQuestion.type !== undefined &&
@@ -176,11 +187,20 @@ export function validateQuiz(raw, expectedMetadata = null) {
       id,
       type,
       question: rawQuestion.question.trim(),
+      theme: rawQuestion.theme?.trim() || undefined,
+      level: rawQuestion.level,
       options,
       correctIds: uniqueIndices.map((index) => options[index].id),
       explanation: rawQuestion.explanation?.trim() || undefined,
     });
   });
+
+  if (
+    errors.length === 0 &&
+    !questions.some((question) => question.level === 'essentiel')
+  ) {
+    errors.push('Un questionnaire doit contenir au moins une question « essentiel ».');
+  }
 
   if (errors.length > 0) return { ok: false, errors };
 

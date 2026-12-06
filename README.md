@@ -25,7 +25,7 @@ Les éléments invalides du catalogue sont signalés et ignorés individuellemen
 
 ## Format des questionnaires
 
-Les quiz intégrés sont enregistrés dans `data/quizzes/` et doivent définir `metadata` avec `id`, `module`, `subjectId` et `chapterId`. Le tableau `questions` contient de 1 à 200 questions. Chaque question comporte un texte, un tableau `options` de 2 à 10 chaînes non vides et une réponse (`answer`) sous forme d’index à partir de zéro ou de tableau d’indices valides.
+Les quiz intégrés sont enregistrés dans `data/quizzes/` et doivent définir `metadata` avec `id`, `module`, `subjectId` et `chapterId`. Le tableau `questions` contient au moins une question, sans plafond imposé par l’application. Chaque question comporte un texte, un niveau (`level`), un tableau `options` de 2 à 10 chaînes non vides et une réponse (`answer`) sous forme d’index à partir de zéro ou de tableau d’indices valides.
 
 ```json
 {
@@ -38,6 +38,8 @@ Les quiz intégrés sont enregistrés dans `data/quizzes/` et doivent définir `
   "questions": [
     {
       "question": "Quelle option est correcte ?",
+      "theme": "Notions fondamentales",
+      "level": "essentiel",
       "type": "single",
       "options": ["La première", "La deuxième"],
       "answer": 0,
@@ -45,6 +47,7 @@ Les quiz intégrés sont enregistrés dans `data/quizzes/` et doivent définir `
     },
     {
       "question": "Choisissez toutes les bonnes réponses.",
+      "level": "ultra-exhaustif",
       "type": "multi",
       "options": ["A", "B", "C"],
       "answer": [0, 2]
@@ -53,7 +56,7 @@ Les quiz intégrés sont enregistrés dans `data/quizzes/` et doivent définir `
 }
 ```
 
-Le champ `type` peut être omis : une réponse correcte distincte implique `single`; plusieurs réponses correctes distinctes impliquent `multi`. Le champ `explanation` est facultatif. Les réponses multiples sont corrigées par correspondance exacte, sans crédit partiel.
+Le champ `level` est obligatoire et accepte `essentiel`, `approfondi` ou `ultra-exhaustif`. Le choix du niveau se fait avant le quiz : `essentiel` inclut les questions essentielles, `approfondi` ajoute les questions approfondies, et `ultra-exhaustif` inclut toutes les questions. Chaque quiz doit avoir au moins une question essentielle. Le champ `type` peut être omis : une réponse correcte distincte implique `single`; plusieurs réponses correctes distinctes impliquent `multi`. Les champs `theme` et `explanation` sont facultatifs. Le thème s’affiche comme tag à côté du numéro de question; sans thème, seul le numéro est affiché. Les réponses multiples sont corrigées par correspondance exacte, sans crédit partiel.
 
 Les propriétés supplémentaires au niveau du questionnaire ou d’une question sont rejetées.
 

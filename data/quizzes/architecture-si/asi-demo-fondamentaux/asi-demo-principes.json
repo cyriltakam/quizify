@@ -8,6 +8,7 @@
   "questions": [
     {
       "question": "Quel est l’objectif principal de l’architecture des systèmes d’information ?",
+      "level": "essentiel",
       "type": "single",
       "options": [
         "Aligner le système d’information sur les besoins et objectifs métier",
@@ -19,6 +20,7 @@
     },
     {
       "question": "À quoi sert principalement une architecture cible ?",
+      "level": "approfondi",
       "type": "single",
       "options": [
         "Décrire uniquement les systèmes historiques",
@@ -30,6 +32,7 @@
     },
     {
       "question": "Quels éléments peuvent apparaître dans une vue d’architecture SI ?",
+      "level": "ultra-exhaustif",
       "type": "multi",
       "options": [
         "Des applications",

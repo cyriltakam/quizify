@@ -160,6 +160,69 @@ function libraryView(state) {
   return libraryContent;
 }
 
+function levelSelectionView(state) {
+  const { quiz } = state;
+  const essentialCount = quiz.questions.filter(
+    (question) => question.level === 'essentiel',
+  ).length;
+  const advancedCount =
+    essentialCount +
+    quiz.questions.filter((question) => question.level === 'approfondi')
+      .length;
+  const levels = [
+    {
+      id: 'essentiel',
+      name: 'Essentiel',
+      description: 'Les questions essentielles uniquement.',
+      count: essentialCount,
+    },
+    {
+      id: 'approfondi',
+      name: 'Approfondi',
+      description: 'Les questions essentielles et approfondies.',
+      count: advancedCount,
+    },
+    {
+      id: 'ultra-exhaustif',
+      name: 'Ultra-exhaustif',
+      description: 'Toutes les questions du questionnaire.',
+      count: quiz.questions.length,
+    },
+  ];
+
+  return `
+    <section class="page-heading">
+      <p class="eyebrow">Choix du niveau</p>
+      <h1>${escapeHtml(quiz.title || 'Questionnaire')}</h1>
+      <p class="lead">Sélectionnez le niveau de révision avant de commencer.</p>
+      <button class="button button-secondary" type="button" data-action="show-quizzes">
+        Retour aux quiz
+      </button>
+    </section>
+    <section class="panel" aria-label="Choisir le niveau du questionnaire">
+      <div class="quiz-level-list">
+        ${levels
+          .map(
+            (level) => `
+              <button
+                class="quiz-card"
+                type="button"
+                data-action="start-quiz"
+                data-level="${level.id}"
+                data-focus-key="level-${level.id}"
+              >
+                <strong>${level.name}</strong>
+                <span>${level.description}</span>
+                <span>${level.count} question${level.count === 1 ? '' : 's'}</span>
+              </button>
+            `,
+          )
+          .join('')}
+      </div>
+    </section>
+  `;
+}
+
 function quizView(state) {
   const { quiz, currentIndex } = state;
   const question = quiz.questions[currentIndex];
@@ -173,7 +236,7 @@ function quizView(state) {
   return `
     <div class="quiz-topline">
       <span>Question <strong>${currentIndex + 1}</strong> sur ${total}</span>
-      <span class="quiz-title">${escapeHtml(quiz.title || 'Questionnaire')}</span>
+      ${question.theme ? `<span class="question-theme">${escapeHtml(question.theme)}</span>` : ''}
     </div>
     <div
       class="progress-track"
@@ -283,6 +346,9 @@ function resultsView(state) {
 }
 
 export function renderApp(state) {
+  if (state.page === 'level-selection' && state.quiz) {
+    return levelSelectionView(state);
+  }
   if (state.page === 'quiz' && state.quiz) return quizView(state);
   if (state.page === 'results' && state.score) return resultsView(state);
   return libraryView(state);

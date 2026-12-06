@@ -8,6 +8,8 @@
   "questions": [
     {
       "question": "Que décrit principalement une capacité métier ?",
+      "theme": "Définition d’une capacité",
+      "level": "essentiel",
       "type": "single",
       "options": [
         "Ce que l’organisation doit savoir faire pour remplir sa mission",
@@ -19,6 +21,8 @@
     },
     {
       "question": "Quelle formulation correspond le mieux à une capacité métier ?",
+      "theme": "Définition d’une capacité",
+      "level": "approfondi",
       "type": "single",
       "options": [
         "Gérer les commandes",
@@ -30,6 +34,8 @@
     },
     {
       "question": "À quels éléments une capacité métier peut-elle être reliée dans une cartographie ?",
+      "theme": "Relations dans la cartographie",
+      "level": "ultra-exhaustif",
       "type": "multi",
       "options": [
         "Des processus",
