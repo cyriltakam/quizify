@@ -173,47 +173,66 @@ function levelSelectionView(state) {
     {
       id: 'essentiel',
       name: 'Essentiel',
-      description: 'Les questions essentielles uniquement.',
+      description: 'Les notions incontournables pour réviser.',
+      tag: 'Les indispensables',
       count: essentialCount,
+      icon: '<circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2" />',
     },
     {
       id: 'approfondi',
       name: 'Approfondi',
-      description: 'Les questions essentielles et approfondies.',
+      description: 'Les notions clés et de quoi aller plus loin.',
+      tag: 'Pour progresser',
       count: advancedCount,
+      icon: '<path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" />',
     },
     {
       id: 'ultra-exhaustif',
       name: 'Ultra-exhaustif',
-      description: 'Toutes les questions du questionnaire.',
+      description: 'Tout le contenu pour une révision complète.',
+      tag: 'Tout le quiz',
       count: quiz.questions.length,
+      icon: '<path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z" /><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z" />',
     },
   ];
 
   return `
     <section class="page-heading">
-      <p class="eyebrow">Choix du niveau</p>
+      <p class="eyebrow">Votre parcours</p>
       <h1>${escapeHtml(quiz.title || 'Questionnaire')}</h1>
-      <p class="lead">Sélectionnez le niveau de révision avant de commencer.</p>
+      <p class="lead">Choisissez le niveau qui correspond au temps que vous souhaitez consacrer à cette révision.</p>
       <button class="button button-secondary" type="button" data-action="show-quizzes">
         Retour aux quiz
       </button>
     </section>
-    <section class="panel" aria-label="Choisir le niveau du questionnaire">
+    <section class="panel level-selection-panel" aria-labelledby="level-selection-title">
+      <h2 id="level-selection-title">Quel niveau souhaitez-vous travailler ?</h2>
+      <p class="panel-intro">Chaque niveau inclut les questions du précédent.</p>
       <div class="quiz-level-list">
         ${levels
           .map(
             (level) => `
               <button
-                class="quiz-card"
+                class="level-card level-card--${level.id}"
                 type="button"
                 data-action="start-quiz"
                 data-level="${level.id}"
                 data-focus-key="level-${level.id}"
               >
-                <strong>${level.name}</strong>
-                <span>${level.description}</span>
-                <span>${level.count} question${level.count === 1 ? '' : 's'}</span>
+                <span class="level-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">${level.icon}</svg>
+                </span>
+                <span class="level-card-content">
+                  <span class="level-card-heading">
+                    <strong>${level.name}</strong>
+                    <span class="level-card-arrow" aria-hidden="true">→</span>
+                  </span>
+                  <span class="level-card-description">${level.description}</span>
+                  <span class="level-card-footer">
+                    <span class="level-card-count">${level.count} question${level.count === 1 ? '' : 's'}</span>
+                    <span class="level-card-tag">${level.tag}</span>
+                  </span>
+                </span>
               </button>
             `,
           )
