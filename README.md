@@ -17,7 +17,7 @@ Les questions ouvertes, l’historique, le mode examen et les statistiques ne so
 
 `data/catalogue.json` est la source de vérité pour les matières, chapitres et références de quiz. Il contient quelques exemples marqués « Exemple — » ou « Démo — » pour illustrer la structure. Ce contenu est fictif et sert de modèle à remplacer par vos vrais chapitres et quiz.
 
-Chaque matière possède un identifiant stable, un nom affiché et un tableau `chapters`. Chaque chapitre possède un identifiant stable, un nom et un tableau `quizzes`. Chaque référence de quiz contient son identifiant, son nom de module et un chemin relatif sous `data/quizzes/`. Les tableaux peuvent être vides.
+Chaque matière possède un identifiant stable, un nom affiché et un tableau `chapters`. Chaque chapitre possède un identifiant stable, un nom et un tableau `quizzes`. Chaque référence de quiz contient son identifiant, son nom de module et un chemin relatif sous `data/quizzes/<subjectId>/<chapterId>/`. Les tableaux peuvent être vides.
 
 Le nom du module est présent dans le catalogue pour afficher la liste sans télécharger les questions. Il doit correspondre à `metadata.module` dans le fichier du quiz; cette correspondance, ainsi que l’identifiant du quiz, de la matière et du chapitre, est vérifiée lorsque le quiz est ouvert. Renommer un module nécessite donc de mettre à jour ces deux champs.
 
@@ -57,7 +57,7 @@ Le champ `type` peut être omis : une réponse correcte distincte implique `sing
 
 Les propriétés supplémentaires au niveau du questionnaire ou d’une question sont rejetées.
 
-Pour ajouter un quiz intégré, placez son fichier dans `data/quizzes/`, ajoutez ou complétez le chapitre dans `data/catalogue.json`, puis ajoutez-y une référence comprenant `id`, `module` et `file`. Les identifiants sont maintenus indépendamment des noms affichés. Les chemins de quiz doivent être de la forme `./quizzes/nom-du-fichier.json`.
+Pour ajouter un quiz intégré, placez son fichier dans `data/quizzes/<subjectId>/<chapterId>/<quizId>.json`, ajoutez ou complétez le chapitre dans `data/catalogue.json`, puis ajoutez-y une référence comprenant `id`, `module` et `file`. Les identifiants sont maintenus indépendamment des noms affichés. Le chemin doit refléter les IDs de la matière, du chapitre et du quiz, par exemple `./quizzes/architecture-si/asi-demo-fondamentaux/asi-demo-principes.json`.
 
 ## Lancer localement
 

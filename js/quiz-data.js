@@ -281,11 +281,11 @@ function validateCatalog(raw) {
         if (!isNonEmptyText(quiz.module)) {
           quizErrors.push('nom de module manquant');
         }
-        if (
-          typeof quiz.file !== 'string' ||
-          !/^\.\/quizzes\/[a-z0-9][a-z0-9-]*\.json$/i.test(quiz.file)
-        ) {
-          quizErrors.push('référence de fichier invalide');
+        const expectedFile = `./quizzes/${subject.id}/${chapter.id}/${quiz.id}.json`;
+        if (quiz.file !== expectedFile) {
+          quizErrors.push(
+            'le chemin du fichier doit suivre les identifiants de matière, chapitre et quiz',
+          );
         }
         if (quizErrors.length > 0) {
           errors.push(`${quizLabel} ignoré : ${quizErrors.join('; ')}.`);

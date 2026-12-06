@@ -11,7 +11,7 @@
             {
               "id": "asi-demo-principes",
               "module": "Démo — Principes d’architecture SI",
-              "file": "./quizzes/asi-demo-principes.json"
+              "file": "./quizzes/architecture-si/asi-demo-fondamentaux/asi-demo-principes.json"
             }
           ]
         },
@@ -22,7 +22,7 @@
             {
               "id": "asi-demo-cartographie",
               "module": "Démo — Cartographie applicative",
-              "file": "./quizzes/asi-demo-cartographie.json"
+              "file": "./quizzes/architecture-si/asi-demo-cartographie/asi-demo-cartographie.json"
             }
           ]
         }
@@ -39,12 +39,12 @@
             {
               "id": "ae-demo-capacites",
               "module": "Démo — Capacités métier",
-              "file": "./quizzes/ae-demo-capacites.json"
+              "file": "./quizzes/architecture-entreprise/ae-demo-capacites/ae-demo-capacites.json"
             },
             {
               "id": "ae-demo-alignement",
               "module": "Démo — Alignement stratégique",
-              "file": "./quizzes/ae-demo-alignement.json"
+              "file": "./quizzes/architecture-entreprise/ae-demo-capacites/ae-demo-alignement.json"
             }
           ]
         }
