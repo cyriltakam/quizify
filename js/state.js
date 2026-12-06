@@ -1,16 +1,17 @@
 import { scoreQuiz, shuffleQuiz } from './quiz-engine.js';
-import { loadSettings, saveSettings } from './storage.js';
 
 const listeners = new Set();
 
 let state = {
-  page: 'home',
+  page: 'subjects',
   catalog: [],
   catalogStatus: 'loading',
   catalogError: '',
+  catalogWarnings: [],
+  selectedSubjectId: null,
+  selectedChapterId: null,
   busy: false,
-  homeError: '',
-  settings: loadSettings(),
+  libraryError: '',
   quiz: null,
   currentIndex: 0,
   answers: {},
@@ -31,8 +32,13 @@ export function subscribe(listener) {
   return () => listeners.delete(listener);
 }
 
-export function setCatalog(catalog) {
-  update({ catalog, catalogStatus: 'ready', catalogError: '' });
+export function setCatalog(catalog, warnings = []) {
+  update({
+    catalog,
+    catalogStatus: 'ready',
+    catalogError: '',
+    catalogWarnings: warnings,
+  });
 }
 
 export function setCatalogError(message) {
@@ -40,34 +46,44 @@ export function setCatalogError(message) {
 }
 
 export function setBusy(busy) {
-  update({ busy });
+  update({ busy, libraryError: busy ? '' : state.libraryError });
 }
 
-export function setHomeError(message) {
-  update({ busy: false, homeError: message });
+export function setLibraryError(message) {
+  update({ busy: false, libraryError: message });
 }
 
-export function updateSetting(name, value) {
-  if (!['shuffleQuestions', 'shuffleAnswers'].includes(name)) return;
-  const settings = { ...state.settings, [name]: value === true };
-  const saved = saveSettings(settings);
+export function selectSubject(id) {
+  if (!state.catalog.some((subject) => subject.id === id)) return;
   update({
-    settings,
-    homeError: saved
-      ? ''
-      : 'La préférence est active pour cette session, mais n’a pas pu être enregistrée.',
+    page: 'chapters',
+    selectedSubjectId: id,
+    selectedChapterId: null,
+    libraryError: '',
+  });
+}
+
+export function selectChapter(id) {
+  const subject = state.catalog.find(
+    (item) => item.id === state.selectedSubjectId,
+  );
+  if (!subject?.chapters.some((chapter) => chapter.id === id)) return;
+  update({
+    page: 'quizzes',
+    selectedChapterId: id,
+    libraryError: '',
   });
 }
 
 export function startQuiz(quiz) {
-  const orderedQuiz = shuffleQuiz(quiz, state.settings);
+  const orderedQuiz = shuffleQuiz(quiz);
   update({
     page: 'quiz',
     quiz: orderedQuiz,
     currentIndex: 0,
     answers: {},
     score: null,
-    homeError: '',
+    libraryError: '',
     busy: false,
   });
 }
@@ -104,14 +120,44 @@ export function finishQuiz() {
   });
 }
 
-export function returnHome() {
+export function returnToSubjects() {
   update({
-    page: 'home',
+    page: 'subjects',
+    selectedSubjectId: null,
+    selectedChapterId: null,
     quiz: null,
     currentIndex: 0,
     answers: {},
     score: null,
-    homeError: '',
+    libraryError: '',
+    busy: false,
+  });
+}
+
+export function returnToChapters() {
+  update({
+    page: 'chapters',
+    selectedChapterId: null,
+    quiz: null,
+    currentIndex: 0,
+    answers: {},
+    score: null,
+    libraryError: '',
+    busy: false,
+  });
+}
+
+export function returnToQuizzes() {
+  if (!state.selectedSubjectId || !state.selectedChapterId) {
+    return returnToSubjects();
+  }
+  update({
+    page: 'quizzes',
+    quiz: null,
+    currentIndex: 0,
+    answers: {},
+    score: null,
+    libraryError: '',
     busy: false,
   });
 }

@@ -1,0 +1,54 @@
+{
+  "subjects": [
+    {
+      "id": "architecture-si",
+      "name": "Architecture des SI",
+      "chapters": [
+        {
+          "id": "asi-demo-fondamentaux",
+          "name": "Exemple — Fondamentaux de l’architecture SI",
+          "quizzes": [
+            {
+              "id": "asi-demo-principes",
+              "module": "Démo — Principes d’architecture SI",
+              "file": "./quizzes/architecture-si/asi-demo-fondamentaux/asi-demo-principes.json"
+            }
+          ]
+        },
+        {
+          "id": "asi-demo-cartographie",
+          "name": "Exemple — Cartographie applicative",
+          "quizzes": [
+            {
+              "id": "asi-demo-cartographie",
+              "module": "Démo — Cartographie applicative",
+              "file": "./quizzes/architecture-si/asi-demo-cartographie/asi-demo-cartographie.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architecture-entreprise",
+      "name": "Architecture d'entreprise",
+      "chapters": [
+        {
+          "id": "ae-demo-capacites",
+          "name": "Exemple — Capacités et alignement",
+          "quizzes": [
+            {
+              "id": "ae-demo-capacites",
+              "module": "Démo — Capacités métier",
+              "file": "./quizzes/architecture-entreprise/ae-demo-capacites/ae-demo-capacites.json"
+            },
+            {
+              "id": "ae-demo-alignement",
+              "module": "Démo — Alignement stratégique",
+              "file": "./quizzes/architecture-entreprise/ae-demo-capacites/ae-demo-alignement.json"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

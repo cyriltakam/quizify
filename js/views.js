@@ -17,91 +17,147 @@ function notice(message) {
     : '';
 }
 
-function homeView(state) {
-  const catalogContent =
-    state.catalogStatus === 'loading'
-      ? '<p class="empty-state">Chargement des questionnaires…</p>'
-      : state.catalogStatus === 'error'
-        ? `<p class="notice" role="alert">${escapeHtml(state.catalogError)}</p>`
-        : state.catalog.length === 0
-          ? '<p class="empty-state">Aucun questionnaire intégré. Vous pouvez importer un fichier JSON.</p>'
-          : `<div class="quiz-list">${state.catalog
-              .map(
-                (entry) => `
-                  <button
-                    class="quiz-card"
-                    type="button"
-                    data-action="load-quiz"
-                    data-quiz-id="${escapeHtml(entry.id)}"
-                    data-focus-key="quiz-${escapeHtml(entry.id)}"
-                    ${state.busy ? 'disabled' : ''}
-                  >
-                    <strong>${escapeHtml(entry.title)}</strong>
-                    <span>${escapeHtml(entry.description || 'Ouvrir le questionnaire')}</span>
-                  </button>
-                `,
-              )
-              .join('')}</div>`;
-
+function libraryWarnings(state) {
+  if (state.catalogWarnings.length === 0) return '';
   return `
-    <section class="page-heading">
-      <p class="eyebrow">Réviser simplement</p>
-      <h1>Choisissez un questionnaire</h1>
-      <p class="lead">Entraînez-vous à votre rythme ou ouvrez un questionnaire JSON depuis votre appareil.</p>
-    </section>
-    ${notice(state.homeError)}
-    <div class="home-grid">
-      <section class="panel" aria-labelledby="available-title">
-        <h2 id="available-title">Questionnaires disponibles</h2>
-        <p class="panel-intro">Sélectionnez un quiz pour commencer.</p>
-        ${catalogContent}
-      </section>
-      <aside class="panel" aria-labelledby="import-title">
-        <h2 id="import-title">Importer un fichier</h2>
-        <p class="panel-intro">Les fichiers sont traités localement et ne sont jamais envoyés.</p>
-        <form id="import-form">
-          <label for="quiz-file">Questionnaire JSON</label>
-          <input
-            class="file-picker"
-            id="quiz-file"
-            name="quiz-file"
-            type="file"
-            accept=".json,application/json"
-            required
-            ${state.busy ? 'disabled' : ''}
-          />
-          <button
-            class="button"
-            type="submit"
-            data-focus-key="import-submit"
-            ${state.busy ? 'disabled' : ''}
-          >
-            ${state.busy ? 'Chargement…' : 'Charger le questionnaire'}
-          </button>
-        </form>
-        <div class="setting-list" aria-label="Préférences du quiz">
-          <label class="setting-label">
-            <input
-              type="checkbox"
-              data-setting="shuffleQuestions"
-              data-focus-key="setting-shuffle-questions"
-              ${state.settings.shuffleQuestions ? 'checked' : ''}
-            />
-            <span>Mélanger les questions du prochain quiz</span>
-          </label>
-          <label class="setting-label">
-            <input
-              type="checkbox"
-              data-setting="shuffleAnswers"
-              data-focus-key="setting-shuffle-answers"
-              ${state.settings.shuffleAnswers ? 'checked' : ''}
-            />
-            <span>Mélanger les réponses du prochain quiz</span>
-          </label>
-        </div>
-      </aside>
+    <div class="notice" role="status">
+      <strong>Certains éléments ou champs du catalogue posent problème :</strong>
+      <ul>${state.catalogWarnings.map((warning) => `<li>${escapeHtml(warning)}</li>`).join('')}</ul>
     </div>
   `;
+}
+
+function libraryView(state) {
+  const subject = state.catalog.find(
+    (item) => item.id === state.selectedSubjectId,
+  );
+  const chapter = subject?.chapters.find(
+    (item) => item.id === state.selectedChapterId,
+  );
+
+  let title = 'Choisissez une matière';
+  let intro = 'Sélectionnez une matière pour parcourir ses chapitres.';
+  let content = '';
+  let backButton = '';
+
+  if (state.page === 'chapters') {
+    title = subject?.name || 'Matière introuvable';
+    intro = 'Choisissez un chapitre pour consulter ses quiz.';
+    backButton = `
+      <button class="button button-secondary" type="button" data-action="show-subjects">
+        Toutes les matières
+      </button>
+    `;
+
+    if (!subject) {
+      content = '<p class="empty-state">Cette matière n’est plus disponible dans le catalogue.</p>';
+    } else if (subject.chapters.length === 0) {
+      content = '<p class="empty-state">Cette matière ne contient encore aucun chapitre ni quiz.</p>';
+    } else {
+      const quizCount = subject.chapters.reduce(
+        (total, item) => total + item.quizzes.length,
+        0,
+      );
+      content = `
+        ${quizCount === 0 ? '<p class="empty-state">Cette matière ne contient encore aucun quiz.</p>' : ''}
+        <div class="quiz-list">${subject.chapters
+          .map(
+            (item) => `
+              <button
+                class="quiz-card"
+                type="button"
+                data-action="load-chapter"
+                data-chapter-id="${escapeHtml(item.id)}"
+                data-focus-key="chapter-${escapeHtml(item.id)}"
+              >
+                <strong>${escapeHtml(item.name)}</strong>
+                <span>${item.quizzes.length === 0 ? 'Aucun quiz pour le moment' : `${item.quizzes.length} quiz`}</span>
+              </button>
+            `,
+          )
+          .join('')}</div>
+      `;
+    }
+  } else if (state.page === 'quizzes') {
+    title = chapter?.name || 'Chapitre introuvable';
+    intro = subject ? `Matière : ${subject.name}` : '';
+    backButton = `
+      <button class="button button-secondary" type="button" data-action="show-chapters">
+        Retour aux chapitres
+      </button>
+    `;
+
+    if (!chapter) {
+      content = '<p class="empty-state">Ce chapitre n’est plus disponible dans le catalogue.</p>';
+    } else if (chapter.quizzes.length === 0) {
+      content = '<p class="empty-state">Ce chapitre ne contient encore aucun quiz.</p>';
+    } else {
+      content = `
+        <div class="quiz-list">${chapter.quizzes
+          .map(
+            (item) => `
+              <button
+                class="quiz-card"
+                type="button"
+                data-action="load-quiz"
+                data-quiz-id="${escapeHtml(item.id)}"
+                data-focus-key="quiz-${escapeHtml(item.id)}"
+                ${state.busy ? 'disabled' : ''}
+              >
+                <strong>${escapeHtml(item.module)}</strong>
+                <span>${state.busy ? 'Chargement…' : 'Ouvrir le quiz'}</span>
+              </button>
+            `,
+          )
+          .join('')}</div>
+      `;
+    }
+  } else if (state.catalogStatus === 'loading') {
+    content = '<p class="empty-state">Chargement du catalogue…</p>';
+  } else if (state.catalogStatus === 'error') {
+    content = `<p class="notice" role="alert">${escapeHtml(state.catalogError)}</p>`;
+  } else if (state.catalog.length === 0) {
+    content = '<p class="empty-state">Aucune matière disponible dans le catalogue.</p>';
+  } else {
+    content = `
+      <div class="quiz-list">${state.catalog
+        .map((item) => {
+          const quizCount = item.chapters.reduce(
+            (total, chapterItem) => total + chapterItem.quizzes.length,
+            0,
+          );
+          return `
+            <button
+              class="quiz-card"
+              type="button"
+              data-action="load-subject"
+              data-subject-id="${escapeHtml(item.id)}"
+              data-focus-key="subject-${escapeHtml(item.id)}"
+            >
+              <strong>${escapeHtml(item.name)}</strong>
+              <span>${quizCount === 0 ? 'Aucun quiz disponible pour le moment' : `${item.chapters.length} chapitre(s)`}</span>
+            </button>
+          `;
+        })
+        .join('')}</div>
+    `;
+  }
+
+  const libraryContent = `
+    <section class="page-heading">
+      <p class="eyebrow">Réviser simplement</p>
+      <h1>${escapeHtml(title)}</h1>
+      <p class="lead">${escapeHtml(intro)}</p>
+      ${backButton}
+    </section>
+    ${notice(state.libraryError)}
+    ${libraryWarnings(state)}
+    <section class="panel" aria-label="${escapeHtml(title)}">
+      ${content}
+    </section>
+  `;
+
+  return libraryContent;
 }
 
 function quizView(state) {
@@ -219,8 +275,8 @@ function resultsView(state) {
       </div>
     </section>
     <div class="results-actions">
-      <button class="button" type="button" data-action="home" data-focus-key="home">
-        Retour aux questionnaires
+      <button class="button" type="button" data-action="show-quizzes" data-focus-key="show-quizzes">
+        Retour aux quiz
       </button>
     </div>
   `;
@@ -229,5 +285,5 @@ function resultsView(state) {
 export function renderApp(state) {
   if (state.page === 'quiz' && state.quiz) return quizView(state);
   if (state.page === 'results' && state.score) return resultsView(state);
-  return homeView(state);
+  return libraryView(state);
 }

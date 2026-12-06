@@ -1,21 +1,23 @@
 import {
   loadBundledQuiz,
-  loadImportedQuiz,
   loadQuizCatalog,
 } from './quiz-data.js';
 import {
   finishQuiz,
   getState,
   goToQuestion,
-  returnHome,
+  returnToChapters,
+  returnToQuizzes,
+  returnToSubjects,
   selectAnswer,
+  selectChapter,
+  selectSubject,
   setBusy,
   setCatalog,
   setCatalogError,
-  setHomeError,
+  setLibraryError,
   startQuiz,
   subscribe,
-  updateSetting,
 } from './state.js';
 import { renderApp } from './views.js';
 
@@ -42,16 +44,30 @@ subscribe(render);
 render();
 
 async function openBundledQuiz(id) {
-  const entry = getState().catalog.find((item) => item.id === id);
-  if (!entry || getState().busy) return;
+  const state = getState();
+  const subject = state.catalog.find(
+    (item) => item.id === state.selectedSubjectId,
+  );
+  const chapter = subject?.chapters.find(
+    (item) => item.id === state.selectedChapterId,
+  );
+  const entry = chapter?.quizzes.find((item) => item.id === id);
+  if (!subject || !chapter || !entry || state.busy) return;
   setBusy(true);
   try {
-    startQuiz(await loadBundledQuiz(entry));
+    startQuiz(
+      await loadBundledQuiz(entry, {
+        id: entry.id,
+        module: entry.module,
+        subjectId: subject.id,
+        chapterId: chapter.id,
+      }),
+    );
   } catch (error) {
-    setHomeError(
+    setLibraryError(
       error instanceof Error
         ? error.message
-        : 'Le questionnaire ne peut pas être chargé.',
+        : 'Le quiz ne peut pas être chargé.',
     );
   }
 }
@@ -63,6 +79,12 @@ app.addEventListener('click', (event) => {
 
   const state = getState();
   switch (button.dataset.action) {
+    case 'load-subject':
+      selectSubject(button.dataset.subjectId);
+      break;
+    case 'load-chapter':
+      selectChapter(button.dataset.chapterId);
+      break;
     case 'load-quiz':
       void openBundledQuiz(button.dataset.quizId);
       break;
@@ -75,8 +97,14 @@ app.addEventListener('click', (event) => {
     case 'finish':
       finishQuiz();
       break;
-    case 'home':
-      returnHome();
+    case 'show-subjects':
+      returnToSubjects();
+      break;
+    case 'show-chapters':
+      returnToChapters();
+      break;
+    case 'show-quizzes':
+      returnToQuizzes();
       break;
     default:
       break;
@@ -87,37 +115,12 @@ app.addEventListener('change', (event) => {
   const input = event.target;
   if (!(input instanceof HTMLInputElement)) return;
 
-  if (input.matches('[data-answer-id]')) {
-    selectAnswer(input.dataset.answerId);
-  } else if (input.matches('[data-setting]')) {
-    updateSetting(input.dataset.setting, input.checked);
-  }
-});
-
-app.addEventListener('submit', async (event) => {
-  if (
-    !(event.target instanceof HTMLFormElement) ||
-    event.target.id !== 'import-form'
-  ) {
-    return;
-  }
-  event.preventDefault();
-
-  const fileInput = event.target.elements.namedItem('quiz-file');
-  const file = fileInput?.files?.[0];
-  if (!file || getState().busy) return;
-
-  setBusy(true);
-  const result = await loadImportedQuiz(file);
-  if (result.ok) {
-    startQuiz(result.quiz);
-  } else {
-    setHomeError(result.errors.join(' '));
-  }
+  if (input.matches('[data-answer-id]')) selectAnswer(input.dataset.answerId);
 });
 
 try {
-  setCatalog(await loadQuizCatalog());
+  const catalog = await loadQuizCatalog();
+  setCatalog(catalog.subjects, catalog.errors);
 } catch (error) {
   setCatalogError(
     error instanceof Error

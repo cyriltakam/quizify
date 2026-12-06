@@ -1,26 +1,40 @@
 # Quizify
 
-Quizify est une application de révision statique en HTML, CSS et JavaScript natifs. Elle ne requiert ni framework, ni dépendance npm, ni backend. Les questionnaires importés sont lus localement dans le navigateur.
+Quizify est une application de révision statique en HTML, CSS et JavaScript natifs. Elle ne requiert ni framework, ni dépendance npm, ni backend. Les quiz intégrés sont lus localement dans le navigateur.
 
 ## Fonctionnalités
 
-- Liste de questionnaires intégrés, définie dans `data/index.json`
-- Import local de fichiers JSON
+- Bibliothèque organisée par matière, chapitre et quiz dans `data/catalogue.json`
+- Chargement des questions uniquement à l’ouverture d’un quiz
 - QCM à choix simple et multiple
-- Mélange des questions et des choix de réponse
+- Mélange aléatoire des questions à chaque lancement, sans répéter l’ordre précédent du même quiz pendant la session
 - Navigation question par question
 - Score, correction complète et explications facultatives
-- Préférences de mélange conservées dans `localStorage`
 
 Les questions ouvertes, l’historique, le mode examen et les statistiques ne sont pas encore implémentés.
 
+## Organisation de la bibliothèque
+
+`data/catalogue.json` est la source de vérité pour les matières, chapitres et références de quiz. Il contient quelques exemples marqués « Exemple — » ou « Démo — » pour illustrer la structure. Ce contenu est fictif et sert de modèle à remplacer par vos vrais chapitres et quiz.
+
+Chaque matière possède un identifiant stable, un nom affiché et un tableau `chapters`. Chaque chapitre possède un identifiant stable, un nom et un tableau `quizzes`. Chaque référence de quiz contient son identifiant, son nom de module et un chemin relatif sous `data/quizzes/<subjectId>/<chapterId>/`. Les tableaux peuvent être vides.
+
+Le nom du module est présent dans le catalogue pour afficher la liste sans télécharger les questions. Il doit correspondre à `metadata.module` dans le fichier du quiz; cette correspondance, ainsi que l’identifiant du quiz, de la matière et du chapitre, est vérifiée lorsque le quiz est ouvert. Renommer un module nécessite donc de mettre à jour ces deux champs.
+
+Les éléments invalides du catalogue sont signalés et ignorés individuellement; les autres matières, chapitres et quiz restent accessibles. Un fichier de quiz invalide ou dont les métadonnées ne correspondent pas au catalogue ne bloque que ce quiz.
+
 ## Format des questionnaires
 
-Le format est compatible avec les fichiers JSON existants. `title` et `description` sont facultatifs. `questions` doit contenir de 1 à 200 questions. Chaque question comporte un texte, un tableau `options` de 2 à 10 chaînes non vides et une réponse (`answer`) sous forme d’index à partir de zéro ou de tableau d’indices valides.
+Les quiz intégrés sont enregistrés dans `data/quizzes/` et doivent définir `metadata` avec `id`, `module`, `subjectId` et `chapterId`. Le tableau `questions` contient de 1 à 200 questions. Chaque question comporte un texte, un tableau `options` de 2 à 10 chaînes non vides et une réponse (`answer`) sous forme d’index à partir de zéro ou de tableau d’indices valides.
 
 ```json
 {
-  "title": "Mon questionnaire",
+  "metadata": {
+    "id": "identifiant-stable-du-quiz",
+    "module": "Nom du module",
+    "subjectId": "identifiant-de-la-matiere",
+    "chapterId": "identifiant-du-chapitre"
+  },
   "questions": [
     {
       "question": "Quelle option est correcte ?",
@@ -41,20 +55,9 @@ Le format est compatible avec les fichiers JSON existants. `title` et `descripti
 
 Le champ `type` peut être omis : une réponse correcte distincte implique `single`; plusieurs réponses correctes distinctes impliquent `multi`. Le champ `explanation` est facultatif. Les réponses multiples sont corrigées par correspondance exacte, sans crédit partiel.
 
-Les propriétés acceptées sont celles montrées par ce format : toute propriété supplémentaire au niveau du questionnaire ou d’une question est rejetée. Un fichier importé doit avoir l’extension `.json` et ne pas dépasser 5 Mo.
+Les propriétés supplémentaires au niveau du questionnaire ou d’une question sont rejetées.
 
-Pour ajouter un questionnaire intégré, placez son fichier JSON dans `data/`, puis ajoutez une entrée dans `data/index.json` :
-
-```json
-{
-  "id": "mon-questionnaire",
-  "title": "Mon questionnaire",
-  "description": "Une courte description.",
-  "file": "./mon-questionnaire.json"
-}
-```
-
-Le nom du fichier doit rester dans `data/` et respecter le format `./nom-du-fichier.json`.
+Pour ajouter un quiz intégré, placez son fichier dans `data/quizzes/<subjectId>/<chapterId>/<quizId>.json`, ajoutez ou complétez le chapitre dans `data/catalogue.json`, puis ajoutez-y une référence comprenant `id`, `module` et `file`. Les identifiants sont maintenus indépendamment des noms affichés. Le chemin doit refléter les IDs de la matière, du chapitre et du quiz, par exemple `./quizzes/architecture-si/asi-demo-fondamentaux/asi-demo-principes.json`.
 
 ## Lancer localement
 
@@ -70,16 +73,16 @@ Puis ouvrez `http://localhost:8000/`. Cette prévisualisation locale ne fait pas
 
 Le workflow `.github/workflows/deploy.yml` publie directement les fichiers du dépôt, sans installation ni compilation. Il s’exécute après un push sur `main` ou `master`, ou manuellement. Dans les paramètres du dépôt, configurez **Settings → Pages → Source → GitHub Actions**.
 
-Les ressources utilisent des chemins relatifs afin de fonctionner sous le chemin de projet GitHub Pages, par exemple `/quizify/`. Les questionnaires intégrés sont chargés par `fetch` depuis le même site; les fichiers importés sont traités localement et ne sont jamais téléversés.
+Les ressources utilisent des chemins relatifs afin de fonctionner sous le chemin de projet GitHub Pages, par exemple `/quizify/`. Les quiz intégrés sont chargés par `fetch` depuis le même site.
 
 ## Vérification manuelle
 
-1. Ouvrir la page d’accueil et vérifier la présence du questionnaire d’exemple.
-2. Ouvrir le quiz; tester une réponse simple et plusieurs réponses.
-3. Revenir à une question, modifier une sélection, puis terminer et vérifier score, correction et explications.
-4. Activer les deux options de mélange et commencer un nouveau quiz.
-5. Importer un JSON valide, puis un JSON invalide.
-6. Vérifier la mise en page sur téléphone et ordinateur, et l’accès au clavier.
+1. Parcourir les deux matières et les exemples de chapitres et de quiz.
+2. Ajouter un chapitre et un quiz de test, vérifier la navigation et la concordance des métadonnées.
+3. Ouvrir le quiz; tester une réponse simple et plusieurs réponses, puis vérifier score, correction et explications.
+4. Tester un quiz ou une référence de catalogue invalide et vérifier que les autres éléments restent accessibles.
+5. Relancer un quiz et vérifier que l’ordre des questions est mélangé à chaque lancement.
+6. Vérifier le déploiement sous `/quizify/`, la mise en page mobile et l’accès au clavier.
 
 Le dépôt ne contient pas de test runner automatisé : l’application n’a pas de dépendance de développement.
 

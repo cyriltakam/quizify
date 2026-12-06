@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "id": "ae-demo-capacites",
+    "module": "Démo — Capacités métier",
+    "subjectId": "architecture-entreprise",
+    "chapterId": "ae-demo-capacites"
+  },
+  "questions": [
+    {
+      "question": "Que décrit principalement une capacité métier ?",
+      "type": "single",
+      "options": [
+        "Ce que l’organisation doit savoir faire pour remplir sa mission",
+        "Le nom d’un logiciel particulier",
+        "Le nombre de personnes dans un service"
+      ],
+      "answer": 0,
+      "explanation": "Une capacité décrit une aptitude de l’organisation, sans être limitée à une équipe ou à une application."
+    },
+    {
+      "question": "Quelle formulation correspond le mieux à une capacité métier ?",
+      "type": "single",
+      "options": [
+        "Gérer les commandes",
+        "Équipe de vente régionale",
+        "Application de gestion des commandes"
+      ],
+      "answer": 0,
+      "explanation": "Une capacité exprime une aptitude métier; une équipe et une application sont des éléments différents."
+    },
+    {
+      "question": "À quels éléments une capacité métier peut-elle être reliée dans une cartographie ?",
+      "type": "multi",
+      "options": [
+        "Des processus",
+        "Des applications qui la soutiennent",
+        "Des objectifs métier",
+        "La couleur du logo de l’entreprise"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "Relier capacités, processus, applications et objectifs aide à comprendre comment l’entreprise fonctionne et comment le SI la soutient."
+    }
+  ]
+}
