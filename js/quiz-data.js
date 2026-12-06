@@ -1,8 +1,7 @@
-const CATALOG_URL = new URL('../data/index.json', import.meta.url);
-const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const CATALOG_URL = new URL('../data/catalogue.json', import.meta.url);
 const MAX_QUESTIONS = 200;
 const MAX_OPTIONS_PER_QUESTION = 10;
-const QUIZ_KEYS = new Set(['title', 'description', 'questions']);
+const QUIZ_KEYS = new Set(['metadata', 'title', 'description', 'questions']);
 const QUESTION_KEYS = new Set([
   'question',
   'type',
@@ -10,10 +9,18 @@ const QUESTION_KEYS = new Set([
   'answer',
   'explanation',
 ]);
-const CATALOG_KEYS = new Set(['id', 'title', 'description', 'file']);
+const METADATA_KEYS = new Set(['id', 'module', 'subjectId', 'chapterId']);
 
 function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function isStableId(value) {
+  return typeof value === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(value);
+}
+
+function isNonEmptyText(value) {
+  return typeof value === 'string' && value.trim().length > 0;
 }
 
 function unknownKeys(value, allowed, location, errors) {
@@ -28,13 +35,44 @@ function toIndices(answer) {
   return Array.isArray(answer) ? answer : [answer];
 }
 
-export function validateQuiz(raw) {
+export function validateQuiz(raw, expectedMetadata = null) {
   if (!isRecord(raw)) {
     return { ok: false, errors: ['Le questionnaire doit être un objet JSON.'] };
   }
 
   const errors = [];
   unknownKeys(raw, QUIZ_KEYS, 'Questionnaire', errors);
+
+  let metadata = null;
+  if (raw.metadata !== undefined) {
+    if (!isRecord(raw.metadata)) {
+      errors.push('« metadata » doit être un objet.');
+    } else {
+      metadata = raw.metadata;
+      unknownKeys(metadata, METADATA_KEYS, 'Métadonnées', errors);
+      if (!isStableId(metadata.id)) {
+        errors.push('Les métadonnées doivent contenir un identifiant de quiz valide.');
+      }
+      for (const field of ['module', 'subjectId', 'chapterId']) {
+        if (!isNonEmptyText(metadata[field])) {
+          errors.push(`Les métadonnées doivent contenir « ${field} » avec une valeur non vide.`);
+        }
+      }
+      if (expectedMetadata) {
+        for (const field of ['id', 'module', 'subjectId', 'chapterId']) {
+          const value =
+            field === 'module' && typeof metadata[field] === 'string'
+              ? metadata[field].trim()
+              : metadata[field];
+          if (value !== expectedMetadata[field]) {
+            errors.push(`La métadonnée « ${field} » ne correspond pas au catalogue.`);
+          }
+        }
+      }
+    }
+  } else if (expectedMetadata) {
+    errors.push('Le fichier intégré ne contient pas les métadonnées requises.');
+  }
 
   for (const field of ['title', 'description']) {
     if (raw[field] !== undefined && typeof raw[field] !== 'string') {
@@ -149,7 +187,8 @@ export function validateQuiz(raw) {
   return {
     ok: true,
     quiz: {
-      title: raw.title?.trim() || undefined,
+      id: metadata?.id,
+      title: metadata?.module?.trim() || raw.title?.trim() || undefined,
       description: raw.description?.trim() || undefined,
       questions,
     },
@@ -157,43 +196,125 @@ export function validateQuiz(raw) {
 }
 
 function validateCatalog(raw) {
-  if (!Array.isArray(raw)) {
-    throw new Error('Le catalogue des questionnaires doit être un tableau JSON.');
+  if (!isRecord(raw)) {
+    throw new Error('Le catalogue doit être un objet JSON.');
   }
 
-  const ids = new Set();
-  return raw.map((entry, index) => {
-    if (!isRecord(entry)) {
-      throw new Error(`L’entrée ${index + 1} du catalogue doit être un objet.`);
+  const errors = [];
+  unknownKeys(raw, new Set(['subjects']), 'Catalogue', errors);
+  if (!Array.isArray(raw.subjects)) {
+    throw new Error('« subjects » doit être un tableau.');
+  }
+
+  const subjectIds = new Set();
+  const chapterIds = new Set();
+  const quizIds = new Set();
+  const subjects = [];
+
+  raw.subjects.forEach((subject, subjectIndex) => {
+    const subjectLabel = `Matière ${subjectIndex + 1}`;
+    if (!isRecord(subject)) {
+      errors.push(`${subjectLabel} ignorée : l’entrée doit être un objet.`);
+      return;
     }
-    const errors = [];
-    unknownKeys(entry, CATALOG_KEYS, `Entrée ${index + 1}`, errors);
-    if (errors.length > 0) throw new Error(errors.join(' '));
-    const validId =
-      typeof entry.id === 'string' &&
-      /^[a-z0-9][a-z0-9-]*$/.test(entry.id) &&
-      !ids.has(entry.id);
-    const validFile =
-      typeof entry.file === 'string' &&
-      /^\.[/][a-z0-9][a-z0-9-]*\.json$/i.test(entry.file);
-    if (
-      !validId ||
-      typeof entry.title !== 'string' ||
-      entry.title.trim().length === 0 ||
-      (entry.description !== undefined &&
-        typeof entry.description !== 'string') ||
-      !validFile
-    ) {
-      throw new Error(`L’entrée ${index + 1} du catalogue contient des champs invalides.`);
+
+    const subjectErrors = [];
+    unknownKeys(subject, new Set(['id', 'name', 'chapters']), subjectLabel, subjectErrors);
+    if (!isStableId(subject.id) || subjectIds.has(subject.id)) {
+      subjectErrors.push('identifiant invalide ou dupliqué');
     }
-    ids.add(entry.id);
-    return {
-      id: entry.id,
-      title: entry.title.trim(),
-      description: entry.description?.trim() || '',
-      file: entry.file,
-    };
+    if (!isNonEmptyText(subject.name)) {
+      subjectErrors.push('nom manquant');
+    }
+    if (!Array.isArray(subject.chapters)) {
+      subjectErrors.push('« chapters » doit être un tableau');
+    }
+    if (subjectErrors.length > 0) {
+      errors.push(`${subjectLabel} ignorée : ${subjectErrors.join('; ')}.`);
+      return;
+    }
+
+    subjectIds.add(subject.id);
+    const chapters = [];
+    subject.chapters.forEach((chapter, chapterIndex) => {
+      const chapterLabel = `${subjectLabel}, chapitre ${chapterIndex + 1}`;
+      if (!isRecord(chapter)) {
+        errors.push(`${chapterLabel} ignoré : l’entrée doit être un objet.`);
+        return;
+      }
+
+      const chapterErrors = [];
+      unknownKeys(
+        chapter,
+        new Set(['id', 'name', 'quizzes']),
+        chapterLabel,
+        chapterErrors,
+      );
+      if (!isStableId(chapter.id) || chapterIds.has(chapter.id)) {
+        chapterErrors.push('identifiant invalide ou dupliqué');
+      }
+      if (!isNonEmptyText(chapter.name)) {
+        chapterErrors.push('nom manquant');
+      }
+      if (!Array.isArray(chapter.quizzes)) {
+        chapterErrors.push('« quizzes » doit être un tableau');
+      }
+      if (chapterErrors.length > 0) {
+        errors.push(`${chapterLabel} ignoré : ${chapterErrors.join('; ')}.`);
+        return;
+      }
+
+      chapterIds.add(chapter.id);
+      const quizzes = [];
+      chapter.quizzes.forEach((quiz, quizIndex) => {
+        const quizLabel = `${chapterLabel}, quiz ${quizIndex + 1}`;
+        if (!isRecord(quiz)) {
+          errors.push(`${quizLabel} ignoré : l’entrée doit être un objet.`);
+          return;
+        }
+
+        const quizErrors = [];
+        unknownKeys(quiz, new Set(['id', 'module', 'file']), quizLabel, quizErrors);
+        if (!isStableId(quiz.id) || quizIds.has(quiz.id)) {
+          quizErrors.push('identifiant invalide ou dupliqué');
+        }
+        if (!isNonEmptyText(quiz.module)) {
+          quizErrors.push('nom de module manquant');
+        }
+        if (
+          typeof quiz.file !== 'string' ||
+          !/^\.\/quizzes\/[a-z0-9][a-z0-9-]*\.json$/i.test(quiz.file)
+        ) {
+          quizErrors.push('référence de fichier invalide');
+        }
+        if (quizErrors.length > 0) {
+          errors.push(`${quizLabel} ignoré : ${quizErrors.join('; ')}.`);
+          return;
+        }
+
+        quizIds.add(quiz.id);
+        quizzes.push({
+          id: quiz.id,
+          module: quiz.module.trim(),
+          file: quiz.file,
+        });
+      });
+
+      chapters.push({
+        id: chapter.id,
+        name: chapter.name.trim(),
+        quizzes,
+      });
+    });
+
+    subjects.push({
+      id: subject.id,
+      name: subject.name.trim(),
+      chapters,
+    });
   });
+
+  return { subjects, errors };
 }
 
 async function fetchJson(url, label) {
@@ -212,28 +333,14 @@ export async function loadQuizCatalog() {
   return validateCatalog(await fetchJson(CATALOG_URL, 'Le catalogue'));
 }
 
-export async function loadBundledQuiz(entry) {
+export async function loadBundledQuiz(entry, expectedMetadata) {
   const url = new URL(entry.file, CATALOG_URL);
-  const result = validateQuiz(await fetchJson(url, `Le questionnaire « ${entry.title} »`));
+  const result = validateQuiz(
+    await fetchJson(url, `Le quiz « ${entry.module} »`),
+    expectedMetadata,
+  );
   if (!result.ok) {
     throw new Error(result.errors.join(' '));
   }
   return result.quiz;
-}
-
-export async function loadImportedQuiz(file) {
-  if (!file || !file.name.toLowerCase().endsWith('.json')) {
-    return { ok: false, errors: ['Choisissez un fichier .json.'] };
-  }
-  if (file.size > MAX_FILE_BYTES) {
-    return { ok: false, errors: ['Le fichier dépasse la limite de 5 Mo.'] };
-  }
-
-  let raw;
-  try {
-    raw = JSON.parse(await file.text());
-  } catch {
-    return { ok: false, errors: ['Le fichier est illisible ou son contenu JSON est invalide.'] };
-  }
-  return validateQuiz(raw);
 }

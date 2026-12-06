@@ -7,21 +7,33 @@ function shuffled(items) {
   return result;
 }
 
-export function shuffleQuiz(quiz, settings) {
-  let questions = quiz.questions;
+const previousQuestionOrders = new Map();
 
-  if (settings.shuffleAnswers) {
-    questions = questions.map((question) => ({
-      ...question,
-      options: shuffled(question.options),
-    }));
+function hasSameOrder(questions, ids) {
+  return (
+    questions.length === ids.length &&
+    questions.every((question, index) => question.id === ids[index])
+  );
+}
+
+export function shuffleQuiz(quiz) {
+  const questions = shuffled(quiz.questions);
+  const previousOrder =
+    (quiz.id && previousQuestionOrders.get(quiz.id)) ||
+    quiz.questions.map((question) => question.id);
+
+  if (questions.length > 1 && hasSameOrder(questions, previousOrder)) {
+    [questions[0], questions[1]] = [questions[1], questions[0]];
   }
 
-  if (settings.shuffleQuestions) {
-    questions = shuffled(questions);
+  if (quiz.id) {
+    previousQuestionOrders.set(
+      quiz.id,
+      questions.map((question) => question.id),
+    );
   }
 
-  return questions === quiz.questions ? quiz : { ...quiz, questions };
+  return { ...quiz, questions };
 }
 
 function sameSet(selected, correct) {
