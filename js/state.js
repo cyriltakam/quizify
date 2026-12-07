@@ -246,16 +246,6 @@ export function chooseLevel(level) {
   const includedLevels = INCLUDED_LEVELS[level];
   if (!state.quiz || !(includedLevels instanceof Set)) return;
 
-  const questionIds = new Set(
-    state.quiz.questions
-      .filter((question) => includedLevels.has(question.level))
-      .map((question) => question.id),
-  );
-  const mistakes = (state.quizMistakes[state.quiz.id]?.[level] || []).filter(
-    (entry) => questionIds.has(entry.questionId),
-  );
-
-  if (mistakes.length === 0) return startQuiz(level);
   update({
     page: 'level-options',
     selectedLevel: level,
@@ -288,7 +278,13 @@ export function startQuiz(level) {
 }
 
 export function reviewMistakes() {
-  if (!state.quiz || !state.selectedLevel) return;
+  if (
+    !state.quiz ||
+    !state.selectedLevel ||
+    (state.quizMistakes[state.quiz.id]?.[state.selectedLevel] || []).length === 0
+  ) {
+    return;
+  }
   update({ page: 'mistake-review', currentIndex: 0 });
 }
 
