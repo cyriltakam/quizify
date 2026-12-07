@@ -19,8 +19,8 @@ import {
   setLibraryError,
   startQuiz,
   subscribe,
-} from './state.js?v=20261207';
-import { renderApp } from './views.js';
+} from './state.js?v=20261207-progress';
+import { renderApp } from './views.js?v=20261207-progress';
 
 const themeToggle = document.querySelector('#theme-toggle');
 const themeLabel = themeToggle?.querySelector('[data-theme-label]');
