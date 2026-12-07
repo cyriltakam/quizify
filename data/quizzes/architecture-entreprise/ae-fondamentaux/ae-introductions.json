@@ -1,0 +1,381 @@
+{
+  "metadata": {
+    "id": "ae-introductions",
+    "module": "Introductions à l'Architecture d'Entreprise",
+    "subjectId": "architecture-entreprise",
+    "chapterId": "ae-fondamentaux"
+  },
+  "questions": [
+    {
+      "question": "Lors du premier jour dans une nouvelle entreprise, sous quelles perspectives la connaissance de l'organisation s'articule-t-elle selon le cours ?",
+      "theme": "Enjeux de la transformation",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Un point de vue externe (avant d'arriver) et un point de vue interne (après l'arrivée)",
+        "Uniquement un point de vue financier et comptable",
+        "Uniquement une analyse technique du code source informatique"
+      ],
+      "answer": 0,
+      "explanation": "Le cours introduit la prise de connaissance de l'entreprise selon deux étapes clés : le point de vue externe avant l'embauche et le point de vue interne après l'arrivée dans les locaux."
+    },
+    {
+      "question": "Quel est le délai de réflexion et d'observation accordé à un nouveau CxO pour présenter son plan d'action et lancer la transformation de l'entreprise ?",
+      "theme": "Enjeux de la transformation",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "3 semaines",
+        "3 mois",
+        "1 an",
+        "3 ans"
+      ],
+      "answer": 1,
+      "explanation": "Le cours mentionne la mise en situation classique du CxO nouvellement embauché disposant de 3 mois pour élaborer son plan stratégique et lancer la transformation."
+    },
+    {
+      "question": "Pourquoi la circulation et le partage de l'information deviennent-ils un défi majeur au sein d'une entreprise ?",
+      "theme": "Circulation de l'information",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Plus l'organisation est grande et complexe, plus la circulation d'information exige une démarche active de formalisation et de diffusion pour garantir l'alignement",
+        "Car les outils informatiques interdisent la diffusion de documents multi-utilisateurs",
+        "Parce que les employés refusent systématiquement de communiquer avec leurs voisins de bureau"
+      ],
+      "answer": 0,
+      "explanation": "Le partage de l'information utile au bon fonctionnement et à la transformation nécessite un effort actif de formalisation, d'autant plus important que l'organisation est vaste et complexe."
+    },
+    {
+      "question": "Selon l'étude Deloitte Insights sur les grandes entreprises, quel pourcentage des dirigeants considèrent la fragmentation des données comme un obstacle à l'efficacité opérationnelle ?",
+      "theme": "Circulation de l'information",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "45%",
+        "55%",
+        "70%",
+        "85%"
+      ],
+      "answer": 2,
+      "explanation": "D'après l'étude Deloitte Insights (Challenges in Large Enterprises), 70% des dirigeants estiment que la fragmentation des données nuit directement à l'efficacité opérationnelle."
+    },
+    {
+      "question": "Selon Capgemini Research, quel pourcentage d'entreprises souffrent de silos d'information qui limitent leur capacité à innover ?",
+      "theme": "Circulation de l'information",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "30%",
+        "40%",
+        "60%",
+        "80%"
+      ],
+      "answer": 2,
+      "explanation": "Capgemini Research (Information Silos: Strategies for Effective Data Sharing) indique que 60% des entreprises souffrent de silos d'information freinant leur agilité et leur innovation."
+    },
+    {
+      "question": "D'après le rapport Gartner (2023) sur la gestion de la qualité de la donnée, quelle est la proportion de données de qualité médiocre au sein des entreprises ?",
+      "theme": "Circulation de l'information",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "15%",
+        "30%",
+        "50%",
+        "70%"
+      ],
+      "answer": 1,
+      "explanation": "Le rapport Gartner 2023 met en évidence que 30% des données d'entreprise sont de qualité médiocre, ce qui altère directement la fiabilité des prises de décision."
+    },
+    {
+      "question": "Quelles affirmations concernant la complexité et l'extension des entreprises sont exactes d'après les chiffres clés présentés dans le cours ?",
+      "theme": "Circulation de l'information",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "40% des entreprises européennes ont étendu leurs opérations à l'étranger (INSEE / OCDE)",
+        "45% des entreprises complexes souffrent de délais de décision prolongés (HBR)",
+        "60% des entreprises considèrent la complexité organisationnelle comme un obstacle à l'innovation",
+        "100% des décisions d'entreprise sont prises de manière automatique par IA"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le cours cite l'INSEE/OCDE (40% d'extension à l'étranger), la Harvard Business Review (45% de délais décisionnels prolongés) et HBR/PwC/McKinsey (60% frein à l'innovation due à la complexité)."
+    },
+    {
+      "question": "Selon Accenture (2023), quel pourcentage des entreprises perçoivent les technologies émergentes comme des moteurs majeurs de changement ?",
+      "theme": "Accélération des changements",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "50%",
+        "70%",
+        "85%",
+        "95%"
+      ],
+      "answer": 2,
+      "explanation": "Accenture Insights (2023) relève que 85% des entreprises considèrent les technologies émergentes comme la force motrice principale des transformations."
+    },
+    {
+      "question": "D'après Innosight, quel pourcentage des entreprises du Fortune 500 a disparu ou a été absorbé au cours des 15 dernières années ?",
+      "theme": "Accélération des changements",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "10%",
+        "20%",
+        "30%",
+        "50%"
+      ],
+      "answer": 2,
+      "explanation": "L'étude d'Innosight sur la longévité des entreprises révèle que 30% des entreprises du Fortune 500 ont été rachetées ou ont disparu en seulement 15 ans."
+    },
+    {
+      "question": "Selon Gartner (2023), quelle caractéristique partagent 70% des entreprises les plus performantes ?",
+      "theme": "Accélération des changements",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Elles ont développé une forte agilité organisationnelle",
+        "Elles ont éliminé la totalité de leur personnel informatique",
+        "Elles utilisent un système d'information unique non modifiable",
+        "Elles ne réalisent aucun investissement dans les nouvelles technologies"
+      ],
+      "answer": 0,
+      "explanation": "Le rapport Gartner 2023 montre que 70% des entreprises leaders et surperformantes ont bâti une forte agilité organisationnelle."
+    },
+    {
+      "question": "Parmi les points suivants, quels sont les atouts reconnus de la méthode agile SCRUM présentés dans le cours ?",
+      "theme": "Méthodes Agiles & Limites",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Flexibilité et réactivité grâce à une approche incrémentale par sprints",
+        "Focus sur la valeur client et livraisons fréquentes de produits utilisables",
+        "Collaboration au sein de petites équipes multifonctionnelles autonomes",
+        "Garantie d'alignement stratégique automatique à l'échelle de toute l'entreprise"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "SCRUM offre réactivité, focus client et autonomie d'équipe, mais ne garantit pas automatiquement l'alignement stratégique global à grande échelle."
+    },
+    {
+      "question": "Quelles sont les limites bien identifiées du passage à l'échelle des méthodes agiles (typiquement SCRUM) ?",
+      "theme": "Méthodes Agiles & Limites",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Difficulté à coordonner de grandes équipes (10 personnes ou plus)",
+        "Dépendances entre équipes qui ralentissent la livraison",
+        "Risque de manque d'alignement stratégique entre objectifs court terme et vision long terme",
+        "Interdiction formelle de modifier le backlog produit"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les limites de SCRUM à grande échelle incluent les problèmes de coordination (>10 personnes), les dépendances inter-équipes et le risque de perte de vue de la vision stratégique globale."
+    },
+    {
+      "question": "Pour construire vite sans sombrer dans le chaos face à la complexité, quels éléments fondamentaux sont indispensables ?",
+      "theme": "Décomposition Système",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Une cible partagée",
+        "Un cadre adapté",
+        "Une absence totale de gouvernance",
+        "L'utilisation exclusive de schémas non documentés"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Maîtriser la complexité à grande échelle requiert obligatoirement de définir une cible partagée ainsi qu'un cadre de référence adapté."
+    },
+    {
+      "question": "Dans le modèle de décomposition d'un SI, quelles sont les strates majeures qui structurent l'architecture de la stratégie à la technique ?",
+      "theme": "Décomposition Système",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Strategy Layer & Business Layer (Processus Métier)",
+        "Functional Layer & Application / Data Architecture",
+        "Technical Layer & Deployment Infrastructure",
+        "Couche Marketing Réseaux Sociaux externe"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La décomposition en strates comprend la stratégie, le métier/processus, le fonctionnel, l'applicatif/données et l'infrastructure technique."
+    },
+    {
+      "question": "Comment le cours définit-il chaque 'capacité' de l'entreprise dans le cadre d'un système décomposé ?",
+      "theme": "Décomposition Système",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Chaque capacité est vue comme un 'module' du système complet de l'entreprise",
+        "Chaque capacité désigne un serveur physique dans un datacenter",
+        "Une capacité est uniquement une ligne budgétaire comptable"
+      ],
+      "answer": 0,
+      "explanation": "En assimilant l'entreprise à un système complexe modulaire, chaque capacité métier est appréhendée comme un module fonctionnel du système global."
+    },
+    {
+      "question": "Pourquoi la métaphore de l'architecture traditionnelle du bâtiment montre-t-elle des limites pour décrire une entreprise ?",
+      "theme": "Limites de la Métaphore",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "L'architecture du bâtiment est statique (ex: Pyramides d'Égypte), alors que les entreprises sont vivantes et évoluent en permanence",
+        "Parce que les bâtiments ne comportent pas d'électricité alors que les entreprises oui",
+        "Parce que l'architecture informatique ne peut jamais être schématisée"
+      ],
+      "answer": 0,
+      "explanation": "Contrairement aux constructions physiques presque immuables sur des millénaires, les structures d'entreprise sont vivantes et se réorganisent continuellement."
+    },
+    {
+      "question": "Sur quelles échelles temporelles s'inscrivent les évolutions d'un système d'entreprise selon l'illustration du cours ?",
+      "theme": "Limites de la Métaphore",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Des millénaires aux secondes (décennies, années, mois, minutes, secondes)",
+        "Uniquement sur des périodes de 10 ans révolus",
+        "Exclusivement en millisecondes"
+      ],
+      "answer": 0,
+      "explanation": "Le cours montre que l'entreprise combine des invariants à très long terme (stratégie, socle) et des opérations à très court terme (minutes/secondes)."
+    },
+    {
+      "question": "Quels sont les mots-clés qui caractérisent les aspirations stratégiques des entreprises en 2024 d'après le cours ?",
+      "theme": "Analyse de la Transformation",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Modulaire et Agile",
+        "Programmable",
+        "Data-driven et AI-powered",
+        "Monolithique et Rigide"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les stratégies 2024 recherchent la modularité, l'agilité, la programmabilité, la gouvernance par les données (data-driven) et l'intégration de l'IA (AI-powered)."
+    },
+    {
+      "question": "Quel est le constat de la réalité des programmes de transformation d'entreprise en termes de taux d'échec ?",
+      "theme": "Analyse de la Transformation",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "La plupart des études remontent un taux d'échec d'environ 70%",
+        "Le taux d'échec est nul (0%)",
+        "Seulement 10% des projets échouent",
+        "99% des transformations réussissent du premier coup"
+      ],
+      "answer": 0,
+      "explanation": "La réalité rapportée par la majorité des études montre un taux d'échec avoisinant 70% dans les initiatives de transformation d'entreprise."
+    },
+    {
+      "question": "Selon l'étude McKinsey (« The Changeable Organization »), quel taux de succès atteignent les transformations ayant implémenté l'intégralité des 24 actions préconisées ?",
+      "theme": "Analyse de la Transformation",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "31%",
+        "59%",
+        "78%",
+        "90%"
+      ],
+      "answer": 2,
+      "explanation": "McKinsey montre que le taux de réussite grimpe à 78% lorsque les entreprises mènent à terme l'ensemble des 24 actions d'une approche globale."
+    },
+    {
+      "question": "Quel enseignement majeur tire le cours de l'exemple historique de la Winchester House (38 ans de travaux sans architecte, $71M) ?",
+      "theme": "Repères Historiques & Analogies",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Toute entreprise et tout SI ont une architecture, mais sans architecte ni vision globale, celle-ci devient incohérente et coûteuse",
+        "Une construction continue sans plan d'ensemble devient un frein au lieu d'un accélérateur",
+        "Bâtir sans architecte permet d'économiser 100% des coûts",
+        "La Winchester House prouve que l'agilité sans cadrage produit des chefs-d'œuvre d'ergonomie"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "La Winchester House illustre qu'accumuler des évolutions sans vision architecturale mène au chaos et à des dépenses exorbitantes sans efficacité."
+    },
+    {
+      "question": "Selon la citation de Romain Sartorius (fondateur de Fewlines), que conditionne la structure de l'architecture informatique ?",
+      "theme": "Définitions & Citations d'AE",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Elle conditionne la stratégie de l'entreprise, sa proposition de valeur (singularité) et sa façon d'opérer",
+        "Elle conditionne uniquement la marque des ordinateurs achetés",
+        "Elle détermine le salaire exact des directeurs financiers"
+      ],
+      "answer": 0,
+      "explanation": "Romain Sartorius souligne que l'architecture informatique est la stratégie même de l'entreprise, reflétant sa proposition de valeur et son mode opératoire."
+    },
+    {
+      "question": "Quelle est la valeur réelle de l'Architecture d'Entreprise selon Gary Doucet (Architecte Principal au Conseil du Trésor du Canada) ?",
+      "theme": "Définitions & Citations d'AE",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Faire une meilleure entreprise, et non pas simplement faire une meilleure architecture",
+        "Dessiner des diagrammes UML plus complexes",
+        "Remplacer les réunions d'équipe par des fichiers PDF"
+      ],
+      "answer": 0,
+      "explanation": "Gary Doucet rappelle que le but ultime de l'AE est la performance et l'amélioration globale de l'entreprise elle-même."
+    },
+    {
+      "question": "Quels concepts clés Martin Fowler associe-t-il à la notion d'architecture dans les systèmes ?",
+      "theme": "Définitions & Citations d'AE",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "L'architecture est une 'construction sociale'",
+        "L'architecture consiste à 'identifier ce qui est vraiment important'",
+        "L'architecture consiste à imposer un langage de programmation unique",
+        "L'architecture est un ensemble de règles imprimées à ne jamais modifier"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Martin Fowler définit l'architecture comme une construction sociale et l'art de discerner les choix stratégiques fondamentaux ('ce qui est vraiment important')."
+    },
+    {
+      "question": "Selon la FEAPO (Federation of EA Professional Organizations), quelle est la définition de l'Architecture d'Entreprise ?",
+      "theme": "Définitions & Citations d'AE",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Une pratique bien définie utilisant une approche holistique pour guider l'entreprise à travers les changements (business, information, processus, techno) afin d'exécuter la stratégie",
+        "Un ensemble de scripts informatiques pour automatiser les sauvegardes de nuit",
+        "Un diplôme universitaire réservé uniquement aux ingénieurs réseau"
+      ],
+      "answer": 0,
+      "explanation": "La FEAPO définit l'AE comme une discipline globale et holistique qui aligne business, processus, information et technologies pour concrétiser la vision stratégique."
+    }
+  ]
+}

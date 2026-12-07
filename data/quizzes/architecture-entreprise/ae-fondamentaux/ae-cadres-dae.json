@@ -1,0 +1,445 @@
+{
+  "metadata": {
+    "id": "ae-cadres-dae",
+    "module": "Cadres d'Architecture d'Entreprise",
+    "subjectId": "architecture-entreprise",
+    "chapterId": "ae-fondamentaux"
+  },
+  "questions": [
+    {
+      "question": "Quel article fondateur de 1962 dans la Harvard Business Review a introduit le concept de Master Plan pour les systèmes d'information ?",
+      "theme": "Perspective Historique",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Marshall K. Evans et Lou R. Hague",
+        "John Zachman et Steven Spewak",
+        "Michael Hammer et James Champy",
+        "Jacques Sassoon et Jean-Louis Le Moigne"
+      ],
+      "answer": 0,
+      "explanation": "L'article 'Master Plan for Information Systems' a été publié par Marshall K. Evans et Lou R. Hague dans la Harvard Business Review en 1962, marquant les prémices de la planification structurée des SI."
+    },
+    {
+      "question": "Quelles étaient les caractéristiques majeures de la méthode BSP (Business Systems Planning) développée par IBM dans les années 1980 ?",
+      "theme": "Perspective Historique",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Analyse et conception de l'architecture de l'information pour l'organisation",
+        "Définition de la cible et de la trajectoire d'évolution",
+        "Fourniture d'éléments de décision pour la direction générale",
+        "Utilisation obligatoire du langage ArchiMate pour la modélisation"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "BSP (Business Systems Planning) d'IBM était une méthode globale d'analyse et de conception d'architecture d'information visant à identifier les opportunités, définir la cible et la trajectoire, et guider les choix stratégiques de la direction."
+    },
+    {
+      "question": "Quel projet d'étude mené en 1987 par CSC et Hammer & Company a officiellement introduit le concept de 'principes d'architecture' ?",
+      "theme": "Perspective Historique",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "PRISM",
+        "TAFIM",
+        "FEAF",
+        "POS"
+      ],
+      "answer": 0,
+      "explanation": "Le projet PRISM (1987) par CSC et Hammer & Company a introduit formellement le concept de principes d'architecture pour l'intégration IT/business et les systèmes distribués."
+    },
+    {
+      "question": "Pourquoi le cadre technique TAFIM du Ministère américain de la Défense (US DoD) a-t-il été abrogé en 1999 ?",
+      "theme": "Perspective Historique",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Il était extrêmement coûteux en temps et en investissements financiers",
+        "Ses délais de mise en œuvre frôlaient l'obsolescence technique",
+        "Son niveau d'expertise requis rendait les résultats incompréhensibles pour le business",
+        "Il interdisait tout usage des technologies distribuées et du Cloud"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Après des années et des millions de dollars d'investissement, le TAFIM a été abrogé car trop coûteux, trop lent (frôlant l'obsolescence) et trop complexe à appréhender pour le métier."
+    },
+    {
+      "question": "Quel framework d'architecture incontournable s'est directement appuyé sur TAFIM comme point de départ à partir de 1994 ?",
+      "theme": "Perspective Historique",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "TOGAF (The Open Group Architecture Framework)",
+        "Zachman Framework",
+        "Praxeme",
+        "COBIT 2019"
+      ],
+      "answer": 0,
+      "explanation": "TOGAF 1.0 a été créé en 1995 par The Open Group en prenant TAFIM comme point de départ, avec l'accord et le soutien de l'US Department of Defense."
+    },
+    {
+      "question": "À quel auteur attribue-t-on l'adoption initiale de la métaphore de la ville pour qualifier l'urbanisation des SI en 1977 ?",
+      "theme": "Urbanisation & CIGREF",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Jacques Sassoon",
+        "Christophe Longépé",
+        "Yves Caseau",
+        "Gérard Jean"
+      ],
+      "answer": 0,
+      "explanation": "En 1977, Jacques Sassoon a publié 'Urbanisation des systèmes d'information', introduisant pour la première fois la métaphore de la ville appliquée à l'informatique."
+    },
+    {
+      "question": "Dans le modèle d'urbanisation promu par l'école française ( Longépé, CIGREF), quelle est la hiérarchie correcte des découpages d'un SI ?",
+      "theme": "Urbanisation & CIGREF",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Zone > Quartier > Îlot > Bloc",
+        "Quartier > Zone > Bloc > Îlot",
+        "Secteur > Domaine > Composant > Module",
+        "Strates > Sous-système > Îlot > Service"
+      ],
+      "answer": 0,
+      "explanation": "Le découpage canonique de l'urbanisation des SI s'organise du plus haut niveau au plus fin selon la hiérarchie : Zone > Quartier > Îlot > Bloc."
+    },
+    {
+      "question": "Quelles sont les règles strictes qui régissent les 'îlots' et les 'blocs' dans le POS (Plan d'Occupation des Sols) fonctionnel ?",
+      "theme": "Urbanisation & CIGREF",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Une donnée ou un objet métier est placé sous la responsabilité d'un seul îlot",
+        "Un bloc fonctionnel ne doit jamais être dupliqué au sein du SI",
+        "Chaque zone fonctionnelle doit obligatoirement être hébergée sur un serveur physique dédié",
+        "Un applicatif ne peut appartenir qu'à une seule zone"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "L'urbanisation impose qu'un objet métier appartienne à un seul îlot référent, qu'un bloc ne soit jamais dupliqué, et qu'un applicatif appartienne strictement à une seule zone applicative."
+    },
+    {
+      "question": "Quelles sont les trois zones canoniques identifiées dans le découpage fonctionnel d'urbanisation ?",
+      "theme": "Urbanisation & CIGREF",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Zone Métier (ou Échange/Opérationnel)",
+        "Zone Partagée (ou Référentiel)",
+        "Zone Interface (ou Entrée/Sortie)",
+        "Zone Cloud Public"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les zones de l'urbanisation regroupent les fonctions Métier/Opérationnelles, les fonctions Partagées (Référentiels) et les fonctions d'Interface/Échange."
+    },
+    {
+      "question": "Quel organisme français rassemble les grandes entreprises autour de publications emblématiques comme 'George le boulanger' ou la 'Trame AE' ?",
+      "theme": "Urbanisation & CIGREF",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Le CEISAR (Centre d'Excellence en Architecture d'Entreprise)",
+        "La DISIC / DINUM",
+        "L'Open Group France",
+        "L'AFNOR"
+      ],
+      "answer": 0,
+      "explanation": "Le CEISAR (fondé par CentraleSupélec et de grands groupes) est célèbre pour ses guides pédagogiques comme la BD 'George le boulanger' et ses études sur l'impact du Cloud."
+    },
+    {
+      "question": "En quelle année l'urbanisation des SI est-elle devenue une 'doctrine d'État' imposée aux ministères français sous l'impulsion de la DISIC ?",
+      "theme": "Urbanisation & CIGREF",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "2005 (cadre initial, imposé en 2013)",
+        "1998",
+        "2018",
+        "1987"
+      ],
+      "answer": 0,
+      "explanation": "Initiée en 2005 par la DISIC, l'urbanisation s'est imposée comme cadre commun et doctrine d'État pour l'ensemble des administrations françaises à partir de 2013."
+    },
+    {
+      "question": "Quel est le cœur méthodologique de TOGAF, structuré sous forme de cycle de phases interconnectées ?",
+      "theme": "TOGAF",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "L'ADM (Architecture Development Method)",
+        "Le Continuum d'Entreprise",
+        "Le Modèle CIGREF",
+        "La Matrice POS"
+      ],
+      "answer": 0,
+      "explanation": "L'ADM (Architecture Development Method) constitue le cœur méthodologique de TOGAF, détaillant les étapes d'un cycle d'architecture par phases et sous-phases."
+    },
+    {
+      "question": "Dans le schéma classique de l'ADM de TOGAF, quel composant occupe traditionnellement le centre du cercle des phases ?",
+      "theme": "TOGAF",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Requirements Management (Gestion des exigences)",
+        "Architecture Vision (Phase A)",
+        "Business Architecture (Phase B)",
+        "Change Management (Phase H)"
+      ],
+      "answer": 0,
+      "explanation": "Dans la représentation standard de l'ADM, la 'Requirements Management' est placée au centre, bien qu'il soit souvent recommandé d'y substituer un pilotage par la valeur."
+    },
+    {
+      "question": "Quelles sont les quatre strates ou architectures clés traitées dans les phases B, C et D de l'ADM de TOGAF ?",
+      "theme": "TOGAF",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Business Architecture (Architecture Métier)",
+        "Data Architecture (Architecture des Données)",
+        "Application Architecture (Architecture Applicative)",
+        "Technology Architecture (Architecture Technique)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Les phases B, C (divisée en Données et Applications) et D de l'ADM traitent respectivement de l'architecture Métier, des Données, Applicative et Technique."
+    },
+    {
+      "question": "Dans le Référentiel d'Architecture TOGAF (Architecture Repository), que contient la 'Standards Information Base' (SIB) ?",
+      "theme": "TOGAF",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Les normes et standards de l'industrie ainsi que les règles internes adoptées par l'entreprise",
+        "L'historique complet des décisions et comptes-rendus de comités",
+        "La liste des compétences et certifications de chaque architecte",
+        "Les modèles d'exigences stratégiques et de segments"
+      ],
+      "answer": 0,
+      "explanation": "La Standards Information Base (SIB) contient l'ensemble des standards, normes industrielles et directives internes imposées aux projets de l'entreprise."
+    },
+    {
+      "question": "Comment le Continuum d'Architecture de TOGAF classe-t-il les architectures du niveau le plus générique au plus spécifique ?",
+      "theme": "TOGAF",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Foundation Architectures > Common Systems > Industry > Organization-Specific",
+        "Organization-Specific > Industry > Common Systems > Foundation Architectures",
+        "Strategic Architectures > Segment Architectures > Capability Architectures",
+        "Business > Data > Application > Technology"
+      ],
+      "answer": 0,
+      "explanation": "Le Continuum d'Architecture va des Foundation Architectures (génériques) aux Organization-Specific Architectures, en passant par les Common Systems et Industry Architectures."
+    },
+    {
+      "question": "Quelles sont les critiques majeures formulées par le chercheur Svyatoslav Kotusev à l'encontre de TOGAF (2016) ?",
+      "theme": "TOGAF",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "TOGAF dérive d'une méthodologie (TAFIM) initialement rejetée par l'armée américaine",
+        "Il manque d'exemples probants et documentés de mise en œuvre réussie",
+        "Tout le monde s'accorde sur la nécessité de l'adapter, mais aucun guide précis ne montre comment",
+        "Il interdit formellement toute démarche d'itération ou d'agilité"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Kotusev souligne que TOGAF s'inspire d'un TAFIM avorté, manque de preuves concrètes de réussite directe, et exige une adaptation sans fournir les modalités exactes pour y parvenir."
+    },
+    {
+      "question": "Dans l'approche Open Agile Architecture (O-AA) proposée par The Open Group, quel changement de paradigme fondamental est préconisé ?",
+      "theme": "Open Agile Architecture",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Passer d'une démarche d'alignement IT/Business centrée sur l'intérieur à une démarche centrée sur le client et la valeur",
+        "Remplacer totalement la modélisation par du développement de code sans documentation",
+        "Abandonner la notion de produit au profit d'une approche exclusivement orientée projet",
+        "Restreindre l'agilité aux seules équipes de développements techniques"
+      ],
+      "answer": 0,
+      "explanation": "O-AA fait passer l'architecte d'un rôle d'aligneur passif interne à un rôle d'architecte global piloté par la valeur et le résultat client (outside-in)."
+    },
+    {
+      "question": "Quelles sont les trois sous-domaines/systèmes représentés dans la vue générale O-AA ('blocs de construction') ?",
+      "theme": "Open Agile Architecture",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "L'Expérience (Recherche client, Architecture produit)",
+        "Le Système de production / Work System (Parcours, Flux de valeur, Opérations, Organisation agile)",
+        "Le Système technique (Event Storming, Domain-Driven Design, Architecture logicielle & matérielle)",
+        "Le Système d'archivage légal"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le modèle O-AA articule la transformation autour de 3 piliers : l'Expérience produit/client, le Système de production (Work System) et le Système technique."
+    },
+    {
+      "question": "Qu'est-ce que la 'Manœuvre inversée de Conway' (Reverse Conway Maneuver) citée dans la méthode de segmentation O-AA ?",
+      "theme": "Open Agile Architecture",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Adapter la structure des équipes produit/organisationnelles pour favoriser l'architecture logicielle cible désirée",
+        "Inverser l'ordre des phases de l'ADM en commençant par la technologie",
+        "Remplacer les microservices par un monolithe pour réduire les coûts",
+        "Forcer la communication entre deux équipes non connexes"
+      ],
+      "answer": 0,
+      "explanation": "La loi de Conway stipule que l'architecture d'un système reflète la structure de communication de l'organisation. La manœuvre inversée consiste à designer l'organisation des équipes pour faire émerger l'architecture technique cible."
+    },
+    {
+      "question": "Quel repère socio-technique est utilisé en O-AA pour limiter la taille des équipes et la charge cognitive ?",
+      "theme": "Open Agile Architecture",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Le nombre de Dunbar (limitation des relations sociales stables ~150 personnes)",
+        "La règle de Pareto (80/20)",
+        "La loi de Moore",
+        "Le théorème CAP"
+      ],
+      "answer": 0,
+      "explanation": "Le nombre de Dunbar (ainsi que la charge cognitive) est mobilisé en architecture socio-technique pour dimensionner des 'équipes d'équipes' autonomes et viables."
+    },
+    {
+      "question": "Dans le référentiel de gouvernance COBIT 2019, sous quel objectif de management l'Architecture d'Entreprise est-elle spécifiquement répertoriée ?",
+      "theme": "Gouvernance & COBIT 2019",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "APO03 (Gérer l'architecture d'entreprise)",
+        "EDM01 (Mise en place du cadre de gouvernance)",
+        "BAI02 (Gestion des exigences)",
+        "DSS01 (Gestion des opérations)"
+      ],
+      "answer": 0,
+      "explanation": "Dans COBIT 2019, l'architecture d'entreprise fait l'objet d'un processus dédié nommé APO03 (Aligner, Planifier et Organiser - Gestion de l'architecture d'entreprise)."
+    },
+    {
+      "question": "Quels sont les 5 domaines qui regroupent l'ensemble des objectifs de gouvernance et de management dans COBIT 2019 ?",
+      "theme": "Gouvernance & COBIT 2019",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "EDM (Évaluer, Diriger et Surveiller)",
+        "APO (Aligner, Planifier et Organiser)",
+        "BAI (Construire, Acquérir et Mettre en œuvre)",
+        "DSS (Produire, Servir et Supporter)",
+        "MEA (Surveiller, Évaluer et Mesurer)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explanation": "COBIT 2019 structure ses 40 objectifs autour du domaine de gouvernance EDM et de 4 domaines de management : APO, BAI, DSS et MEA."
+    },
+    {
+      "question": "Combien de composants de système de gouvernance COBIT 2019 identifie-t-il pour qu'un système de gouvernance (comme la gouvernance de l'AE) fonctionne ?",
+      "theme": "Gouvernance & COBIT 2019",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "7 composants (Processus, Structures, Principes, Information, Culture, Compétences, Services/Apps)",
+        "4 composants",
+        "12 composants",
+        "10 composants"
+      ],
+      "answer": 0,
+      "explanation": "COBIT 2019 définit 7 composants génériques (Processus, Structures organisationnelles, Principes/politiques, Information, Culture/éthique, Compétences, Services/infrastructure)."
+    },
+    {
+      "question": "Quelles sont les deux disciplines majeures mobilisées par l'Architecte d'Entreprise d'après le cours ?",
+      "theme": "Métiers de l'Architecte",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "L'Ingénierie (Décrire/modéliser As-Is & To-Be, concevoir)",
+        "Le Management (Communiquer, vendre, décider, accompagner le changement)",
+        "La comptabilité financière pure",
+        "Le recrutement RH exclusif"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "L'AE mobilise indissociablement des compétences d'Ingénierie (conception socio-technique) et de Management (gouvernance, communication, décision)."
+    },
+    {
+      "question": "En quoi diffère la vision par strates de l'Open Group (TOGAF/ArchiMate) de celle de 'l'École française' (CIGREF) ?",
+      "theme": "Métiers de l'Architecte",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "L'Open Group regroupe Applications et Données dans la couche 'SI', tandis que le CIGREF distingue 4 strates : Métier, Fonctionnel, Applicatif, Technique",
+        "Le CIGREF ne prend pas en compte la couche technique",
+        "L'Open Group ignore totalement l'architecture business",
+        "Le CIGREF utilise uniquement 2 strates (Matériel et Logiciel)"
+      ],
+      "answer": 0,
+      "explanation": "TOGAF/ArchiMate découpe en Business / SI (Applications & Data) / Technologie, alors que le modèle CIGREF sépare distinctement Métier, Fonctionnel, Applicatif et Technique."
+    },
+    {
+      "question": "Quels sont les objectifs clés visés par la démarche d'Ingénierie en Architecture d'Entreprise lors du passage du As-Is au To-Be ?",
+      "theme": "Métiers de l'Architecte",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Atteindre l'efficacité et l'efficience opérationnelle",
+        "Garantir la maintenabilité et la capacité à monter en charge (scalabilité)",
+        "Assurer la cohérence globale du système d'information",
+        "Augmenter indéfiniment la complexité logicielle"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "L'ingénierie d'AE vise à concevoir des cibles garantissant efficacité, efficience, maintenabilité, évolutivité et cohérence d'ensemble."
+    },
+    {
+      "question": "Pourquoi la notion d'architectures de transition (paliers) est-elle essentielle dans la conduite de trajectoire d'AE ?",
+      "theme": "Métiers de l'Architecte",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Parce que la cible évolue au fil du temps et que des paliers bien construits garantissent la production continue de valeur et l'adhésion des équipes",
+        "Parce qu'il est interdit de modifier un SI sans stopper la production pendant un an",
+        "Pour se conformer uniquement à la norme ISO 9001",
+        "Afin de multiplier par deux la durée des projets"
+      ],
+      "answer": 0,
+      "explanation": "La transformation ne se fait pas d'un coup de baguette magique : des paliers de transition sécurisent la valeur, s'adaptent aux aléas et maintiennent l'alignement."
+    }
+  ]
+}

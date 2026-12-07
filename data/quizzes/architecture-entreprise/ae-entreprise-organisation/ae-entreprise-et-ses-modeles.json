@@ -1,0 +1,629 @@
+{
+  "metadata": {
+    "id": "ae-entreprise-et-ses-modeles",
+    "module": "L'entreprise et ses modèles",
+    "subjectId": "architecture-entreprise",
+    "chapterId": "ae-entreprise-organisation"
+  },
+  "questions": [
+    {
+      "question": "Selon la définition globale (type Wikipédia), qu'est-ce qu'une entreprise ?",
+      "theme": "Définitions et visions de l'entreprise",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Une structure économique et sociale travaillant de manière organisée pour fournir des biens ou services à des clients",
+        "Uniquement une entité financière dont l'unique but légal est la maximisation du profit à court terme",
+        "Un regroupement d'outils informatiques dédié à la gestion automatique des données",
+        "Un organisme étatique visant exclusivement le maintien du monopole public"
+      ],
+      "answer": 0,
+      "explanation": "Wikipédia définit l'entreprise comme une structure économique et sociale comprenant une ou plusieurs personnes et travaillant de manière organisée pour fournir des biens ou services à des clients."
+    },
+    {
+      "question": "Quelles définitions de l'entreprise sont qualifiées dans le cours de 'trop restrictives' car centrées uniquement sur la vente ou le profit ?",
+      "theme": "Définitions et visions de l'entreprise",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Celle de J-M. Albertini centrée sur l'activité aboutissant à vendre sur le marché",
+        "Celle de J. Attali et M. Guillaume axée sur la maximisation du profit sous contraintes",
+        "Celle de G. Donnadieu axée sur la triple finalité",
+        "Celle de L. Allemand axée sur une organisation constituée d'individus et de moyens réunis durablement"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Le cours indique que les définitions d'Albertini (axée sur la vente) et d'Attali & Guillaume (axée sur le profit maximal) sont trop restrictives car une entreprise n'est pas nécessairement limitée à ces seuls aspects."
+    },
+    {
+      "question": "Selon G. Donnadieu, quelle est la triple finalité caractérisant une entreprise ?",
+      "theme": "Définitions et visions de l'entreprise",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Économique (création de valeur), Financière (profit pour les actionnaires) et Sociale (organisation humaine)",
+        "Technologique, Juridique et Commerciale",
+        "Locale, Nationale et Internationale",
+        "Stratégique, Opérationnelle et Informatique"
+      ],
+      "answer": 0,
+      "explanation": "Donnadieu définit la triple finalité de l'entreprise : économique (création de valeur pour le client et la communauté), financière (profit pour les actionnaires) et sociale (organisation humaine)."
+    },
+    {
+      "question": "Selon Thomas Durand, quelles perspectives disciplinaires permettent d'analyser l'entreprise ?",
+      "theme": "Définitions et visions de l'entreprise",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Sociologue (luttes de pouvoir et communauté humaine)",
+        "Anthropologue / Biologiste (tribes, rites, organisme vivant et darwinisme)",
+        "Gestionnaire / Manager (stratégie, processus, comptabilité)",
+        "Informaticien uniquement (fichiers et bases de données)"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Th. Durand met en évidence que le regard porté sur l'entreprise varie selon le champ disciplinaire : sociologue, anthropologue/biologiste, économiste, gestionnaire, historien, juriste et architecte d'entreprise."
+    },
+    {
+      "question": "Comment l'approche 'Biologiste / Anthropologique' perçoit-elle l'entreprise selon Th. Durand ?",
+      "theme": "Définitions et visions de l'entreprise",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Comme un organisme vivant engagé dans un effort de survie régi par le darwinisme, avec ses tribus, rites et croyances",
+        "Comme une pure fonction mathématique d'optimisation de la production",
+        "Comme une personne morale dotée de statuts juridiques stricts",
+        "Comme une suite d'événements informatiques ordonnés dans un journal d'audit"
+      ],
+      "answer": 0,
+      "explanation": "Pour l'anthropologue et le biologiste, l'entreprise est assimilée à un organisme vivant luttant pour sa survie (darwinisme) structuré en tribus avec leurs rites et croyances."
+    },
+    {
+      "question": "Quels sont les cinq éléments fédérateurs fondamentaux qui caractérisent une entreprise avant d'aborder l'Architecture d'Entreprise ?",
+      "theme": "Définitions et visions de l'entreprise",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Mission",
+        "Vision",
+        "Valeurs",
+        "Buts et Capacités"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "L'entreprise est une organisation partageant une Mission, poursuivant une Vision, respectant des Valeurs, fixant des Buts et s'appuyant sur des Capacités (capabilities) interdépendantes."
+    },
+    {
+      "question": "Quelle est la caractéristique temporelle essentielle de la mission (ou raison d'être) d'une entreprise ?",
+      "theme": "Mission, Raison d'être et Valeurs",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Elle s'inscrit sur le temps long et n'évolue que très rarement dans la vie de l'entreprise",
+        "Elle est redéfinie à chaque sprint agile de 2 semaines",
+        "Elle varie annuellement en fonction du chiffre d'affaires",
+        "Elle est confidentielle et réservée aux seuls actionnaires"
+      ],
+      "answer": 0,
+      "explanation": "La mission s'inscrit sur le temps long, évolue très rarement, et sert de clé de voûte fédératrice publique largement partagée avec les collaborateurs, partenaires et clients."
+    },
+    {
+      "question": "Depuis 2019 en France, sous quelle forme l'engagement sociétal ou environnemental d'une entreprise peut-il se traduire dans ses statuts ?",
+      "theme": "Mission, Raison d'être et Valeurs",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Sous la forme d'une 'raison d'être'",
+        "Sous la forme d'un brevet d'invention",
+        "Sous la forme d'un contrat de travail temporaire",
+        "Sous la forme d'un bilan comptable annuel"
+      ],
+      "answer": 0,
+      "explanation": "Depuis la loi de 2019, l'engagement sociétal ou environnemental d'une entreprise peut être formalisé juridiquement dans ses statuts sous la forme d'une 'raison d'être'."
+    },
+    {
+      "question": "Parmi les exemples de raisons d'être cités dans le cours, laquelle est explicitement mentionnée comme 'non statutaire' ?",
+      "theme": "Mission, Raison d'être et Valeurs",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Veolia : 'Contribuer au progrès humain... ODD définis par l'ONU'",
+        "SNCF : 'Apporter à chacun la liberté de se déplacer facilement...'",
+        "Orange : 'Être l'acteur de confiance qui donne à chacune et à chacun les clés...'",
+        "EDF : 'Construire un avenir énergétique neutre en CO2...'"
+      ],
+      "answer": 0,
+      "explanation": "Le cours précise explicitement que la raison d'être de Veolia figurant dans le slide est une formulation 'non statutaire'."
+    },
+    {
+      "question": "Selon l'étude de valeurscorporate.fr sur plus de 3000 entreprises, en combien de familles les valeurs d'entreprise sont-elles classées ?",
+      "theme": "Mission, Raison d'être et Valeurs",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "8 familles (professionnelles, conquérantes, de conduite, sociétales, relationnelles, morales, d'épanouissement, sociales)",
+        "3 familles (financières, humaines, techniques)",
+        "12 familles correspondant aux 12 mois de l'année",
+        "5 familles correspondant aux 5 forces de Porter"
+      ],
+      "answer": 0,
+      "explanation": "valeurscorporate.fr propose un classement des valeurs d'entreprise en 8 familles sur un échantillon de plus de 3000 entreprises."
+    },
+    {
+      "question": "Quelles sont les valeurs d'entreprise les plus fréquemment choisies par les organisations ?",
+      "theme": "Mission, Raison d'être et Valeurs",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Qualité et Innovation",
+        "Esprit d'équipe et Intégrité",
+        "Respect et Responsabilité",
+        "Monopole et Opacité"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le cours liste parmi les valeurs les plus fréquentes : Qualité, Innovation, Esprit d'équipe, Intégrité, Respect et Responsabilité."
+    },
+    {
+      "question": "Quelles situations sont identifiées dans le cours comme sources de problèmes majeurs au sein d'une organisation ?",
+      "theme": "Mission, Raison d'être et Valeurs",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Une entreprise qui ne respecte pas sa mission et ses valeurs",
+        "Des collaborateurs qui ne partagent pas la mission et/ou les valeurs de l'entreprise",
+        "L'utilisation d'outils informatiques open-source",
+        "La mise en place de réunions quotidiennes de 10 minutes"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Les deux sources majeures de problèmes sont : 1) l'entreprise qui manque à sa propre mission/valeurs, et 2) les collaborateurs en décalage avec cette mission/valeurs."
+    },
+    {
+      "question": "Quelle est la durée typique de l'horizon temporel d'une 'vision' d'entreprise ?",
+      "theme": "Vision et Cap Stratégique",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "3 à 5 ans (moyen terme)",
+        "1 à 2 semaines (sprint court)",
+        "50 à 100 ans (très long terme)",
+        "24 heures (opérationnel quotidien)"
+      ],
+      "answer": 0,
+      "explanation": "La vision définit un cap général à moyen terme, dont l'ordre de grandeur est typiquement de 3 à 5 ans."
+    },
+    {
+      "question": "En quoi la 'vision' se distingue-t-elle de la 'mission' ?",
+      "theme": "Vision et Cap Stratégique",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "La vision est une déclinaison de la mission adaptée à un contexte daté (écosystème, attentes clients, ressources)",
+        "La vision est permanente alors que la mission change tous les mois",
+        "La vision concerne uniquement la comptabilité alors que la mission concerne le marketing",
+        "Il n'y a aucune différence, les deux termes sont rigoureusement synonymes"
+      ],
+      "answer": 0,
+      "explanation": "La vision décline la mission de manière adaptée à un contexte daté en tenant compte de l'écosystème, des clients et des ressources à un moment donné."
+    },
+    {
+      "question": "Quelle citation célèbre de Jeff Bezos (CEO d'Amazon) illustre la posture d'une entreprise face à sa vision ?",
+      "theme": "Vision et Cap Stratégique",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "« Soyez obstiné sur la vision mais flexible sur les détails »",
+        "« Changer de vision tous les matins est la clé du succès »",
+        "« La vision ne compte pas, seuls les détails techniques importent »",
+        "« Sois flexible sur la vision et obstiné sur les détails »"
+      ],
+      "answer": 0,
+      "explanation": "La citation exacte de Jeff Bezos dans le cours est : 'Soyez obstiné sur la vision mais flexible sur les détails'."
+    },
+    {
+      "question": "Quelle est la définition fondamentale d'une capacité métier (capability) dans le cours ?",
+      "theme": "Capacités Métier (Capabilities)",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Une aptitude stable de l'entreprise décrivant 'ce que l'entreprise doit savoir faire'",
+        "Un logiciel spécifique installé sur le poste de travail",
+        "Une équipe projet temporaire dissoute après 3 mois",
+        "Le montant du budget alloué à la Direction Informatique"
+      ],
+      "answer": 0,
+      "explanation": "Une capacité représente une aptitude stable de l'entreprise ('ce que l'entreprise doit savoir faire') qui fournit des services en mobilisant équipes, ressources et organisation."
+    },
+    {
+      "question": "Parmi les propositions suivantes, lesquelles illustrent des exemples de capacités métier concrètes ?",
+      "theme": "Capacités Métier (Capabilities)",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Vendre en magasin",
+        "Fabriquer des chaussures",
+        "Expédier des produits à domicile",
+        "Serviteur PostgreSQL v15"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "'Vendre en magasin', 'Fabriquer des chaussures' et 'Expédier des produits' sont des aptitudes métiers (capacités). 'PostgreSQL' est une ressource technologique, pas une capacité métier."
+    },
+    {
+      "question": "Dans le cadrage externe d'une capacité, à quoi répond la question du 'POURQUOI' ?",
+      "theme": "Capacités Métier (Capabilities)",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "À la contribution de la capacité à la mission, à la vision et aux buts de l'entreprise",
+        "À la liste des serveurs matériels utilisés",
+        "Aux lignes de code écrites en Java",
+        "À l'adresse physique du siège social"
+      ],
+      "answer": 0,
+      "explanation": "Le 'Pourquoi' définit la contribution d'une capacité à la mission, à la vision et aux buts stratégiques de l'entreprise."
+    },
+    {
+      "question": "Quelles dimensions caractérisent le point de vue INTERNE (choix opérationnels) pour définir une capacité ?",
+      "theme": "Capacités Métier (Capabilities)",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Comment (modèle d'opération, processus, rôles, règles)",
+        "Qui / Avec qui (acteurs internes, partenaires, compétences)",
+        "Ressources de construction et de fonctionnement",
+        "Raison d'être statutaire déposée au greffe"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le point de vue interne d'une capacité s'attache au 'Comment' (processus, fonctions), au 'Qui/Avec qui' (acteurs, compétences) et aux ressources de construction/fonctionnement."
+    },
+    {
+      "question": "Quelles sont les 4 étapes successives d'évaluation de la maturité d'une capacité métier ?",
+      "theme": "Capacités Métier (Capabilities)",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Définie (Formaliser) -> Partagée (Engager) -> Déployée -> Pilotée (Mesurer KPI / Améliorer)",
+        "Achetée -> Codée -> Vendue -> Supprimée",
+        "Analysée -> Testée -> Jetée -> Recommencée",
+        "Locale -> Nationale -> Européenne -> Mondiale"
+      ],
+      "answer": 0,
+      "explanation": "Le schéma de maturité des capacités indique la séquence : Définie (Formaliser), Partagée (Engager), Déployée, Pilotée (Mesurer par KPI pour Améliorer)."
+    },
+    {
+      "question": "Lors du travail sur une capacité ciblée, que doit obligatoirement obtenir l'architecte auprès du sponsor métier ?",
+      "theme": "Capacités Métier (Capabilities)",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Un mandat de transformation",
+        "Une augmentation de salaire imminente",
+        "La signature d'un chèque en blanc",
+        "L'achat immédiat d'un Progiciel de Gestion Intégré (ERP)"
+      ],
+      "answer": 0,
+      "explanation": "Le cours précise qu'il faut cadrer avec le sponsor métier afin d'obtenir le 'mandat' de transformation indispensable pour engager les travaux (GO)."
+    },
+    {
+      "question": "Quelle est la définition normalisée de l'architecture d'un système selon ISO/IEC 42010:2007 ?",
+      "theme": "Système et Architecture d'Entreprise",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "L'organisation fondamentale d'un système matérialisée par ses composants, leurs relations entre eux et avec l'environnement, et les principes régissant sa conception et son évolution",
+        "Le plan de câblage réseau d'un bâtiment administratif",
+        "L'organigramme hiérarchique validé par la Direction des Ressources Humaines",
+        "Le catalogue des logiciels payants installés dans l'entreprise"
+      ],
+      "answer": 0,
+      "explanation": "ISO/IEC 42010:2007 définit l'architecture comme l'organisation fondamentale d'un système matérialisée par ses composants, leurs relations (internes/environnement) et ses principes directeurs."
+    },
+    {
+      "question": "Sur quel aspect la révision ISO/IEC 42010:2020 insiste-t-elle particulièrement par rapport à la version 2007 ?",
+      "theme": "Système et Architecture d'Entreprise",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Sur la notion de DESCRIPTION de l'architecture, et le besoin de fixer un cadre et un langage formels",
+        "Sur l'abandon complet de la notion de composant",
+        "Sur l'obligation d'utiliser uniquement le cloud public",
+        "Sur la suppression des principes de conception"
+      ],
+      "answer": 0,
+      "explanation": "La révision ISO/IEC 42010:2020 insiste sur la notion de 'description' de l'architecture pour lever toute ambiguïté, ainsi que le besoin de fixer un cadre et un langage."
+    },
+    {
+      "question": "Dans la vision systémique des capacités, comment s'articulent la composition et les dépendances ?",
+      "theme": "Système et Architecture d'Entreprise",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Pour quoi ? Chaque capacité peut fournir des services à d'autres capacités",
+        "Avec quoi ? Chaque capacité peut s'appuyer sur (= consommer) d'autres capacités",
+        "Chaque capacité fonctionne en isolation totale sans aucun lien",
+        "Les capacités ne consomment jamais de ressources"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Dans la vision systémique, une capacité fournit des services à d'autres capacités ('Pour quoi ?') et consomme/s'appuie sur d'autres capacités ('Avec quoi ?')."
+    },
+    {
+      "question": "Qui est l'auteur du concept de 'chaîne de valeur' introduit en 1985 ?",
+      "theme": "Opérations et Chaîne de Valeur",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Michael Porter (Professeur à Harvard)",
+        "Alexander Osterwalder",
+        "Jeff Bezos",
+        "Thomas Durand"
+      ],
+      "answer": 0,
+      "explanation": "Michael Porter, professeur à Harvard, a introduit le modèle de la chaîne de valeur en 1985 pour expliquer comment obtenir un avantage concurrentiel."
+    },
+    {
+      "question": "Dans la chaîne de valeur de M. Porter, quelles activités font partie des 'activités primaires' ?",
+      "theme": "Opérations et Chaîne de Valeur",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Logistique entrante (approvisionnement) et Fabrication",
+        "Logistique sortante (distribution) et Marketing/Vente",
+        "Services",
+        "Gestion des ressources humaines et Achats"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les activités primaires de Porter regroupent : Logistique entrante, Fabrication, Logistique sortante, Marketing & Vente, et Services. La GRH et les Achats sont des activités de support."
+    },
+    {
+      "question": "Quelles activités constituent les 'activités de support' dans la chaîne de valeur de Porter ?",
+      "theme": "Opérations et Chaîne de Valeur",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Infrastructure de l'entreprise",
+        "Gestion des ressources humaines",
+        "Développement technologique et Achats",
+        "Fabrication directe des produits"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les 4 activités de support selon Porter sont : Infrastructure de l'entreprise, Gestion des RH, Développement technologique, et Achats."
+    },
+    {
+      "question": "Qu'énonce 'l'hypothèse de Porter' formulée en 1991 et mentionnée dans le cours ?",
+      "theme": "Opérations et Chaîne de Valeur",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Qu'une réglementation environnementale stricte peut engendrer des gains de productivité profitables aux entreprises",
+        "Que le profit est le seul indicateur valable de la santé d'une entreprise",
+        "Que toutes les activités de support doivent être externalisées",
+        "Que l'informatique remplace totalement les acteurs humains"
+      ],
+      "answer": 0,
+      "explanation": "L'hypothèse de Porter (1991) suppose qu'une réglementation environnementale stricte peut susciter des innovations apportant des gains de productivité supérieurs aux coûts de mise en conformité."
+    },
+    {
+      "question": "Comment la vue simplifiée des processus opérationnels catégorise-t-elle les processus ?",
+      "theme": "Opérations et Chaîne de Valeur",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Processus de pilotage",
+        "Processus primaires (production et distribution)",
+        "Processus de gestion des ressources",
+        "Processus d'archivage légal définitif"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le schéma simplifié classe les processus en : Processus de pilotage, Processus primaires (production & distribution), et Processus de gestion des ressources."
+    },
+    {
+      "question": "Comment sont catégorisés les 'acteurs humains' parmi les ressources d'opération ?",
+      "theme": "Ressources et Modèles d'Opération",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Acteurs internes (employés) et Acteurs externes (clients, partenaires, fournisseurs)",
+        "Acteurs matériels et Acteurs virtuels",
+        "Acteurs du cloud et Acteurs locaux",
+        "Acteurs statutaires et Acteurs non-statutaires"
+      ],
+      "answer": 0,
+      "explanation": "Les acteurs humains regroupent les internes (employés) et les externes (clients, partenaires, fournisseurs)."
+    },
+    {
+      "question": "Parmi les éléments suivants, lesquels constituent des 'ressources immatérielles' ?",
+      "theme": "Ressources et Modèles d'Opération",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Logiciels",
+        "Contrats et brevets",
+        "Droits d'exploitation",
+        "Bâtiments et locaux"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les logiciels, contrats, brevets et droits d'exploitation sont des ressources immatérielles. Les bâtiments sont des ressources immobilières/physiques."
+    },
+    {
+      "question": "Dans un modèle d'opération, quelle est la distinction entre le 'potentiel' et le 'rôle' d'un acteur humain ?",
+      "theme": "Ressources et Modèles d'Opération",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Le potentiel concerne les compétences et comportements ; le rôle concerne sa place dans l'organisation, ses droits et devoirs",
+        "Le potentiel est le salaire ; le rôle est l'intitulé du diplôme",
+        "Le potentiel désigne le matériel informatique ; le rôle désigne la marque de l'ordinateur",
+        "Il n'y a aucune différence dans le modèle d'opération"
+      ],
+      "answer": 0,
+      "explanation": "Dans le modèle d'acteurs humains : le Potentiel = compétence + comportement ; le Rôle = place dans l'organisation, droits et devoirs."
+    },
+    {
+      "question": "Que représente le moyen mnémotechnique 'POLISM' utilisé dans l'Operating Model Canvas (OMC) ?",
+      "theme": "Ressources et Modèles d'Opération",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Processes & Organization",
+        "Locations & Information",
+        "Suppliers & Management System",
+        "Profit & Online Sales"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "POLISM représente : Processes (travail clé), Organization (équipes, rôles), Locations (sites), Information (systèmes), Suppliers (sourcing) et Management System (pilotage, mesure, budget, risques)."
+    },
+    {
+      "question": "Quelle citation du philosophe Héraclite est utilisée dans le cours pour introduire le besoin de transformation permanente ?",
+      "theme": "Transformations et Approche Stratégique",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "« Rien n'est permanent, sauf le changement »",
+        "« Je pense donc je suis »",
+        "« La fin justifie les moyens »",
+        "« Connais-toi toi-même »"
+      ],
+      "answer": 0,
+      "explanation": "Héraclite est cité pour rappeler que le changement est la seule constante à laquelle l'entreprise doit s'adapter."
+    },
+    {
+      "question": "Quels sont les trois types d'actions possibles sur les capacités pour transformer une entreprise ?",
+      "theme": "Transformations et Approche Stratégique",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "+ (Nouvelles ou internalisations), Δ (Évolutions/Transformations), × (Arrêt ou externalisations)",
+        "Achat, Vente, Location",
+        "Codage, Test, Déploiement",
+        "Import, Export, Transit"
+      ],
+      "answer": 0,
+      "explanation": "Transformer les capacités implique : + (créer/internaliser), Δ (évoluer/scinder/fusionner/étendre), ou × (arrêter/externaliser)."
+    },
+    {
+      "question": "Dans une approche stratégique AGILE, comment s'effectue la transformation par rapport à l'approche classique ?",
+      "theme": "Transformations et Approche Stratégique",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Par transformation itérative avec ajustement continu de la cible",
+        "Par sprints courts sous forme d'épopées (epics) et user stories au lieu de grands projets longs",
+        "Grâce à des principes Lean, Test & Learn et Fail fast",
+        "En figeant le plan stratégique sur 10 ans sans aucune modification"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "L'approche stratégique agile accélère la rétroaction via des changements itératifs (sprints, epics, US), en s'appuyant sur le Lean, le Test & Learn et le Fail Fast."
+    },
+    {
+      "question": "Dans la démarche stratégique, quels éléments composent les 'Drivers' ?",
+      "theme": "Transformations et Approche Stratégique",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Les opportunités et les menaces de l'environnement",
+        "Les logiciels installés sur les serveurs",
+        "Les chauffeurs de la flotte automobile de l'entreprise",
+        "Les bulletins de paie des collaborateurs"
+      ],
+      "answer": 0,
+      "explanation": "Les Drivers (facteurs moteurs) sont constitués des opportunités et menaces issues du Business Plan et du contexte externe."
+    },
+    {
+      "question": "En quelle année Jeff Bezos a-t-il émis sa célèbre directive imposant l'exposition de toutes les fonctionnalités via des interfaces de service ?",
+      "theme": "Cas Pratique et Directive SOA",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "2002",
+        "1985",
+        "2019",
+        "2020"
+      ],
+      "answer": 0,
+      "explanation": "La directive historique d'Amazon sur les interfaces de services (SOA) a été émise par Jeff Bezos en 2002."
+    },
+    {
+      "question": "Quelles règles strictes figuraient dans la directive de Jeff Bezos de 2002 concernant la communication entre équipes ?",
+      "theme": "Cas Pratique et Directive SOA",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Toutes les équipes doivent exposer leurs données et fonctionnalités via des interfaces de service",
+        "Aucun accès direct aux bases de données ou mémoire partagée n'est autorisé entre équipes",
+        "Toutes les interfaces de service doivent être conçues dès le départ pour être externalisables",
+        "Tout employé ne respectant pas cette directive sera licencié"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "La directive de 2002 contient l'ensemble de ces points : interfaces de service obligatoires, interdiction des portes dérobées/accès DB directs, conception externalisable dès le départ et licenciement en cas de non-respect."
+    },
+    {
+      "question": "Dans le cours, quelle métaphore visuelle oppose deux modes d'architecture d'entreprise pour illustrer la souplesse et la combinatoire ?",
+      "theme": "Cas Pratique et Directive SOA",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Lego (construction modulaire et combinable) vs Playmobil (éléments figés)",
+        "Avion à réaction vs Hélicoptère",
+        "Tour Eiffel vs Pyramide du Louvre",
+        "Ordinateur portable vs Smartphone"
+      ],
+      "answer": 0,
+      "explanation": "Les diapositives utilisent l'image des briques Lego (modularité, combinatoire, interfaces standardisées) opposée aux figurines Playmobil (structures pré-moulées et peu modifiables)."
+    }
+  ]
+}
