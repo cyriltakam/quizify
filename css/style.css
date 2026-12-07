@@ -404,6 +404,41 @@ h2 {
   font-size: 0.9rem;
 }
 
+.level-card-progress {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+}
+
+.level-card-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.level-card-progress-heading strong {
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.level-card-progress-track {
+  height: 0.45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-muted);
+}
+
+.level-card-progress-value {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 180ms ease;
+}
+
 .level-card-footer {
   flex-wrap: wrap;
   margin-top: 1rem;

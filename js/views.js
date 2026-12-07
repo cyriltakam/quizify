@@ -228,6 +228,34 @@ function levelSelectionView(state) {
                     <span class="level-card-arrow" aria-hidden="true">→</span>
                   </span>
                   <span class="level-card-description">${level.description}</span>
+                  ${
+                    Number.isInteger(
+                      state.quizProgress?.[quiz.id]?.[level.id],
+                    )
+                      ? `
+                        <span class="level-card-progress">
+                          <span class="level-card-progress-heading">
+                            <span>Dernier résultat</span>
+                            <strong>${state.quizProgress[quiz.id][level.id]} %</strong>
+                          </span>
+                          <span
+                            class="level-card-progress-track"
+                            role="progressbar"
+                            aria-label="Dernier résultat : ${level.name}"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="${state.quizProgress[quiz.id][level.id]}"
+                            aria-valuetext="${state.quizProgress[quiz.id][level.id]} %"
+                          >
+                            <span
+                              class="level-card-progress-value"
+                              style="width: ${state.quizProgress[quiz.id][level.id]}%"
+                            ></span>
+                          </span>
+                        </span>
+                      `
+                      : ''
+                  }
                   <span class="level-card-footer">
                     <span class="level-card-count">${level.count} question${level.count === 1 ? '' : 's'}</span>
                     <span class="level-card-tag">${level.tag}</span>

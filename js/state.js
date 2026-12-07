@@ -1,6 +1,76 @@
 import { scoreQuiz, shuffleQuiz } from './quiz-engine.js?v=20261207';
 
+const PROGRESS_STORAGE_KEY = 'quizify-progress';
+const QUIZ_LEVELS = new Set([
+  'essentiel',
+  'approfondi',
+  'ultra-exhaustif',
+]);
 const listeners = new Set();
+
+function isRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function loadQuizProgress() {
+  let serialized;
+  try {
+    serialized = localStorage.getItem(PROGRESS_STORAGE_KEY);
+  } catch (error) {
+    console.warn('Les résultats enregistrés ne peuvent pas être lus.', error);
+    return {};
+  }
+  if (!serialized) return {};
+
+  let storedProgress;
+  try {
+    storedProgress = JSON.parse(serialized);
+  } catch (error) {
+    console.warn('Les résultats enregistrés sont illisibles.', error);
+    return {};
+  }
+  if (!isRecord(storedProgress)) {
+    console.warn('Les résultats enregistrés ont un format invalide.');
+    return {};
+  }
+
+  const progress = {};
+  for (const [quizId, levelScores] of Object.entries(storedProgress)) {
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(quizId) || !isRecord(levelScores)) {
+      console.warn(`Les résultats du quiz « ${quizId} » sont ignorés.`);
+      continue;
+    }
+
+    const validScores = {};
+    for (const [level, percentage] of Object.entries(levelScores)) {
+      if (
+        QUIZ_LEVELS.has(level) &&
+        Number.isInteger(percentage) &&
+        percentage >= 0 &&
+        percentage <= 100
+      ) {
+        validScores[level] = percentage;
+      } else {
+        console.warn(
+          `Le résultat « ${level} » du quiz « ${quizId} » est ignoré.`,
+        );
+      }
+    }
+
+    if (Object.keys(validScores).length > 0) {
+      progress[quizId] = validScores;
+    }
+  }
+  return progress;
+}
+
+function saveQuizProgress(progress) {
+  try {
+    localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(progress));
+  } catch (error) {
+    console.warn('Les résultats ne peuvent pas être enregistrés.', error);
+  }
+}
 
 let state = {
   page: 'subjects',
@@ -16,6 +86,7 @@ let state = {
   currentIndex: 0,
   answers: {},
   score: null,
+  quizProgress: loadQuizProgress(),
 };
 
 const INCLUDED_LEVELS = {
@@ -146,9 +217,20 @@ export function goToQuestion(index) {
 
 export function finishQuiz() {
   if (!state.quiz) return;
+  const score = scoreQuiz(state.quiz, state.answers);
+  const percentage = Math.round((score.correctCount / score.total) * 100);
+  const quizProgress = {
+    ...state.quizProgress,
+    [state.quiz.id]: {
+      ...state.quizProgress[state.quiz.id],
+      [state.quiz.level]: percentage,
+    },
+  };
+  saveQuizProgress(quizProgress);
   update({
     page: 'results',
-    score: scoreQuiz(state.quiz, state.answers),
+    score,
+    quizProgress,
   });
 }
 
