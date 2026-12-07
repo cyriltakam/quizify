@@ -19,7 +19,7 @@ import {
   setLibraryError,
   startQuiz,
   subscribe,
-} from './state.js?v=20261207-progress';
+} from './state.js?v=20261207-score-propagation';
 import { renderApp } from './views.js?v=20261207-progress';
 
 const themeToggle = document.querySelector('#theme-toggle');
