@@ -1,6 +1,7 @@
 import { scoreQuiz, shuffleQuiz } from './quiz-engine.js?v=20261207';
 
 const PROGRESS_STORAGE_KEY = 'quizify-progress';
+const MISTAKES_STORAGE_KEY = 'quizify-mistakes';
 const QUIZ_LEVELS = new Set([
   'essentiel',
   'approfondi',
@@ -72,6 +73,76 @@ function saveQuizProgress(progress) {
   }
 }
 
+function loadQuizMistakes() {
+  let serialized;
+  try {
+    serialized = localStorage.getItem(MISTAKES_STORAGE_KEY);
+  } catch (error) {
+    console.warn('Les erreurs enregistrées ne peuvent pas être lues.', error);
+    return {};
+  }
+  if (!serialized) return {};
+
+  let storedMistakes;
+  try {
+    storedMistakes = JSON.parse(serialized);
+  } catch (error) {
+    console.warn('Les erreurs enregistrées sont illisibles.', error);
+    return {};
+  }
+  if (!isRecord(storedMistakes)) {
+    console.warn('Les erreurs enregistrées ont un format invalide.');
+    return {};
+  }
+
+  const mistakes = {};
+  for (const [quizId, levelMistakes] of Object.entries(storedMistakes)) {
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(quizId) || !isRecord(levelMistakes)) {
+      console.warn(`Les erreurs du quiz « ${quizId} » sont ignorées.`);
+      continue;
+    }
+
+    const validLevels = {};
+    for (const [level, entries] of Object.entries(levelMistakes)) {
+      if (
+        !QUIZ_LEVELS.has(level) ||
+        !Array.isArray(entries) ||
+        entries.some(
+          (entry) =>
+            !isRecord(entry) ||
+            typeof entry.questionId !== 'string' ||
+            !/^q\d+$/.test(entry.questionId) ||
+            !Array.isArray(entry.selectedIds) ||
+            entry.selectedIds.some((id) => typeof id !== 'string'),
+        )
+      ) {
+        console.warn(
+          `Les erreurs « ${level} » du quiz « ${quizId} » sont ignorées.`,
+        );
+        continue;
+      }
+
+      validLevels[level] = entries.map((entry) => ({
+        questionId: entry.questionId,
+        selectedIds: [...new Set(entry.selectedIds)],
+      }));
+    }
+
+    if (Object.keys(validLevels).length > 0) {
+      mistakes[quizId] = validLevels;
+    }
+  }
+  return mistakes;
+}
+
+function saveQuizMistakes(mistakes) {
+  try {
+    localStorage.setItem(MISTAKES_STORAGE_KEY, JSON.stringify(mistakes));
+  } catch (error) {
+    console.warn('Les erreurs ne peuvent pas être enregistrées.', error);
+  }
+}
+
 let state = {
   page: 'subjects',
   catalog: [],
@@ -87,6 +158,8 @@ let state = {
   answers: {},
   score: null,
   quizProgress: loadQuizProgress(),
+  quizMistakes: loadQuizMistakes(),
+  selectedLevel: null,
 };
 
 const INCLUDED_LEVELS = {
@@ -163,8 +236,30 @@ export function prepareQuiz(quiz) {
     currentIndex: 0,
     answers: {},
     score: null,
+    selectedLevel: null,
     libraryError: '',
     busy: false,
+  });
+}
+
+export function chooseLevel(level) {
+  const includedLevels = INCLUDED_LEVELS[level];
+  if (!state.quiz || !(includedLevels instanceof Set)) return;
+
+  const questionIds = new Set(
+    state.quiz.questions
+      .filter((question) => includedLevels.has(question.level))
+      .map((question) => question.id),
+  );
+  const mistakes = (state.quizMistakes[state.quiz.id]?.[level] || []).filter(
+    (entry) => questionIds.has(entry.questionId),
+  );
+
+  if (mistakes.length === 0) return startQuiz(level);
+  update({
+    page: 'level-options',
+    selectedLevel: level,
+    score: null,
   });
 }
 
@@ -183,12 +278,23 @@ export function startQuiz(level) {
   update({
     page: 'quiz',
     quiz: orderedQuiz,
+    selectedLevel: level,
     currentIndex: 0,
     answers: {},
     score: null,
     libraryError: '',
     busy: false,
   });
+}
+
+export function reviewMistakes() {
+  if (!state.quiz || !state.selectedLevel) return;
+  update({ page: 'mistake-review', currentIndex: 0 });
+}
+
+export function returnToLevels() {
+  if (!state.quiz) return;
+  update({ page: 'level-selection', currentIndex: 0 });
 }
 
 export function selectAnswer(optionId) {
@@ -243,11 +349,35 @@ export function finishQuiz() {
       ...scoresByLevel,
     },
   };
+  const quizMistakes = {
+    ...state.quizMistakes,
+    [state.quiz.id]: {
+      ...state.quizMistakes[state.quiz.id],
+    },
+  };
+  for (const [level, includedLevels] of Object.entries(INCLUDED_LEVELS)) {
+    const levelIsCovered = [...includedLevels].every((questionLevel) =>
+      playedLevels.has(questionLevel),
+    );
+    if (!levelIsCovered) continue;
+
+    quizMistakes[state.quiz.id][level] = score.results
+      .filter(
+        (result) =>
+          includedLevels.has(result.question.level) && !result.correct,
+      )
+      .map((result) => ({
+        questionId: result.question.id,
+        selectedIds: result.selectedIds,
+      }));
+  }
   saveQuizProgress(quizProgress);
+  saveQuizMistakes(quizMistakes);
   update({
     page: 'results',
     score,
     quizProgress,
+    quizMistakes,
   });
 }
 
@@ -260,6 +390,7 @@ export function returnToSubjects() {
     currentIndex: 0,
     answers: {},
     score: null,
+    selectedLevel: null,
     libraryError: '',
     busy: false,
   });
@@ -273,6 +404,7 @@ export function returnToChapters() {
     currentIndex: 0,
     answers: {},
     score: null,
+    selectedLevel: null,
     libraryError: '',
     busy: false,
   });
@@ -288,6 +420,7 @@ export function returnToQuizzes() {
     currentIndex: 0,
     answers: {},
     score: null,
+    selectedLevel: null,
     libraryError: '',
     busy: false,
   });

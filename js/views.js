@@ -215,7 +215,7 @@ function levelSelectionView(state) {
               <button
                 class="level-card level-card--${level.id}"
                 type="button"
-                data-action="start-quiz"
+                data-action="choose-level"
                 data-level="${level.id}"
                 data-focus-key="level-${level.id}"
               >
@@ -368,6 +368,85 @@ function resultCard(result, index) {
   `;
 }
 
+function levelOptionsView(state) {
+  const { quiz, selectedLevel } = state;
+  const levelNames = {
+    essentiel: 'Essentiel',
+    approfondi: 'Approfondi',
+    'ultra-exhaustif': 'Ultra-exhaustif',
+  };
+  const mistakes = state.quizMistakes[quiz.id]?.[selectedLevel] || [];
+  const questionIds = new Set(
+    quiz.questions
+      .filter((question) => {
+        if (selectedLevel === 'essentiel') return question.level === 'essentiel';
+        if (selectedLevel === 'approfondi') {
+          return ['essentiel', 'approfondi'].includes(question.level);
+        }
+        return true;
+      })
+      .map((question) => question.id),
+  );
+  const mistakeCount = mistakes.filter((entry) =>
+    questionIds.has(entry.questionId),
+  ).length;
+
+  return `
+    <section class="page-heading">
+      <p class="eyebrow">${escapeHtml(levelNames[selectedLevel])}</p>
+      <h1>Comment souhaitez-vous réviser ?</h1>
+      <p class="lead">Vous aviez ${mistakeCount} question${mistakeCount === 1 ? '' : 's'} à revoir. Choisissez de relire vos erreurs ou de retenter le quiz.</p>
+    </section>
+    <section class="panel review-options-panel" aria-label="Choix de révision">
+      <div class="review-choice-list">
+        <button class="button" type="button" data-action="review-mistakes" data-focus-key="review-mistakes">
+          Revoir mes erreurs (${mistakeCount})
+        </button>
+        <button class="button button-secondary" type="button" data-action="start-quiz" data-focus-key="start-quiz">
+          Retenter ma chance
+        </button>
+      </div>
+      <button class="button button-secondary review-back-button" type="button" data-action="back-to-levels">
+        Retour aux niveaux
+      </button>
+    </section>
+  `;
+}
+
+function mistakeReviewView(state) {
+  const { quiz, selectedLevel } = state;
+  const storedMistakes = state.quizMistakes[quiz.id]?.[selectedLevel] || [];
+  const questions = new Map(
+    quiz.questions.map((question) => [question.id, question]),
+  );
+  const results = storedMistakes
+    .map((mistake) => ({
+      question: questions.get(mistake.questionId),
+      selectedIds: mistake.selectedIds,
+      correct: false,
+    }))
+    .filter((result) => result.question);
+
+  return `
+    <section class="page-heading">
+      <p class="eyebrow">Révision ciblée</p>
+      <h1>Vos erreurs à revoir</h1>
+      <p class="lead">${results.length} question${results.length === 1 ? '' : 's'} à revoir pour le niveau ${escapeHtml(selectedLevel)}.</p>
+    </section>
+    <section class="results-list" aria-label="Questions à réviser">
+      ${results.map(resultCard).join('')}
+    </section>
+    <div class="results-actions review-actions">
+      <button class="button" type="button" data-action="start-quiz" data-focus-key="start-quiz">
+        Retenter ma chance
+      </button>
+      <button class="button button-secondary" type="button" data-action="back-to-levels">
+        Retour aux niveaux
+      </button>
+    </div>
+  `;
+}
+
 function resultsView(state) {
   const { correctCount, total, results } = state.score;
   const percentage = total ? Math.round((correctCount / total) * 100) : 0;
@@ -395,6 +474,12 @@ function resultsView(state) {
 export function renderApp(state) {
   if (state.page === 'level-selection' && state.quiz) {
     return levelSelectionView(state);
+  }
+  if (state.page === 'level-options' && state.quiz) {
+    return levelOptionsView(state);
+  }
+  if (state.page === 'mistake-review' && state.quiz) {
+    return mistakeReviewView(state);
   }
   if (state.page === 'quiz' && state.quiz) return quizView(state);
   if (state.page === 'results' && state.score) return resultsView(state);

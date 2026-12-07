@@ -706,6 +706,21 @@ h2 {
   margin-top: 1.5rem;
 }
 
+.review-options-panel {
+  max-width: 38rem;
+}
+
+.review-choice-list,
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.review-back-button {
+  margin-top: 1rem;
+}
+
 .loading-message {
   color: var(--muted);
 }
@@ -730,6 +745,11 @@ h2 {
     flex: 1;
     padding-right: 0.55rem;
     padding-left: 0.55rem;
+  }
+
+  .review-choice-list,
+  .review-actions {
+    flex-direction: column;
   }
 
   .question-theme {

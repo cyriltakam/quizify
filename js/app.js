@@ -4,9 +4,12 @@ import {
 } from './quiz-data.js';
 import {
   finishQuiz,
+  chooseLevel,
   getState,
   goToQuestion,
   prepareQuiz,
+  reviewMistakes,
+  returnToLevels,
   returnToChapters,
   returnToQuizzes,
   returnToSubjects,
@@ -19,8 +22,8 @@ import {
   setLibraryError,
   startQuiz,
   subscribe,
-} from './state.js?v=20261207-score-propagation';
-import { renderApp } from './views.js?v=20261207-progress';
+} from './state.js?v=20261207-mistake-review';
+import { renderApp } from './views.js?v=20261207-mistake-review';
 
 const themeToggle = document.querySelector('#theme-toggle');
 const themeLabel = themeToggle?.querySelector('[data-theme-label]');
@@ -138,8 +141,17 @@ app.addEventListener('click', (event) => {
     case 'load-quiz':
       void openBundledQuiz(button.dataset.quizId);
       break;
+    case 'choose-level':
+      chooseLevel(button.dataset.level);
+      break;
     case 'start-quiz':
-      startQuiz(button.dataset.level);
+      startQuiz(state.selectedLevel);
+      break;
+    case 'review-mistakes':
+      reviewMistakes();
+      break;
+    case 'back-to-levels':
+      returnToLevels();
       break;
     case 'previous':
       goToQuestion(state.currentIndex - 1);
