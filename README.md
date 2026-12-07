@@ -10,6 +10,7 @@ Quizify est une application de révision statique en HTML, CSS et JavaScript nat
 - Chargement des questions uniquement à l’ouverture d’un quiz
 - QCM à choix simple et multiple
 - Mélange aléatoire des questions à chaque lancement, sans répéter l’ordre précédent du même quiz pendant la session
+- Mélange aléatoire des réponses à chaque tentative, sans reprendre l’ordre précédent d’une question dans le même quiz
 - Navigation question par question
 - Score, correction complète et explications facultatives
 
@@ -87,9 +88,10 @@ Les ressources utilisent des chemins relatifs afin de fonctionner sous le chemin
 3. Ouvrir le quiz; tester une réponse simple et plusieurs réponses, puis vérifier score, correction et explications.
 4. Tester un quiz ou une référence de catalogue invalide et vérifier que les autres éléments restent accessibles.
 5. Relancer un quiz et vérifier que l’ordre des questions est mélangé à chaque lancement.
-6. Vérifier le déploiement sous `/quizify/`, la mise en page mobile et l’accès au clavier.
-7. Basculer entre les thèmes clair et sombre, puis recharger la page pour vérifier que le choix est conservé.
-8. Vérifier la lisibilité et la sélection au clavier des trois niveaux de révision, en affichage large et mobile.
+6. Relancer un quiz et vérifier que les propositions sont mélangées, restent stables en revenant sur une question et que la correction correspond toujours aux bonnes réponses.
+7. Vérifier le déploiement sous `/quizify/`, la mise en page mobile et l’accès au clavier.
+8. Basculer entre les thèmes clair et sombre, puis recharger la page pour vérifier que le choix est conservé.
+9. Vérifier la lisibilité et la sélection au clavier des trois niveaux de révision, en affichage large et mobile.
 
 Le dépôt ne contient pas de test runner automatisé : l’application n’a pas de dépendance de développement.
 

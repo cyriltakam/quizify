@@ -8,6 +8,7 @@ function shuffled(items) {
 }
 
 const previousQuestionOrders = new Map();
+const previousOptionOrders = new Map();
 
 function hasSameOrder(questions, ids) {
   return (
@@ -16,8 +17,35 @@ function hasSameOrder(questions, ids) {
   );
 }
 
+function shuffleQuestionOptions(quizId, question) {
+  const options = shuffled(question.options);
+  const previousOrders = quizId && previousOptionOrders.get(quizId);
+  const previousOrder = previousOrders?.get(question.id) ||
+    question.options.map((option) => option.id);
+
+  if (
+    options.length > 1 &&
+    options.every((option, index) => option.id === previousOrder[index])
+  ) {
+    [options[0], options[1]] = [options[1], options[0]];
+  }
+
+  if (quizId) {
+    const orders = previousOrders || new Map();
+    orders.set(
+      question.id,
+      options.map((option) => option.id),
+    );
+    previousOptionOrders.set(quizId, orders);
+  }
+
+  return { ...question, options };
+}
+
 export function shuffleQuiz(quiz) {
-  const questions = shuffled(quiz.questions);
+  const questions = shuffled(quiz.questions).map((question) =>
+    shuffleQuestionOptions(quiz.id, question),
+  );
   const previousOrder =
     (quiz.id && previousQuestionOrders.get(quiz.id)) ||
     quiz.questions.map((question) => question.id);

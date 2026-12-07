@@ -19,7 +19,7 @@ import {
   setLibraryError,
   startQuiz,
   subscribe,
-} from './state.js';
+} from './state.js?v=20261207';
 import { renderApp } from './views.js';
 
 const themeToggle = document.querySelector('#theme-toggle');
