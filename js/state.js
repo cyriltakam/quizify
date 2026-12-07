@@ -1,4 +1,4 @@
-import { scoreQuiz, shuffleQuiz } from './quiz-engine.js';
+import { scoreQuiz, shuffleQuiz } from './quiz-engine.js?v=20261207';
 
 const listeners = new Set();
 
