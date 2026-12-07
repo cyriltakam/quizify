@@ -218,12 +218,29 @@ export function goToQuestion(index) {
 export function finishQuiz() {
   if (!state.quiz) return;
   const score = scoreQuiz(state.quiz, state.answers);
-  const percentage = Math.round((score.correctCount / score.total) * 100);
+  const playedLevels = INCLUDED_LEVELS[state.quiz.level];
+  const scoresByLevel = {};
+
+  for (const [level, includedLevels] of Object.entries(INCLUDED_LEVELS)) {
+    const levelIsCovered = [...includedLevels].every((questionLevel) =>
+      playedLevels.has(questionLevel),
+    );
+    if (!levelIsCovered) continue;
+
+    const levelResults = score.results.filter((result) =>
+      includedLevels.has(result.question.level),
+    );
+    const correctCount = levelResults.filter((result) => result.correct).length;
+    scoresByLevel[level] = Math.round(
+      (correctCount / levelResults.length) * 100,
+    );
+  }
+
   const quizProgress = {
     ...state.quizProgress,
     [state.quiz.id]: {
       ...state.quizProgress[state.quiz.id],
-      [state.quiz.level]: percentage,
+      ...scoresByLevel,
     },
   };
   saveQuizProgress(quizProgress);
