@@ -19,7 +19,7 @@ Les questions ouvertes, l’historique, le mode examen et les statistiques ne so
 
 ## Organisation de la bibliothèque
 
-`data/catalogue.json` est la source de vérité pour les matières, chapitres et références de quiz. Il contient quelques exemples marqués « Exemple — » ou « Démo — » pour illustrer la structure. Ce contenu est fictif et sert de modèle à remplacer par vos vrais chapitres et quiz.
+`data/catalogue.json` est la source de vérité pour les matières, chapitres et références de quiz. Il regroupe les quiz par matière et par thème.
 
 Chaque matière possède un identifiant stable, un nom affiché et un tableau `chapters`. Chaque chapitre possède un identifiant stable, un nom et un tableau `quizzes`. Chaque référence de quiz contient son identifiant, son nom de module et un chemin relatif sous `data/quizzes/<subjectId>/<chapterId>/`. Les tableaux peuvent être vides.
 
@@ -64,7 +64,7 @@ Le champ `level` est obligatoire et accepte `essentiel`, `approfondi` ou `ultra-
 
 Les propriétés supplémentaires au niveau du questionnaire ou d’une question sont rejetées.
 
-Pour ajouter un quiz intégré, placez son fichier dans `data/quizzes/<subjectId>/<chapterId>/<quizId>.json`, ajoutez ou complétez le chapitre dans `data/catalogue.json`, puis ajoutez-y une référence comprenant `id`, `module` et `file`. Les identifiants sont maintenus indépendamment des noms affichés. Le chemin doit refléter les IDs de la matière, du chapitre et du quiz, par exemple `./quizzes/architecture-si/asi-infrastructure/asi-virtualisation.json`.
+Pour ajouter un quiz intégré, placez son fichier dans `data/quizzes/<subjectId>/<chapterId>/<quizId>.json`, ajoutez ou complétez le chapitre dans `data/catalogue.json`, puis ajoutez-y une référence comprenant `id`, `module` et `file`. Les identifiants sont maintenus indépendamment des noms affichés. Le chemin doit refléter les IDs de la matière, du chapitre et du quiz, par exemple `./quizzes/architecture-entreprise/ae-fondamentaux/ae-introductions.json`.
 
 ## Lancer localement
 
@@ -84,7 +84,7 @@ Les ressources utilisent des chemins relatifs afin de fonctionner sous le chemin
 
 ## Vérification manuelle
 
-1. Parcourir les deux matières et les exemples de chapitres et de quiz.
+1. Parcourir les matières, chapitres et quiz disponibles.
 2. Ajouter un chapitre et un quiz de test, vérifier la navigation et la concordance des métadonnées.
 3. Ouvrir le quiz; tester une réponse simple et plusieurs réponses, puis vérifier score, correction et explications.
 4. Tester un quiz ou une référence de catalogue invalide et vérifier que les autres éléments restent accessibles.

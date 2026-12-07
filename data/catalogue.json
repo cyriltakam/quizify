@@ -69,18 +69,67 @@
       "name": "Architecture d'entreprise",
       "chapters": [
         {
-          "id": "ae-demo-capacites",
-          "name": "Exemple — Capacités et alignement",
+          "id": "ae-fondamentaux",
+          "name": "Fondamentaux et cadres",
           "quizzes": [
             {
-              "id": "ae-demo-capacites",
-              "module": "Démo — Capacités métier",
-              "file": "./quizzes/architecture-entreprise/ae-demo-capacites/ae-demo-capacites.json"
+              "id": "ae-introductions",
+              "module": "Introductions à l'Architecture d'Entreprise",
+              "file": "./quizzes/architecture-entreprise/ae-fondamentaux/ae-introductions.json"
             },
             {
-              "id": "ae-demo-alignement",
-              "module": "Démo — Alignement stratégique",
-              "file": "./quizzes/architecture-entreprise/ae-demo-capacites/ae-demo-alignement.json"
+              "id": "ae-cadres-dae",
+              "module": "Cadres d'Architecture d'Entreprise",
+              "file": "./quizzes/architecture-entreprise/ae-fondamentaux/ae-cadres-dae.json"
+            }
+          ]
+        },
+        {
+          "id": "ae-entreprise-organisation",
+          "name": "Entreprise et organisation",
+          "quizzes": [
+            {
+              "id": "ae-entreprise-et-ses-modeles",
+              "module": "L'entreprise et ses modèles",
+              "file": "./quizzes/architecture-entreprise/ae-entreprise-organisation/ae-entreprise-et-ses-modeles.json"
+            },
+            {
+              "id": "ae-structures",
+              "module": "Structures",
+              "file": "./quizzes/architecture-entreprise/ae-entreprise-organisation/ae-structures.json"
+            }
+          ]
+        },
+        {
+          "id": "ae-information-si",
+          "name": "Information et systèmes d'information",
+          "quizzes": [
+            {
+              "id": "ae-information-et-si",
+              "module": "Information et SI",
+              "file": "./quizzes/architecture-entreprise/ae-information-si/ae-information-et-si.json"
+            }
+          ]
+        },
+        {
+          "id": "ae-representations",
+          "name": "Représentations de l'architecture",
+          "quizzes": [
+            {
+              "id": "ae-representations",
+              "module": "Représentations",
+              "file": "./quizzes/architecture-entreprise/ae-representations/ae-representations.json"
+            }
+          ]
+        },
+        {
+          "id": "ae-pratiques-agiles",
+          "name": "Méthodes agiles et collaboration",
+          "quizzes": [
+            {
+              "id": "ae-architecture-agile",
+              "module": "Architecture Agile",
+              "file": "./quizzes/architecture-entreprise/ae-pratiques-agiles/ae-architecture-agile.json"
             }
           ]
         }

@@ -1,0 +1,500 @@
+{
+  "metadata": {
+    "id": "ae-information-et-si",
+    "module": "Information et SI",
+    "subjectId": "architecture-entreprise",
+    "chapterId": "ae-information-si"
+  },
+  "questions": [
+    {
+      "question": "Selon le cours, quel ouvrage fondamental de Norbert Wiener sert de référence historique au modèle cybernétique appliqué à l'entreprise ?",
+      "theme": "L'information au cœur de l'entreprise",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "La Cybernétique : Information et régulation dans le vivant et la machine",
+        "Management Information Systems: Managing the Digital Firm",
+        "The Structure of Scientific Revolutions",
+        "Enterprise Architecture at Work"
+      ],
+      "answer": 0,
+      "explanation": "Le cours cite directement l'ouvrage de Norbert Wiener 'La Cybernétique : Information et régulation dans le vivant et la machine' comme fondement du modèle cybernétique de l'entreprise."
+    },
+    {
+      "question": "Dans le modèle cybernétique de l'entreprise, quels sont les deux types de flux majeurs traversant le système opérant en lien avec l'environnement ?",
+      "theme": "L'information au cœur de l'entreprise",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Flux physiques (biens et services)",
+        "Flux financiers",
+        "Flux de gouvernance stratégique",
+        "Flux d'alignement logiciel"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Le système opérant échange deux types de flux majeurs avec l'environnement : les flux physiques (biens et services) et les flux financiers."
+    },
+    {
+      "question": "Quelle information remonte du système opérant vers le système de décision dans le modèle cybernétique pour informer ce dernier de l'état réel de l'entreprise ?",
+      "theme": "L'information au cœur de l'entreprise",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "L'information de représentation (événements, état, perception)",
+        "L'information de décision (commandes et directives)",
+        "L'information d'audit externe",
+        "Le rapport annuel d'amortissement comptable"
+      ],
+      "answer": 0,
+      "explanation": "Le système opérant transmet une 'information de représentation' (comprenant la perception de l'état et les événements) vers le système de décision afin de nourrir la réflexion décisionnelle."
+    },
+    {
+      "question": "À quoi sert la création d'un 'jumeau numérique' (Digital Twin) au sein du modèle cybernétique de l'entreprise ?",
+      "theme": "L'information au cœur de l'entreprise",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "À remplacer virtuellement le système opérant à des fins de simulation décisionnelle et d'exécution",
+        "À supprimer l'ensemble du système de décision et de mémorisation",
+        "À remplacer les employés du service juridique par des bots automatisés",
+        "À sauvegarder uniquement les bulletins de paie sur serveur distant"
+      ],
+      "answer": 0,
+      "explanation": "Le cours indique qu'un jumeau numérique permet de remplacer le système opérant par un système virtuel à des fins de simulation (pour la décision) et d'exécution."
+    },
+    {
+      "question": "Dans la boucle de rétroaction standard (Observer → Décider → Agir/Contrôler), quelles activités relèvent spécifiquement de la phase 'Observer' selon la matrice du cours ?",
+      "theme": "L'information au cœur de l'entreprise",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Télémétrie de production et statuts de commandes (Opérer)",
+        "Suivi des KPI, OKR, risques et conformité (Piloter)",
+        "Études clients, A/B tests et retours d'incidents (Transformer)",
+        "Exécution robotisée et ordres aux systèmes (Agir)"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "L'observation couvre la télémétrie/statuts (niveau opérationnel), les KPI/OKR/risques (niveau pilotage) et les études clients/A/B tests (niveau transformation)."
+    },
+    {
+      "question": "Dans la matrice des rôles de l'information, quelles activités se situent à l'intersection de la phase 'Décider' et de l'axe 'Piloter' ?",
+      "theme": "L'information au cœur de l'entreprise",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "La gestion du portefeuille, la priorisation et la politique de pricing",
+        "La définition des règles d'éligibilité et l'allocation des ressources",
+        "Le design des capacités métier et l'élaboration de business cases",
+        "La déclinaison des objectifs et les contrats de service"
+      ],
+      "answer": 0,
+      "explanation": "Au niveau 'Piloter', la prise de décision consiste à arbitrer le portefeuille de projets, fixer les priorités et établir les stratégies tarifaires (pricing)."
+    },
+    {
+      "question": "Parmi les enjeux de la matérialisation de l'information, quels facteurs définissent la dimension 'Qualité et Identité' des données ?",
+      "theme": "L'information au cœur de l'entreprise",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Exactitude, complétude, fraîcheur et identifiants stables",
+        "Durée de vie éphémère vs persistance et rétention légale",
+        "Métriques, glossaires et événements métier",
+        "Chiffrement, pare-feu et segmentation réseau"
+      ],
+      "answer": 0,
+      "explanation": "La qualité et l'identité de l'information matérialisée reposent sur l'exactitude des valeurs, la complétude, la fraîcheur des données et la stabilité des identifiants."
+    },
+    {
+      "question": "Selon la définition donnée par Kenneth C. & Jane P. Laudon, quel est l'objectif majeur d'un Système d'Information au sein d'une organisation ?",
+      "theme": "Définition et valeur du SI",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Aider à la prise de décision, à la coordination et au contrôle au sein de l'organisation",
+        "Remplacer l'ensemble des cadres dirigeants par des algorithmes",
+        "Fournir exclusivement un accès à Internet aux collaborateurs",
+        "Gérer uniquement le matériel informatique et les câbles réseaux"
+      ],
+      "answer": 0,
+      "explanation": "Pour Laudon & Laudon, un SI est un ensemble de composantes interreliées qui recueillent, traitent, stockent et diffusent l'information afin d'aider à la prise de décision, la coordination et le contrôle."
+    },
+    {
+      "question": "Pourquoi un journal de bord papier dans un atelier de production n'est-il pas considéré comme faisant partie du S.I. d'entreprise au sens courant ?",
+      "theme": "Définition et valeur du SI",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Parce que l'expression S.I. désigne communément les systèmes d'information reposant sur les Technologies de l'Information (IT)",
+        "Parce qu'un atelier de production n'a pas besoin d'information",
+        "Parce que les notes manuscrites sont strictly interdites par la loi",
+        "Parce qu'un journal papier ne contient aucun événement opérationnel"
+      ],
+      "answer": 0,
+      "explanation": "Le cours précise qu'on appelle communément S.I. tous les systèmes de traitement de l'information à base de Technologies de l'Information (IT). Le papier en est donc exclu par convention."
+    },
+    {
+      "question": "Quelle est la distinction fondamentale entre le Système d'Information (S.I.) et les Technologies de l'Information (T.I. / IT) ?",
+      "theme": "Définition et valeur du SI",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Le S.I. englobe l'information et l'organisation (Information Systems), tandis que l'IT représente la vue technique (Information Technology)",
+        "Le S.I. désigne le matériel (hard) et l'IT désigne l'humain (soft)",
+        "L'IT ne s'applique qu'au secteur bancaire tandis que le S.I. s'applique à l'industrie",
+        "Il n'y a aucune différence, les deux concepts sont rigoureusement identiques"
+      ],
+      "answer": 0,
+      "explanation": "Le cours oppose les Information Systems (SI = dimension organisationnelle, humaine et décisionnelle) aux Information Technology (IT = dimension technique, matérielle et logicielle)."
+    },
+    {
+      "question": "Quels sont les 3 axes majeurs de création de valeur d'un Système d'Information pour l'entreprise présentés dans le cours ?",
+      "theme": "Définition et valeur du SI",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Création / Efficience (développer le business et améliorer les processus)",
+        "Réduction / Optimisation des ressources (éliminer les gaspillages et automatiser)",
+        "Contrôle / Correction (maîtriser les risques et la conformité)",
+        "Externalisation intégrale sans gouvernance interne"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le cours structure les chantiers de valeur du SI en 3 familles : la Création/Efficience, la Réduction/Optimisation des ressources, et le Contrôle/Correction du risque."
+    },
+    {
+      "question": "Selon le cours, à quel niveau d'arbitrage relève le choix des priorités entre les 3 axes de création de valeur du S.I. ?",
+      "theme": "Définition et valeur du SI",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "À une décision de stratégie d'entreprise, éclairée par l'architecture d'entreprise",
+        "À un choix purement technique fait par les développeurs",
+        "À une obligation réglementaire standard et invariable",
+        "À un processus aléatoire sans lien avec les objectifs business"
+      ],
+      "answer": 0,
+      "explanation": "Le cours souligne que 'l'arbitrage des moyens alloués à ces 3 types de chantiers est une question de stratégie et non d'architecture, mais doit être éclairé par l'architecture'."
+    },
+    {
+      "question": "Quelles sont les deux missions fondamentales assurées par l'informatique d'entreprise (dite 'informatique de gestion') ?",
+      "theme": "Typologies de SI",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Automatiser toutes les fonctions de l'entreprise",
+        "Gérer l'information et la connaissance",
+        "Concevoir des moteurs 3D pour le jeu vidéo commercial",
+        "Développer des calculateurs scientifiques pour la physique quantique"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "L'informatique de gestion (qui occupe la majorité des informaticiens dans le monde) a pour deux missions clés d'automatiser les fonctions de l'entreprise et de gérer l'information/connaissance."
+    },
+    {
+      "question": "Parmi les branches suivantes, lesquelles relèvent de l'informatique spécialisée (par opposition à l'informatique de gestion) ?",
+      "theme": "Typologies de SI",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Informatique scientifique (R&D, mathématiques complexes)",
+        "Informatique temps réel ou embarquée (électronique, robotique)",
+        "Informatique de jeux vidéo et informatique système (OS)",
+        "Systèmes d'information de comptabilité et de paie"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "L'informatique scientifique, l'informatique temps réel/embarquée, l'informatique système et les jeux vidéo sont des branches spécialisées ciblant des problématiques précises hors gestion classique."
+    },
+    {
+      "question": "Dans la classification historique des S.I., quelles caractéristiques techniques définissent le S.I. Décisionnel par rapport au S.I. Opérationnel ?",
+      "theme": "Typologies de SI",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Une analyse a posteriori reposant sur des bases multidimensionnelles dénormalisées (chargement puis lecture seule)",
+        "Un traitement en temps réel strict basé sur un modèle transactionnel hautement normalisé (OLTP)",
+        "Un stockage exclusif sous forme de documents papier répertoriés dans une base relationnelle",
+        "Une indexation de texte brut sans aucun modèle de données"
+      ],
+      "answer": 0,
+      "explanation": "Le S.I. décisionnel réalise une analyse a posteriori à partir de bases multidimensionnelles (modèle dénormalisé OLAP), contrairement à l'opérationnel basé sur l'OLTP temps réel."
+    },
+    {
+      "question": "Quels concepts introduits successivement par IBM, Forrester et Jerry Chen forment la classification moderne des S.I. ?",
+      "theme": "Typologies de SI",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Systems of Engagement, Systems of Record et Systems of Insight (IBM)",
+        "Systems of Automation (Forrester - IoT & robotique)",
+        "Systems of Intelligence (Jerry Chen - LLM & agents)",
+        "Systems of Mainframes (Oracle)"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La typologie moderne réunit les Systems of Engagement, Record et Insight (IBM), complétés par les Systems of Automation (Forrester) et les Systems of Intelligence (Jerry Chen)."
+    },
+    {
+      "question": "Quelle est la spécificité majeure des 'Systems of Intelligence' (développés notamment avec l'essor des LLM et des agents) ?",
+      "theme": "Typologies de SI",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Ils créent un pont entre engagement et records, avec des défis de non-déterminisme, coût, latence et gouvernance (EU AI Act)",
+        "Ils sont entièrement déterministes et ne génèrent aucun coût d'exécution",
+        "Ils remplacent les réseaux informatiques physiques par des liaisons radio analogiques",
+        "Ils ne s'appliquent qu'à l'archivage de documents légaux anciens"
+      ],
+      "answer": 0,
+      "explanation": "Le cours indique que les Systems of Intelligence relient engagement et records mais apportent de nouvelles contraintes : non-déterminisme, coût, latence, gouvernance des données et conformité au EU AI Act."
+    },
+    {
+      "question": "Comment se caractérise une 'Fondation' par opposition à une 'Solution' dans la matrice de classification des composants informatiques ?",
+      "theme": "Typologies de SI",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Une Fondation est un composant réutilisable (couches basses) non utilisable directement par l'utilisateur final, alors qu'une Solution est directement mise à disposition des utilisateurs",
+        "Une Fondation est toujours développée en interne et une Solution est toujours achetée sur étagère",
+        "Une Solution est un composant matériel uniquement et une Fondation est un logiciel",
+        "Il s'agit de termes strictly équivalents désignant le même objet logiciel"
+      ],
+      "answer": 0,
+      "explanation": "Une Solution (couche haute) est mise à disposition directe des utilisateurs, tandis qu'une Fondation (couche basse : SGBD, OS, middleware) est réutilisée par d'autres composants."
+    },
+    {
+      "question": "Parmi les exemples suivants, lesquels sont classés dans la catégorie des 'Fondations Génériques' par le cours ?",
+      "theme": "Typologies de SI",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "SGBD (Systèmes de Gestion de Base de Données)",
+        "Middleware (EAI, ESB, ETL) et services de gestion de l'identité",
+        "Moteurs de règles et moteurs de workflow",
+        "Progiciels métier personnalisés pour une seule entreprise"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les SGBD, middlewares (EAI/ESB/ETL), services d'identité et moteurs de règles/workflow sont des Fondations Génériques utilisables par de nombreuses solutions."
+    },
+    {
+      "question": "Que signifie l'acronyme ERP dans le domaine des grands progiciels d'entreprise ?",
+      "theme": "Domaines d'entreprise et progiciels",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Enterprise Resource Planning (Progiciel de Gestion Intégré - PGI)",
+        "Enterprise Reporting Protocol",
+        "Extended Relationship Process",
+        "Electronic Risk Prevention"
+      ],
+      "answer": 0,
+      "explanation": "ERP signifie Enterprise Resource Planning. Il s'agit du progiciel de gestion intégré qui automatise et centralise les processus clés de l'entreprise."
+    },
+    {
+      "question": "Quels acronymes désignent respectivement la gestion du cycle de vie des produits, la gestion de la chaîne logistique et la gestion de la relation client ?",
+      "theme": "Domaines d'entreprise et progiciels",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "PLM (Product Lifecycle Management)",
+        "SCM (Supply Chain Management)",
+        "CRM (Customer Relationship Management)",
+        "GPAO (Gestion de la Paie Assistée par Ordinateur)"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le cours identifie clairement PLM (Product Lifecycle Management), SCM (Supply Chain Management) et CRM (Customer Relationship Management) comme les grandes familles de progiciels."
+    },
+    {
+      "question": "Dans le domaine 'Approvisionnement & Logistique', quel progiciel est spécifiquement dédié à la gestion des opérations en entrepôt ?",
+      "theme": "Domaines d'entreprise et progiciels",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "WMS (Warehouse Management System)",
+        "TMS (Transport Management System)",
+        "POS (Point of Sales System)",
+        "OMS (Order Management System)"
+      ],
+      "answer": 0,
+      "explanation": "Le WMS (Warehouse Management System) est la solution spécialisée pour la gestion et le pilotage des opérations au sein des entrepôts logistiques."
+    },
+    {
+      "question": "Quel acronyme de progiciel désigne le système de gestion des transports au sein du domaine logistique ?",
+      "theme": "Domaines d'entreprise et progiciels",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "TMS (Transport Management System)",
+        "WMS (Warehouse Management System)",
+        "CAPE (Computer-Aided Process Engineering)",
+        "PSP (Payment Services Provider)"
+      ],
+      "answer": 0,
+      "explanation": "Le TMS (Transport Management System) est l'outil spécialisé dans la planification, l'optimisation et le suivi des flux de transport."
+    },
+    {
+      "question": "Que signifie l'acronyme CAPE (équivalent anglo-saxon de la GPAO) dans le domaine de la production industrielle ?",
+      "theme": "Domaines d'entreprise et progiciels",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Computer-Aided Process Engineering",
+        "Centralized Automated Production Engine",
+        "Control Architecture for Process Execution",
+        "Cybernetic Automated Production Enterprise"
+      ],
+      "answer": 0,
+      "explanation": "CAPE signifie Computer-Aided Process Engineering, correspondant en français à la GPAO (Gestion de la Production Assistée par Ordinateur)."
+    },
+    {
+      "question": "Dans le domaine 'Relation client', quel système spécialisé (OMS) assure la gestion des commandes client ?",
+      "theme": "Domaines d'entreprise et progiciels",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "OMS (Order Management System)",
+        "POS (Point of Sales System)",
+        "PSP (Payment Services Provider)",
+        "HRM (Human Resources Management)"
+      ],
+      "answer": 0,
+      "explanation": "L'OMS (Order Management System) orchestre et traite l'ensemble des commandes client, de la saisie au suivi d'exécution."
+    },
+    {
+      "question": "À quel domaine fonctionnel de la cartographie d'entreprise appartiennent les sous-activités 'Sourcing et scoring fournisseurs' et 'Pilotage des contrats' ?",
+      "theme": "Domaines d'entreprise et progiciels",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Approvisionnement & Logistique",
+        "Marketing & Ventes",
+        "Développement des produits & services",
+        "Finance & Contrôle de gestion"
+      ],
+      "answer": 0,
+      "explanation": "Le sourcing/scoring des fournisseurs ainsi que le pilotage des contrats d'achat sont des sous-composants du domaine Approvisionnement & Logistique."
+    },
+    {
+      "question": "Quelles sous-activités font directement partie du domaine 'Marketing & Ventes' selon la cartographie du cours ?",
+      "theme": "Domaines d'entreprise et progiciels",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Pilotage de l'offre et de la demande",
+        "Ciblage et campagnes de communication",
+        "Vente, accompagnement et fidélisation client",
+        "Gestion des matières premières et des machines"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le domaine Marketing & Ventes réunit le pilotage offre/demande, le ciblage/campagnes, la communication externe, les ventes et la fidélisation."
+    },
+    {
+      "question": "Dans la cartographie des activités de support, quelles fonctions sont directement rattachées à la gestion des Ressources Humaines (HRM) ?",
+      "theme": "Domaines d'entreprise et progiciels",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Paye des collaborateurs",
+        "Gestion de la force de travail (Workforce Management)",
+        "Comptabilité générale et bilan",
+        "Gestion de la trésorerie"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "La paie et la gestion de la force de travail font partie du périmètre du HRM (Human Resources Management), tandis que la comptabilité et la trésorerie relèvent de la Finance."
+    },
+    {
+      "question": "Quel est le rôle attribué à un PSP (Payment Services Provider) dans le bloc Finance & Contrôle de gestion ?",
+      "theme": "Domaines d'entreprise et progiciels",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Assurer la fourniture et le traitement sécurisé des services de paiement en ligne et de transaction",
+        "Gérer le recrutement et les contrats de travail des employés",
+        "Piloter le système de gestion des entrepôts et des stocks",
+        "Rédiger les spécifications d'ingénierie produit"
+      ],
+      "answer": 0,
+      "explanation": "Un PSP (Payment Services Provider / Prestataire de services de paiement) est la solution spécialisée dans l'exécution et la sécurisation des transactions financières de paiement."
+    },
+    {
+      "question": "Quelles activités jalonnent le domaine 'Développement des produits & services' de l'ingénierie jusqu'à la mise en marché ?",
+      "theme": "Domaines d'entreprise et progiciels",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Ingénierie, R&D, production de prototypes/pilotes, tests de marché et industrialisation",
+        "Paie, trésorerie, taxes et bilan comptable",
+        "Sourcing fournisseurs, transport et gestion des entrepôts",
+        "Recouvrement de créances et contentieux juridique"
+      ],
+      "answer": 0,
+      "explanation": "Le développement produit couvre les phases d'ingénierie, R&D, prototypage, tests de marché, homologations, évaluation des exigences et industrialisation."
+    },
+    {
+      "question": "Dans la cartographie des activités de l'entreprise, à quel domaine se rattachent les fusions-acquisitions, le concept marché et les initiatives stratégiques ?",
+      "theme": "Domaines d'entreprise et progiciels",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Management stratégique",
+        "Activités de support I.T.",
+        "Relation client opérationnelle",
+        "Approvisionnement et logistique"
+      ],
+      "answer": 0,
+      "explanation": "Les fusions-acquisitions, les arbitrages de business model, l'innovation et les initiatives stratégiques sont regroupés sous le Management stratégique."
+    },
+    {
+      "question": "Quels verbes décrivent les fonctions fondamentales du Système d'Information dans la définition classique citée par le cours (ex: Wikipedia) ?",
+      "theme": "Définition et valeur du SI",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Acquérir",
+        "Stocker",
+        "Structurer",
+        "Communiquer"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "La définition Wikipedia citée dans le cours stipule qu'un SI permet d'acquérir, de stocker, de structurer et de communiquer des informations."
+    }
+  ]
+}

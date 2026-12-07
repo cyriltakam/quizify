@@ -1,0 +1,545 @@
+{
+  "metadata": {
+    "id": "ae-structures",
+    "module": "Structures",
+    "subjectId": "architecture-entreprise",
+    "chapterId": "ae-entreprise-organisation"
+  },
+  "questions": [
+    {
+      "question": "Quelle est la formulation exacte de la Loi de Conway énoncée en 1967 par le Dr. Melvin Conway ?",
+      "theme": "Lois fondamentales",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Les organisations sont contraintes de produire des conceptions de systèmes qui copient leur structure de communication.",
+        "La complexité d'un système logiciel croît proportionnellement au carré du nombre de développeurs.",
+        "Un système informatique complexe ne peut fonctionner que s'il est composé de microservices indépendants.",
+        "La vitesse de communication au sein d'une équipe diminue à mesure que l'organisation grandit."
+      ],
+      "answer": 0,
+      "explanation": "Formulée en 1967 par l'informaticien Melvin Conway, la loi stipule que la structure d'un système logiciel reflète fidèlement la structure de communication de l'organisation qui l'a conçu."
+    },
+    {
+      "question": "Selon la Loi de Gall (John Gall, 1976), quelle est la condition indispensable pour qu'un système complexe fonctionne ?",
+      "theme": "Lois fondamentales",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Il doit avoir été conçu et spécifié intégralement dès le premier jour.",
+        "Il se trouve invariablement avoir évolué depuis un système simple qui fonctionnait.",
+        "Il doit s'appuyer sur un framework standardisé du marché.",
+        "Il requiert la centralisation de toutes les règles métier au sein d'une base unique."
+      ],
+      "answer": 1,
+      "explanation": "La loi de Gall (1976) affirme qu'un système complexe efficace provient toujours de l'évolution d'un système simple fonctionnel. Un système complexe créé ex nihilo ne fonctionne jamais."
+    },
+    {
+      "question": "Que stipule la loi n°2 de Lehman (Meir Lehman, 1974) concernant la complexité des systèmes logiciels ?",
+      "theme": "Lois fondamentales",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "La complexité diminue naturellement à mesure que le logiciel mûrit.",
+        "La complexité est inversement proportionnelle au nombre de modules.",
+        "La complexité d'un système logiciel croît toujours au fil du temps, à défaut d'effort pour la limiter ou la réduire.",
+        "La complexité d'un code source double tous les 18 mois selon la loi de Moore."
+      ],
+      "answer": 2,
+      "explanation": "La 2e loi de Lehman (sur 8) édictée par le Professeur Manny Lehman (Imperial College London) indique que la complexité logicielle augmente continuellement sauf si des efforts explicites (refactoring, réarchitecture) sont déployés."
+    },
+    {
+      "question": "Qu'est-ce qu'un patron d'architecture (pattern) ?",
+      "theme": "Patrons d'architecture",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Un extrait de code source prêt à être copié-collé.",
+        "Une description générique de la structure fondamentale d'un système pour résoudre un problème récurrent.",
+        "Un document juridique encadrant les contrats de sous-traitance IT.",
+        "Un schéma fonctionnel obligatoire selon la norme ISO 9001."
+      ],
+      "answer": 1,
+      "explanation": "Un patron d'architecture décrit de manière générique une structure fondamentale de système (composant, équipe, flux, business model) répondant à des problématiques éprouvées."
+    },
+    {
+      "question": "Quelles sont les trois étapes clés de l'utilisation pratique des patrons d'architecture par un architecte ?",
+      "theme": "Patrons d'architecture",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Identifier les problématiques à traiter",
+        "Identifier les patrons applicables pour les résoudre",
+        "Développer sur mesure une solution sans modèle préalable",
+        "Évaluer les options pour décider"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "L'utilisation des patrons repose sur un processus en 3 étapes : (1) Identifier la problématique, (2) Identifier les patrons applicables, et (3) Évaluer les options (compromis, flexibilité, coûts) pour prendre une décision éclairée."
+    },
+    {
+      "question": "Quels domaines et auteurs de référence sont associés aux patrons d'architecture dans le cours ?",
+      "theme": "Patrons d'architecture",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Thomas Erl pour la documentation structurée des patrons (SOA)",
+        "Osterwalder & Pigneur pour le Business Model Canvas",
+        "Henry Mintzberg pour les structures et la dynamique des organisations",
+        "Skelton & Pais pour Team Topologies"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le cours s'appuie sur Thomas Erl (structure de documentation des patrons), Osterwalder & Pigneur (Business Model Canvas / L'Entreprise invincible), Henry Mintzberg (Structure et dynamique des organisations, 1998) et Skelton & Pais (Team Topologies, 2019)."
+    },
+    {
+      "question": "Quels facteurs influencent le choix de la structure organisationnelle d'une entreprise ?",
+      "theme": "Structures de base",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "La taille et l'âge de l'entreprise",
+        "Le caractère homogène ou différencié de l'offre",
+        "La couverture géographique et la réglementation locale",
+        "Le langage de programmation choisi par la DSI"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le choix d'une structure dépend de facteurs de contingence majeurs : la taille, l'âge, la maturité du marché, le secteur, la culture, l'homogénéité de l'offre et la dispersion géographique."
+    },
+    {
+      "question": "Quelles sont les 3 structures organisationnelles de base présentées dans le cours ?",
+      "theme": "Structures de base",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Structure fonctionnelle",
+        "Structure divisionnelle",
+        "Structure matricielle",
+        "Structure en réseau distribué"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les trois structures fondamentales sont : la structure fonctionnelle (découpage par fonctions métiers), la structure divisionnelle (découpage par produits, clients ou zones) et la structure matricielle (croisement fonctionnel/projet)."
+    },
+    {
+      "question": "Dans quel contexte la structure fonctionnelle est-elle la plus adaptée ?",
+      "theme": "Structures de base",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Des entreprises très diversifiées opérant sur des marchés internationaux instables.",
+        "Des entreprises avec des produits peu différenciés, récurrents et maîtrisés dans un environnement stable.",
+        "Des organisations travaillant uniquement en mode projet court terme.",
+        "Des filiales totalement autonomes opérant dans des secteurs d'activité sans lien."
+      ],
+      "answer": 1,
+      "explanation": "La structure fonctionnelle privilégie la spécialisation et convient particulièrement aux environnements stables avec des activités récurrentes et une gamme de produits peu différenciée."
+    },
+    {
+      "question": "Quelle est la différence entre une structure fonctionnelle 'simple' et une structure fonctionnelle 'évoluée' ?",
+      "theme": "Structures de base",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "La structure évoluée remplace les directeurs métiers par des algorithmes IA.",
+        "La structure évoluée intègre un groupe d'experts en support de la direction générale (staff) en plus de la ligne hiérarchique (line).",
+        "La structure simple est réservée aux multinationales de plus de 10 000 salariés.",
+        "La structure simple impose une double hiérarchie pour chaque employé."
+      ],
+      "answer": 1,
+      "explanation": "La structure fonctionnelle évoluée (Staff & Line) ajoute auprès de la Direction Générale des états-majors / experts (staff) pour conseiller et accompagner les lignes hiérarchiques (line) des grandes entreprises."
+    },
+    {
+      "question": "Quelles sont les caractéristiques majeures d'une structure divisionnelle ?",
+      "theme": "Structures de base",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Segmentation par produits, marchés ou zones géographiques",
+        "Responsabilisation de chaque division sur ses résultats propres",
+        "Centralisation absolue de toutes les décisions opérationnelles au siège",
+        "Autonomie de moyens accordée à chaque division"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "La structure divisionnelle découpe l'entreprise par produit/marché/géographie, accorde une autonomie de moyens aux divisions et responsabilise chacune d'elles sur ses résultats financiers/opérationnels."
+    },
+    {
+      "question": "Comment fonctionne une structure matricielle et dans quels secteurs la retrouve-t-on couramment ?",
+      "theme": "Structures de base",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Elle supprime la ligne hiérarchique et repose uniquement sur du bénévolat.",
+        "Elle croise la structure fonctionnelle et divisionnelle via le détachement d'experts dans des projets (ex: bâtiment, tech, aéronautique).",
+        "Elle est réservée exclusivement aux associations à but non lucratif.",
+        "Elle interdit toute communication transversale entre départements."
+      ],
+      "answer": 1,
+      "explanation": "La structure matricielle combine les dimensions fonctionnelles (métiers) et divisionnelles/projets (ex: BTP, aéronautique, IT), impliquant une double ligne d'autorité et le détachement d'experts sur projets."
+    },
+    {
+      "question": "Quels sont les mécanismes fondamentaux de coordination formalisés par Henry Mintzberg ?",
+      "theme": "Mécanismes de coordination",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Ajustement mutuel (contacts directs) et Supervision directe (hiérarchie)",
+        "Standardisation des procédés, des résultats et des qualifications",
+        "Gestion algorithmique automatisée des plannings",
+        "Supervision externe par la concurrence"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Mintzberg identifie l'ajustement mutuel, la supervision directe, la standardisation des procédés, la standardisation des résultats et la standardisation des qualifications comme modes de coordination fondamentaux."
+    },
+    {
+      "question": "Quel mécanisme de coordination repose sur l'établissement explicite de procédures à suivre pour exécuter le travail ?",
+      "theme": "Mécanismes de coordination",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Ajustement mutuel",
+        "Supervision directe",
+        "Standardisation des procédés (tâches)",
+        "Standardisation des qualifications"
+      ],
+      "answer": 2,
+      "explanation": "La standardisation des procédés spécifie ou programme directement le contenu du travail à effectuer sous forme de fiches de postes, manuels ou procédures opérationnelles."
+    },
+    {
+      "question": "Quelles sont les composantes majeures du schéma organisationnel global d'Henry Mintzberg ?",
+      "theme": "Parties de l'organisation",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Sommet stratégique & Ligne hiérarchique",
+        "Centre opérationnel",
+        "Technostructure, Support logistique & Idéologie",
+        "Auditeurs externes obligatoires"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le schéma complet de Mintzberg comprend 6 composants : Sommet stratégique, Ligne hiérarchique, Centre opérationnel, Technostructure, Support logistique et l'Idéologie (culture/valeurs)."
+    },
+    {
+      "question": "Quel est le rôle principal de la Technostructure selon Mintzberg ?",
+      "theme": "Parties de l'organisation",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Fabriquer directement les produits vendus aux clients.",
+        "Assurer les services de restauration, gardiennage et paie.",
+        "Analyser, planifier et concevoir la standardisation des procédures et du travail des autres.",
+        "Trancher les litiges juridiques internationaux de l'entreprise."
+      ],
+      "answer": 2,
+      "explanation": "La technostructure regroupe les analystes et experts qui conçoivent, planifient et étudient les méthodes de travail afin de standardiser les opérations (ex: méthodes, planification, achats, qualité)."
+    },
+    {
+      "question": "Quelle partie de l'organisation Mintzberg attribue-t-il aux fonctions de paie, gestion des locaux, juridique et sécurité ?",
+      "theme": "Parties de l'organisation",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Sommet stratégique",
+        "Technostructure",
+        "Support logistique (personnel/locaux)",
+        "Centre opérationnel"
+      ],
+      "answer": 2,
+      "explanation": "Le support logistique réunit les unités spécialisées fournissant un soutien interne indirect en dehors du flux de production principal (ex: paie, sécurité, juridique, entretien des locaux)."
+    },
+    {
+      "question": "Parmi les propositions suivantes, quelles sont des configurations organisationnelles décrites par Henry Mintzberg ?",
+      "theme": "Configurations de Mintzberg",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Organisation entrepreneuriale, Bureaucratie mécaniste & Bureaucratie professionnelle",
+        "Organisation divisionnalisée & Adhocratie (innovatrice)",
+        "Organisation missionnaire & Organisation politisée",
+        "Organisation anarchique décentralisée"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Mintzberg classe les organisations en 7 configurations : Simple/Entrepreneuriale, Bureaucratie mécaniste, Bureaucratie professionnelle, Divisionnalisée, Adhocratie (innovatrice), Missionnaire et Politisée."
+    },
+    {
+      "question": "Quelles sont les caractéristiques de l'Adhocratie (ou organisation innovatrice) ?",
+      "theme": "Configurations de Mintzberg",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Structure rigide, très centralisée, avec des procédures ultra-formalisées.",
+        "Structure plate, fluide, organique et décentralisée, adaptée aux environnements complexes et dynamiques.",
+        "Structure uniquement axée sur le prosélytisme religieux ou idéologique.",
+        "Structure temporaire créée exclusivement en période de grève générale."
+      ],
+      "answer": 1,
+      "explanation": "L'adhocratie est une structure organique et très flexible, sans hiérarchie lourde, fonctionnant par équipes projet multidisciplinaires face à des technologies de pointe ou des marchés très évolutifs."
+    },
+    {
+      "question": "Qu'est-ce qui caractérise la 'Bureaucratie professionnelle' par rapport à la 'Bureaucratie mécaniste' ?",
+      "theme": "Configurations de Mintzberg",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "La bureaucratie professionnelle repose sur la standardisation des qualifications et l'autonomie d'experts (ex: hôpitaux, universités).",
+        "La bureaucratie professionnelle interdit l'embauche de diplômés de l'enseignement supérieur.",
+        "La bureaucratie mécaniste est gérée par des syndicats ouvriers sans direction.",
+        "La bureaucratie professionnelle ne possède aucun centre opérationnel."
+      ],
+      "answer": 0,
+      "explanation": "La bureaucratie professionnelle s'appuie sur des spécialistes hautement qualifiés travaillant avec une grande autonomie, leur coordination étant assurée par la standardisation des compétences/qualifications."
+    },
+    {
+      "question": "Quelle est la particularité de l'organisation 'politisée' dans la typologie de Mintzberg ?",
+      "theme": "Configurations de Mintzberg",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "C'est la structure permanente recommandée pour toutes les administrations publiques.",
+        "C'est une configuration transitoire caractérisée par des conflits ouverts et une crise (ex: grève, lutte de pouvoir).",
+        "C'est une entreprise dirigée obligatoirement par des hommes politiques élus.",
+        "C'est une organisation sans sommet stratégique ni ligne hiérarchique."
+      ],
+      "answer": 1,
+      "explanation": "L'organisation politisée est la seule configuration transitoire de la grille de Mintzberg ; elle survient lorsque les mécanismes traditionnels de coordination échouent lors de crises ou conflits d'intérêts majeurs."
+    },
+    {
+      "question": "Quels concepts majeurs définissent l'organisation agile matricielle de Spotify ?",
+      "theme": "Exemples d'organisations",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Squads (équipes pluridisciplinaires autonomes) & Tribes (regroupement de squads)",
+        "Chapters (regroupement par compétence) & Guilds (communautés transversales)",
+        "Comités centraux de validation hiérarchique quotidienne",
+        "Directeurs régionaux exclusifs sans autonomie d'équipe"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Le modèle Spotify découpe l'organisation en Squads (équipes produit), Tribes (tribus), Chapters (chapitres métiers) et Guilds (guildes de pratiques transversales)."
+    },
+    {
+      "question": "Par quels termes les exigences non fonctionnelles (NFR) sont-elles désignées dans les référentiels standards (ISO/IEC 25010, TOGAF, BABOK) ?",
+      "theme": "Exigences Non Fonctionnelles",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Caractéristiques qualités (ISO/IEC 25010)",
+        "Architecture requirements (TOGAF)",
+        "Qualités complémentaires / '-ilities' (Praticiens / BABOK)",
+        "Anomalies logicielles critiques (SLA)"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les NFR s'appellent 'caractéristiques qualités' selon ISO/IEC 25010, 'architecture requirements' sous TOGAF et '-ilities' (scalability, maintainability, etc.) chez les praticiens et dans BABOK."
+    },
+    {
+      "question": "Quels sont les piliers stratégiques / drivers de qualités architecturales mis en avant pour la décennie actuelle dans le cours ?",
+      "theme": "Exigences Non Fonctionnelles",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Données (fondation IA) & Résilience et sécurité",
+        "Conformité (réglementations) & Souveraineté / Cloud",
+        "Sobriété (GreenOps / Éco-conception)",
+        "Monopolisation des canaux de vente"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le cours identifie 5 piliers stratégiques clés : Données, Résilience & Sécurité, Conformité, Souveraineté & Cloud, et Sobriété numérique."
+    },
+    {
+      "question": "Pourquoi la donnée est-elle considérée comme le goulot d'étranglement des projets IA contemporains ?",
+      "theme": "Qualités architecturales - Données",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Parce que les processeurs modernes sont trop lents pour lire des fichiers texte.",
+        "Parce que Gartner attribue une large part des annulations de projets agentiques d'ici 2027 à des fondations de données inadéquates.",
+        "Parce que la loi européenne interdit l'accès aux bases de données relationnelles.",
+        "Parce que les serveurs cloud refusent de stocker plus de 1 Gigaoctet de données."
+      ],
+      "answer": 1,
+      "explanation": "Selon Gartner cité dans le cours, une grande partie des échecs ou annulations de projets d'agents IA d'ici 2027 provient de bases de données mal architecturées, incohérentes ou non gouvernées."
+    },
+    {
+      "question": "Quelle règle d'urbanisation de 1998 correspond au concept moderne de 'Data Ownership' ?",
+      "theme": "Qualités architecturales - Données",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Une donnée = un serveur physique unique",
+        "Une donnée = un îlot responsable",
+        "Une donnée = une copie de sauvegarde sur bande",
+        "Une donnée = un fichier Excel partagé sur le réseau"
+      ],
+      "answer": 1,
+      "explanation": "Le principe d'urbanisation française de 1998 'une donnée = un îlot responsable' préfigurait le Data Ownership moderne en attribuant la responsabilité d'un domaine de données à un maître de donnée unique."
+    },
+    {
+      "question": "Quels sont les principes du paradigme 'Data Mesh' (Dehghani, 2019/2022) opposé à l'entrepôt de données centralisé ?",
+      "theme": "Qualités architecturales - Données",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Décentralisation par domaines métiers & La donnée comme un produit (Data as a Product)",
+        "Plateforme de données self-service & Gouvernance fédérée",
+        "Obligation de tout centraliser dans une base SQL unique",
+        "Interdiction de partager des données hors du domaine d'origine"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Théorisé par Zhamak Dehghani, le Data Mesh repose sur 4 piliers : architecture par domaines, Data as a Product, infrastructure self-service et gouvernance fédérée."
+    },
+    {
+      "question": "Quels événements récents et réglementations imposent la résilience et la sécurité dès la conception (Security by Design) ?",
+      "theme": "Qualités architecturales - Sécurité",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "La panne mondiale CrowdStrike (juillet 2024, ~8,5M de postes Windows impactés)",
+        "Les réglementations DORA (janvier 2025) et NIS2 (~15 000 entités en France)",
+        "Le référentiel ReCyF de l'ANSSI (mars 2026)",
+        "L'obligation de désactiver les pare-feu d'entreprise"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La panne CrowdStrike (juillet 2024), DORA (janvier 2025), NIS2 (~15 000 entités en France) et ReCyF de l'ANSSI démontrent que la résilience est une priorité stratégique et réglementaire majeure."
+    },
+    {
+      "question": "Dans le cadre du Plan de Continuité d'Activité (PCA), sur quelle unité doivent être définis le RTO et le RPO ?",
+      "theme": "Qualités architecturales - Sécurité",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Par serveur virtuel individuel.",
+        "Par capacité métier (Business Capability).",
+        "Par adresse IP publique.",
+        "Uniquement pour le serveur de messagerie électronique."
+      ],
+      "answer": 1,
+      "explanation": "Le cours préconise de définir les exigences de temps de reprise (RTO) et de perte de données maximale admissible (RPO) par capacité métier globale et non par serveur technique."
+    },
+    {
+      "question": "Quels patrons et concepts d'architecture renforcent la résilience des systèmes informatiques ?",
+      "theme": "Qualités architecturales - Sécurité",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Isolation par cloisonnement (Bulkhead) & Dégradation gracieuse",
+        "Zero Trust (NIST SP 800-207), Segmentation & Chaos Engineering",
+        "Mono-hébergement sans sauvegarde ni copie de secours",
+        "Accès administrateur universel partagé sans authentification"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "La résilience s'appuie sur le cloisonnement (Bulkhead), la dégradation gracieuse, le modèle Zero Trust, le SBOM (Software Bill of Materials) et des tests réguliers de simulation de pannes (Chaos engineering)."
+    },
+    {
+      "question": "Pourquoi affirme-t-on que 'le régulateur est devenu un architecte' ?",
+      "theme": "Qualités architecturales - Conformité",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Parce que les régulateurs écrivent désormais directement le code Java des entreprises.",
+        "Parce que les textes réglementaires (RGPD, DORA, AI Act, NIS2, Data Act) imposent des contraintes techniques et architecturales explicites (cartographies, traçabilité, portabilité, registres).",
+        "Parce que les régulateurs ont racheté les grands cabinets de conseil en architecture.",
+        "Parce que la loi exige que l'architecte en chef soit un magistrat assermenté."
+      ],
+      "answer": 1,
+      "explanation": "Les législations européennes imposent des exigences de structure (cartographie TIC DORA, registres des traitements RGPD, inventaire des systèmes d'IA de l'AI Act) qui façonnent directement l'architecture d'entreprise."
+    },
+    {
+      "question": "Quels sont les 4 niveaux de dépendance à évaluer pour la souveraineté et le choix de l'hébergement cloud ?",
+      "theme": "Qualités architecturales - Souveraineté",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Juridique (extraterritorialité) & Technique (réversibilité/portabilité)",
+        "Opérationnelle (compétences) & Économique (vendor lock-in/coûts)",
+        "Dépendance linguistique uniquement",
+        "Dépendance géographique du fournisseur internet local"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "L'analyse de souveraineté évalue 4 dimensions : Juridique (Cloud Act/lois extraterritoriales), Technique (réversibilité), Opérationnelle (savoir-faire) et Économique (verrouillage fournisseur)."
+    },
+    {
+      "question": "Quel texte législatif ou référentiel encadre la sobriété numérique et l'éco-conception en France ?",
+      "theme": "Qualités architecturales - Sobriété",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Loi REEN (2021) & RGESN (2024)",
+        "Directive CSRD & Software Carbon Intensity (ISO/IEC 21031:2024)",
+        "Code du commerce sur les marges bénéficiaires",
+        "Règlement sur l'utilisation des cartes bancaires"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "La sobriété repose sur la loi REEN (2021), le RGESN (DINUM/ARCEP/ARCOM, 2024), la CSRD et l'indice Software Carbon Intensity (ISO/IEC 21031:2024)."
+    },
+    {
+      "question": "Associez chaque attribut de qualité BABOK v3 / ISO 25010 à sa définition exacte :",
+      "theme": "Exigences Non Fonctionnelles",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Disponibilité = pourcentage de temps où la solution est exploitable ; Maintenabilité = facilité de modification ; Portabilité = facilité de transfert d'un environnement à un autre.",
+        "Disponibilité = temps de formation d'un utilisateur ; Maintenabilité = vitesse du processeur ; Portabilité = poids physique du serveur.",
+        "Disponibilité = coût annuel des licences ; Maintenabilité = nombre de requêtes SQL par seconde ; Portabilité = capacité d'un disque dur.",
+        "Disponibilité = niveau de chiffrement des données ; Maintenabilité = nombre de langues supportées ; Portabilité = couleur de l'interface."
+      ],
+      "answer": 0,
+      "explanation": "Selon BABOK v3, la disponibilité mesure le temps d'accès opérationnel, la maintenabilité la facilité d'évolution/correction, et la portabilité la facilité de transfert d'environnement."
+    }
+  ]
+}

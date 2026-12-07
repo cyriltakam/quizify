@@ -1,0 +1,516 @@
+{
+  "metadata": {
+    "id": "ae-architecture-agile",
+    "module": "Architecture Agile",
+    "subjectId": "architecture-entreprise",
+    "chapterId": "ae-pratiques-agiles"
+  },
+  "questions": [
+    {
+      "question": "Qui est le créateur de la méthode d'atelier d'exploration collaborative 'Event Storming' ?",
+      "theme": "Event Storming - Définition et Bénéfices",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Alberto Brandolini",
+        "Eric Evans",
+        "Martin Fowler",
+        "Vlad Khononov"
+      ],
+      "answer": 0,
+      "explanation": "L'Event Storming a été inventé par Alberto Brandolini, qui le définit comme un format d'atelier flexible permettant une exploration collaborative massive de domaines complexes."
+    },
+    {
+      "question": "Quel est l'objectif fondamental d'un atelier Event Storming entre les équipes business et IT ?",
+      "theme": "Event Storming - Définition et Bénéfices",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Réaliser une exploration collaborative massive de domaines complexes et aligner métiers et IT",
+        "Remplacer les spécifications fonctionnelles par du code source exécutable",
+        "Calculer le retour sur investissement (ROI) des infrastructures matérielles",
+        "Rédiger la documentation contractuelle d'un appel d'offres logiciel"
+      ],
+      "answer": 0,
+      "explanation": "L'Event Storming est un format d'atelier amont très utile entre équipes business et IT pour explorer massivement un domaine métier complexe et harmoniser la vision globale."
+    },
+    {
+      "question": "Quels sont les bénéfices majeurs apportés par l'Event Storming selon le support de cours ?",
+      "theme": "Event Storming - Définition et Bénéfices",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "S'accorder sur une sémantique commune au sein de l'organisation",
+        "Établir un dialogue interdisciplinaire en cassant les silos organisationnels",
+        "Partager une cible précise pour produire de meilleures solutions",
+        "Poser les fondations de logiciels modulaires et réactifs"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le cours identifie 4 bénéfices clés de l'Event Storming : l'accord sémantique, la décompartimentation (casser les silos), le partage d'une cible précise et l'assise d'architectures logicielle modulaires."
+    },
+    {
+      "question": "Dans quels cas d'usage typiques la mise en œuvre de l'Event Storming est-elle particulièrement préconisée ?",
+      "theme": "Event Storming - Définition et Bénéfices",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "La conception de systèmes complexes",
+        "La vision globale des solutions dans un écosystème de type start-up",
+        "L'amélioration de l'organisation d'un métier et de nouvelles dynamiques de services",
+        "La migration physique de baies de serveurs informatiques"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les cas d'usage typiques incluent la conception de systèmes complexes, l'élaboration de visions globales en start-up, et l'optimisation des processus métiers ou dynamiques de service."
+    },
+    {
+      "question": "Quelles règles pratiques sont indispensables à la réussite d'un atelier Event Storming ?",
+      "theme": "Event Storming - Déroulement et Ateliers",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Réunir tous les participants au projet dans une même pièce",
+        "Définir clairement les objectifs avec un début et une fin de processus",
+        "Construire la séquence chronologique avec des post-its d'événements (libellés au passé)",
+        "Exclure les experts métiers pour ne conserver que les développeurs IT"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "L'Event Storming requiert la présence de toutes les parties prenantes en présentiel/pièce unique, des objectifs clairs et une frise chronologique d'événements métiers libellés au passé."
+    },
+    {
+      "question": "Quels sont les 3 types d'ateliers Event Storming selon la maille et la profondeur de modélisation ?",
+      "theme": "Event Storming - Déroulement et Ateliers",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Big Picture, Process Modelling et Software Design",
+        "Strategic Planning, Technical Architecture et Code Review",
+        "Macro Vision, Micro Services et Data Governance",
+        "User Journey, API Design et Database Schema"
+      ],
+      "answer": 0,
+      "explanation": "Selon le niveau de profondeur recherché (du business à l'IT), l'Event Storming se décline en : Big Picture (vision d'ensemble), Process Modelling (processus métier) et Software Design (conception logicielle)."
+    },
+    {
+      "question": "Dans quel niveau d'atelier Event Storming modélise-t-on spécifiquement les éléments d'UI/UX et les Agrégats ?",
+      "theme": "Event Storming - Déroulement et Ateliers",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Software Design",
+        "Big Picture",
+        "Process Modelling",
+        "Strategic Assessment"
+      ],
+      "answer": 0,
+      "explanation": "Le niveau 'Software Design' s'intéresse à l'implémentation logicielle fine, incluant les interfaces/maquettes utilisateur (UI/UX) et les agrégats du modèle de domaine."
+    },
+    {
+      "question": "Quelle forme grammaticale doit obligatoirement adopter le libellé d'un 'Événement de domaine' (Domain Event) ?",
+      "theme": "Event Storming - Synthèse des Éléments et Post-its",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Un verbe au passé (ex: 'Commande validée')",
+        "Un verbe à l'infinitif (ex: 'Valider la commande')",
+        "Un nom commun abstrait (ex: 'Validation')",
+        "Une question d'incertitude (ex: 'Commande valide ?')"
+      ],
+      "answer": 0,
+      "explanation": "Un événement de domaine décrit un fait accompli ayant une valeur pour les experts métier, et doit obligatoirement être rédigé au passé."
+    },
+    {
+      "question": "Que matérialisent les post-its désignés comme des 'Points chauds' (Hotspots) lors de la modélisation ?",
+      "theme": "Event Storming - Synthèse des Éléments et Post-its",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Des questions en suspens, des désaccords sémantiques ou des points de blocage",
+        "Des serveurs informatiques subissant une forte charge processeur",
+        "Des exigences de sécurité prioritaires soumises à audit",
+        "Des opportunités de réduction des coûts de licence"
+      ],
+      "answer": 0,
+      "explanation": "Les points chauds (Hotspots) servent à capturer immédiatement les blocages, doutes, questions ouvertes ou désaccords sans interrompre la dynamique d'exploration de l'atelier."
+    },
+    {
+      "question": "Quelles sont les propriétés d'une 'Commande' (Command) dans le formalisme Event Storming ?",
+      "theme": "Event Storming - Synthèse des Éléments et Post-its",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Elle constitue un déclencheur causant les événements (via utilisateurs, systèmes externes ou le temps)",
+        "Elle traduit un choix ou une décision à prendre au sein du processus",
+        "Elle représente la pensée entrante vs sortante au niveau du système",
+        "Elle doit impérativement s'écrire au passé composé"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La commande est le déclencheur (action utilisateur, timer, système externe) provoquant l'événement de domaine. Elle exprime une intention ou une décision."
+    },
+    {
+      "question": "Quelle est la contrainte spécifique associée au 'Modèle de lecture' (Read Model) en Event Storming ?",
+      "theme": "Event Storming - Synthèse des Éléments et Post-its",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Il contient les données nécessaires à l'exécution d'une commande et est limité à 5 informations clés",
+        "Il doit obligatoirement représenter l'intégralité du schéma de la base de données SQL",
+        "Il est réservé exclusivement à l'affichage des rapports de Business Intelligence",
+        "Il ne peut pas être consulté par des acteurs humains"
+      ],
+      "answer": 0,
+      "explanation": "Le modèle de lecture rassemble la donnée minimale indispensable à la prise de décision avant déclenchement d'une commande, avec une règle de sobriété limitée à 5 informations clés."
+    },
+    {
+      "question": "Quel est le rôle d'un 'Système externe' dans la modélisation des processus par Event Storming ?",
+      "theme": "Event Storming - Synthèse des Éléments et Post-its",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Interagir avec le domaine en permettant d'exécuter des commandes ou en générant des événements",
+        "Assurer la sauvegarde physique des post-its de l'atelier",
+        "Substituer l'équipe de développement IT lors de la phase de tests",
+        "Définir le budget global du projet d'architecture"
+      ],
+      "answer": 0,
+      "explanation": "Un système externe représente une application ou un service tiers hors du domaine étudié qui interagit en déclenchant ou en recevant des commandes et événements."
+    },
+    {
+      "question": "En quelle année et par quel auteur l'ouvrage de référence définissant le Domain-Driven Design (DDD) a-t-il été publié ?",
+      "theme": "Domain Driven Design (DDD) - Concepts Fondamentaux",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Eric Evans en 2003",
+        "Alberto Brandolini en 2012",
+        "Vlad Khononov en 2021",
+        "Martin Fowler en 1999"
+      ],
+      "answer": 0,
+      "explanation": "Eric Evans a publié l'ouvrage fondateur 'Domain-Driven Design: Tackling Complexity in the Heart of Software' en 2003."
+    },
+    {
+      "question": "Comment le cours définit-il le 'Langage ubiquitaire' (Ubiquitous Language) du DDD ?",
+      "theme": "Domain Driven Design (DDD) - Concepts Fondamentaux",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Un langage structuré autour du modèle de domaine, utilisé par tous pour connecter les activités au logiciel",
+        "Un langage informatique universel permettant de compiler tout code source",
+        "Un jargon purement technique réservé aux architectes de données",
+        "Une norme de codage strict imposable aux bases de données NoSQL"
+      ],
+      "answer": 0,
+      "explanation": "Le langage ubiquitaire constitue le vecteur sémantique commun unifiant le vocabulaire métier, les interfaces, le code, les bases de données et la documentation."
+    },
+    {
+      "question": "Que signifie le principe selon lequel : 'Si une idée ne peut être exprimée dans le langage ubiquitaire, c'est qu'il faut l'adapter' ?",
+      "theme": "Domain Driven Design (DDD) - Concepts Fondamentaux",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Une difficulté d'expression révèle une incohérence ou un manque de maturité dans la modélisation du domaine",
+        "L'équipe technique doit traduire de force l'exigence métier en jargon informatique",
+        "La fonctionnalité doit être rejetée sans analyse complémentaire",
+        "Il faut abandonner l'approche DDD et utiliser une méthode traditionnelle en cascade"
+      ],
+      "answer": 0,
+      "explanation": "Le langage ubiquitaire agit comme un test de révélation : l'impossibilité d'exprimer simplement une règle métier montre que le modèle sémantique sous-jacent doit être retravaillé."
+    },
+    {
+      "question": "Qu'est-ce qu'un 'Contexte délimité' (Bounded Context) en Domain-Driven Design ?",
+      "theme": "Domain Driven Design (DDD) - Concepts Fondamentaux",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "La définition opérationnelle du périmètre dans lequel un modèle particulier est bien défini et applicable",
+        "L'enveloppe budgétaire maximale attribuée à une équipe projet",
+        "La limite physique de bande passante d'un réseau local",
+        "Le temps limite alloué à la réalisation d'une itération Scrum"
+      ],
+      "answer": 0,
+      "explanation": "Le Bounded Context définit une frontière explicite au sein de laquelle la sémantique et la modélisation des données restent strictement cohérentes et univoques."
+    },
+    {
+      "question": "Quels bénéfices essentiels apporte l'isolation par les Contextes Délimités (Bounded Contexts) ?",
+      "theme": "Domain Driven Design (DDD) - Concepts Fondamentaux",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Isoler les problématiques métier complexes",
+        "Réduire la complexité globale du système d'information",
+        "Augmenter l'autonomie organisationnelle en associant des équipes dédiées aux contextes",
+        "Imposer une base de données unique et centralisée pour l'ensemble de l'entreprise"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Les Bounded Contexts évitent les modèles de données monolithiques géants en découpant le SI en sous-domaines autonomes pris en charge par des équipes dédiées."
+    },
+    {
+      "question": "Quel est le rôle d'une 'Cartographie contextuelle' (Context Map) dans une démarche DDD ?",
+      "theme": "Domain Driven Design (DDD) - Cartographie et Flux de Modèle",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Décrire les flux de modèles entre contextes délimités et offrir un aperçu systémique du paysage",
+        "Remplacer les schémas d'infrastructure et d'implantation matérielle",
+        "Mesurer les performances de débit des API REST en temps réel",
+        "Auditer les coûts de licence logicielle des composants tiers"
+      ],
+      "answer": 0,
+      "explanation": "La Context Map fournit la vue d'ensemble du SI en cartographiant les Bounded Contexts et les liaisons/interconnexions de modèles entre eux."
+    },
+    {
+      "question": "En DDD, que met en avant la Context Map au niveau des jonctions entre Contextes Délimités ?",
+      "theme": "Domain Driven Design (DDD) - Cartographie et Flux de Modèle",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Les points de jonction nécessitant le choix et l'application de patrons d'intégration (DDD patterns)",
+        "Les incompatibilités entre systèmes d'exploitation Linux et Windows",
+        "Les goulots d'étranglement de mémoire vive sur les serveurs applicatifs",
+        "Les divergences de salaires entre les équipes de développement"
+      ],
+      "answer": 0,
+      "explanation": "La Context Map identifie les zones de frontière entre contextes où il faut structurer les échanges d'information au moyen de design patterns d'intégration (comme l'ACL ou l'API)."
+    },
+    {
+      "question": "Dans la modélisation des flux en DDD, comment se caractérise le système situé en 'Amont' (Upstream) ?",
+      "theme": "DDD - Amont, Aval et Typologie des Flux",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Il porte la responsabilité du modèle (sémantique, attributs, cycle de vie) utilisé par les consommateurs",
+        "Il dépend entièrement des modifications apportées par les systèmes consommateurs",
+        "Il s'agit toujours d'une interface graphique Web pour le grand public",
+        "Il n'héberge aucune donnée et ne gère aucun contrat d'interface"
+      ],
+      "answer": 0,
+      "explanation": "Le système amont (Upstream) régit la gouvernance et le modèle de référence (master data) : c'est lui qui impose la sémantique et la contractualisation d'API aux systèmes aval."
+    },
+    {
+      "question": "Quelles sont les règles régissant l'impact des évolutions entre un système en Amont et des systèmes en Aval ?",
+      "theme": "DDD - Amont, Aval et Typologie des Flux",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Toute pollution (rupture de contrat, indisponibilité, corruption) en amont a un impact direct en aval",
+        "Un système en aval peut évoluer en interne sans impacter le système en amont",
+        "Les besoins non satisfaits des systèmes aval font l'objet de négociations avec l'amont",
+        "Le système amont s'adapte automatiquement à toutes les modifications du code client en aval"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "La relation Amont/Aval implique une asymétrie : l'amont impacte les consommateurs aval en cas de perturbation, tandis que l'aval peut évoluer de manière autonome sans impacter l'amont."
+    },
+    {
+      "question": "Dans l'exemple de création d'une fiche client (CRM et Référentiel Client), quel est le sens du 'Flux fonctionnel' ?",
+      "theme": "DDD - Amont, Aval et Typologie des Flux",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Du CRM vers le Référentiel Client (capture des données utilisateur et demande de création)",
+        "Du Référentiel Client vers le CRM exclusivement",
+        "Le flux fonctionnel n'existe pas dans la modélisation DDD",
+        "Le flux fonctionnel suit toujours exactement le même sens que le flux de modèle"
+      ],
+      "answer": 0,
+      "explanation": "Tandis que le flux de modèle part du Référentiel Client (Amont), le flux fonctionnel part de l'application utilisatrice (CRM) qui saisit les données et sollicite le référentiel."
+    },
+    {
+      "question": "Comment le cours différencie-t-il les flux de Modèle, Fonctionnels, Applicatifs et Techniques ?",
+      "theme": "DDD - Amont, Aval et Typologie des Flux",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Le flux de modèle concerne la gouvernance, le design et le build de la sémantique (Amont vers Aval)",
+        "Le flux fonctionnel exprime la saisie et l'intention métier (ex: CRM vers Référentiel)",
+        "Les flux applicatifs et techniques s'exécutent au run et sont à double sens avec plusieurs allers-retours",
+        "Tous ces flux sont rigoureusement unidirectionnels et identiques en phase de run"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Le cours distingue le flux de modèle (Design & Build, Amont->Aval), le flux fonctionnel (capture du besoin métier), et les flux applicatifs/techniques (échanges d'API et protocole réseau au Run, à double sens)."
+    },
+    {
+      "question": "Quel ouvrage de référence est cité dans le support de cours pour analyser la culture et l'architecture des acteurs majeurs du numérique ?",
+      "theme": "Les Géants du Web - Culture et Pratiques",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "'Les Géants du Web : Culture – Pratiques – Architecture' par OCTO Technology",
+        "'The Phoenix Project' par Gene Kim",
+        "'Accelerate' par Nicole Forsgren et Jez Humble",
+        "'Site Reliability Engineering' par Google Press"
+      ],
+      "answer": 0,
+      "explanation": "Le cours fait directement référence au livre blanc d'OCTO Technology intitulé 'Les Géants du Web'."
+    },
+    {
+      "question": "Quels sont les piliers culturels des 'Géants du Web' mis en évidence dans le cours ?",
+      "theme": "Les Géants du Web - Culture et Pratiques",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "L'obsession de la mesure pour décider sur la base de faits établis",
+        "La maîtrise du Build vs Buy pour garder le contrôle des composants clés",
+        "La priorité accordée à la fluidité de l'expérience utilisateur (UX first)",
+        "Le Software Craftsmanship et la contribution au logiciel libre (Open Source / OSS)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "La culture des pionniers du web repose sur la prise de décision factuelle par les données, l'arbitrage Build vs Buy maîtrisé, l'excellence UX, l'artisanat du code et l'Open Source."
+    },
+    {
+      "question": "En quoi consiste l' 'Obsession de la mesure' selon le livre blanc des Géants du Web ?",
+      "theme": "Les Géants du Web - Culture et Pratiques",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Prendre toutes les décisions stratégiques et techniques sur la base de faits et métriques établis",
+        "Mesurer la quantité de lignes de code produites chaque heure par développeur",
+        "Compter le nombre de réunions tenues chaque semaine par projet",
+        "Vérifier le poids physique des serveurs en datacenter"
+      ],
+      "answer": 0,
+      "explanation": "L'obsession de la mesure prône un pilotage data-driven où l'expérimentation et les métriques réelles prévalent sur les opinions subjectives."
+    },
+    {
+      "question": "Parmi les propositions suivantes, lesquelles représentent des patrons d'architecture clés issus des Géants du Web ?",
+      "theme": "Les Géants du Web - Patrons d'Architecture",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Cloud first et Commodity hardware",
+        "Sharding pour la gestion d'énormes volumes de données",
+        "Design for failure pour intégrer la loi de Murphy",
+        "Open API et écosystème ouvert pour laisser les partenaires créer de la valeur"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Les géants du web privilégient le Cloud, le matériel standard (commodity), le sharding de données, l'anticipation de la panne (Design for failure) et l'ouverture par Open API."
+    },
+    {
+      "question": "Quel est le principe fondamental du patron d'architecture 'Design for failure' ?",
+      "theme": "Les Géants du Web - Patrons d'Architecture",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Concevoir le logiciel en intégrant l'inévitabilité des pannes matérielles et réseau (loi de Murphy)",
+        "Provoquer délibérément l'arrêt des serveurs de la concurrence",
+        "Supprimer les mécanismes de sauvegarde pour réduire les coûts",
+        "Accepter la perte définitive de données lors des mises à jour applicatives"
+      ],
+      "answer": 0,
+      "explanation": "Le 'Design for failure' impose d'architecturer les applications de sorte que la défaillance de n'importe quel composant soit gérée sans interruption du service global."
+    },
+    {
+      "question": "Comment les Géants du Web ont-ils repensé la frontière historique entre traitement transactionnel (TP) et décisionnel (BI) ?",
+      "theme": "Les Géants du Web - Patrons d'Architecture",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Par la mise en œuvre d'une nouvelle approche NoSQL adaptée aux volumétries modernes",
+        "En réimposant l'utilisation exclusive de bases de données relationnelles SQL",
+        "En stockant l'intégralité des transactions dans des fichiers texte plat sans index",
+        "En supprimant la séparation entre comptabilité et développement logiciel"
+      ],
+      "answer": 0,
+      "explanation": "L'émergence des technologies NoSQL chez les géants du web a permis de dépasser les limites et clivages historiques du modèle relationnel classique (OLTP vs OLAP)."
+    },
+    {
+      "question": "À quoi sert la technique de 'Sharding' dans les architectures distribuées à forte volumétrie ?",
+      "theme": "Les Géants du Web - Patrons d'Architecture",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "À partitionner horizontalement et stocker d'énormes volumes de données sur plusieurs nœuds",
+        "À chiffrer les communications entre le navigateur web et le serveur",
+        "À générer automatiquement de la documentation d'API REST",
+        "À compresser les images affichées sur les interfaces mobiles"
+      ],
+      "answer": 0,
+      "explanation": "Le sharding permet de découper une base de données volumineuse en plusieurs fragments (shards) répartis sur des serveurs distincts pour maintenir les performances."
+    },
+    {
+      "question": "Quels sont les patrons incontournables d'un SI agile à grande échelle présentés en synthèse du cours ?",
+      "theme": "Patrons Clés pour l'Agilité à Grande Échelle",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Centré sur la donnée (Data centric)",
+        "Piloté par les événements (Event driven)",
+        "Composants faiblement couplés basés sur des architectures Microservices",
+        "Infrastructure as Code (IaC)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le cours conclut sur 4 patrons structurants pour un SI agile moderne : Data-centric, Event-driven, Microservices et Infrastructure as Code."
+    },
+    {
+      "question": "Que caractérise une architecture 'Pilotée par les événements' (Event driven) au sens du cours ?",
+      "theme": "Patrons Clés pour l'Agilité à Grande Échelle",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Les événements sont des citoyens de 1ère classe, avec une maîtrise des patrons comme la notification et l'event sourcing",
+        "Les événements sont des fichiers de logs consultés manuellement une fois par semaine",
+        "Toutes les requêtes applicatives sont traitées de manière strictement synchrone",
+        "Les bases de données relationnelles remplacent la communication réseau"
+      ],
+      "answer": 0,
+      "explanation": "Dans une architecture Event-driven, les événements constituent des éléments fondamentaux de première classe alignés sur les modèles métier et gérés via l'Event Sourcing/notifications."
+    },
+    {
+      "question": "Qu'implique la pratique de l' 'Infrastructure as Code' (IaC) dans un environnement SI agile à grande échelle ?",
+      "theme": "Patrons Clés pour l'Agilité à Grande Échelle",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "L'automatisation du déploiement, de la supervision et du dimensionnement avec l'industrialisation propre au logiciel",
+        "Le codage manuel des puces informatiques et circuits électroniques",
+        "L'obligation d'installer manuellement chaque serveur en datacenter",
+        "La suppression complète des environnements d'intégration et de recette"
+      ],
+      "answer": 0,
+      "explanation": "L'Infrastructure as Code applique les standards du génie logiciel (versioning, automatisation, intégration continue) à la gestion et au provisionnement des infrastructures."
+    }
+  ]
+}

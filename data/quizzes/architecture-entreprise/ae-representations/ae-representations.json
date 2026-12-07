@@ -1,0 +1,512 @@
+{
+  "metadata": {
+    "id": "ae-representations",
+    "module": "Représentations",
+    "subjectId": "architecture-entreprise",
+    "chapterId": "ae-representations"
+  },
+  "questions": [
+    {
+      "question": "Selon le cours sur les représentations d'architecture, quelle est la raison principale pour laquelle il est impossible de créer une carte ou un schéma 'universel' ?",
+      "theme": "Principes des Représentations & Points de Vue",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Plus on cherche à traiter de questions différentes sur une représentation unique, plus on perd en lisibilité",
+        "Les outils informatiques actuels ne disposent pas de la puissance de calcul nécessaire",
+        "Les normes ISO interdisent la fusion de plusieurs vues architecturales au sein d'un même livrable",
+        "Chaque couche d'architecture nécessite impérativement un langage de modélisation distinct"
+      ],
+      "answer": 0,
+      "explanation": "Le cours précise que chercher à répondre à toutes les questions sur une représentation unique dégrade la lisibilité. De plus, la multiplicité des représentations engendre des coûts et un risque de perte de cohérence."
+    },
+    {
+      "question": "Lors de la préparation d'un livrable d'architecture, comment est calculée la valeur ajoutée de la démarche selon le cours ?",
+      "theme": "Principes des Représentations & Points de Vue",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Valeur de l'information apportée ÷ temps passé",
+        "Nombre de diagrammes produits × nombre de parties prenantes",
+        "Nombre de composants modélisés ÷ coût des licences d'outils",
+        "Pourcentage de couverture des processus ÷ nombre d'architectes mobilisés"
+      ],
+      "answer": 0,
+      "explanation": "La valeur ajoutée d'une démarche de représentation se mesure en rapportant la valeur de l'information apportée au temps passé pour la produire."
+    },
+    {
+      "question": "Quels enseignements immédiats le cours tire-t-il concernant la demande d'un 'schéma d'architecture' d'un système ?",
+      "theme": "Principes des Représentations & Points de Vue",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Demander 'le' schéma d'architecture est une mauvaise approche ; il faut expliquer à quelle question on veut répondre (penser cas d'usage)",
+        "La grande multiplicité des points de vue explique l'apport des plateformes basées sur un modèle (≠ schéma) pour gérer la complexité",
+        "Il faut toujours produire un diagramme unique regroupant l'ensemble des couches techniques et métier",
+        "L'échelle d'une représentation est neutre et n'impacte pas la compréhension du problème"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Demander 'le' schéma sans préciser le cas d'usage est inefficace. C'est précisément pour gérer cette multiplicité de points de vue qu'on s'appuie sur des plateformes basées sur un modèle sous-jacent centralisé plutôt que sur de simples schémas isolés."
+    },
+    {
+      "question": "Quelles sont les propriétés majeures permettant de définir le type de représentation (document ou livrable) à produire selon le cours ?",
+      "theme": "Principes des Représentations & Points de Vue",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Les strates architecturales mobilisées (une ou plusieurs) et leurs éléments",
+        "Le fonctionnement externe (visible des utilisateurs) ou interne du système",
+        "Le niveau de finesse des détails et le niveau de formalisme",
+        "La forme de la représentation (matrice, liste, diagramme...)",
+        "La taille en mégaoctets du fichier généré"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le cours identifie explicitement ces 4 propriétés pour caractériser un livrable : strates, fonctionnement interne vs externe, niveau de détails et de formalisme, ainsi que la forme (matrice, liste, diagramme)."
+    },
+    {
+      "question": "Quel auteur et professeur à l'USC est cité dans le cours pour affirmer que 'le storytelling est la façon la plus puissante de faire passer des idées' ?",
+      "theme": "Principes des Représentations & Points de Vue",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Robert McKee",
+        "Simon Brown",
+        "John Zachman",
+        "Martin Sykes"
+      ],
+      "answer": 0,
+      "explanation": "Le cours cite Robert McKee, professeur d'écriture créative à l'USC, pour souligner l'importance du storytelling comme technique de communication alternative aux schémas techniques."
+    },
+    {
+      "question": "Quel ouvrage est recommandé dans le cours pour approfondir la scénarisation et la communication visuelle persuasive en architecture ?",
+      "theme": "Principes des Représentations & Points de Vue",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "'Stories That Move Mountains' par Martin Sykes, A. Nickias Malik et Mark D. West",
+        "'Enterprise Architecture at Work' par Marc Lankhorst",
+        "'Software Systems Architecture' par Nick Rozanski et Eoin Woods",
+        "'The TOGAF Standard, 10th Edition' par The Open Group"
+      ],
+      "answer": 0,
+      "explanation": "Le livre 'Stories That Move Mountains' (Martin Sykes, A. Nickias Malik et Mark D. West) est présenté dans le cours pour explorer le storytelling et le visual design appliqués aux présentations persuasives."
+    },
+    {
+      "question": "Qu'est-ce qu'ArchiMate® selon la spécification officielle de l'Open Group présentée dans le cours ?",
+      "theme": "Introduction & Principes Directeurs d'ArchiMate®",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Un langage visuel et standard ouvert pour représenter l'architecture d'entreprise",
+        "Un outil logiciel propriétaire d'exécution et d'orchestration de processus métier",
+        "Une méthode d'agilité à l'échelle pour la gestion de projets logiciels",
+        "Un protocole de réseau pour l'interconnexion de serveurs d'applications"
+      ],
+      "answer": 0,
+      "explanation": "ArchiMate® est un langage de modélisation visuel, standard et ouvert (spécification de The Open Group) dédié à l'architecture d'entreprise."
+    },
+    {
+      "question": "Que comprend la spécification officielle d'ArchiMate® ?",
+      "theme": "Introduction & Principes Directeurs d'ArchiMate®",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Un vocabulaire (nommage et définition des concepts)",
+        "Une grammaire (constructions autorisées ou non)",
+        "Une représentation graphique et des techniques de visualisation selon les points de vue",
+        "Un cadre décrivant les strates de l'architecture et leurs relations",
+        "Un compilateur automatique vers le langage C++"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "La spécification ArchiMate comprend un vocabulaire, une grammaire, une représentation graphique, un cadre multi-strates et des techniques de visualisation adaptées aux préoccupations des parties prenantes."
+    },
+    {
+      "question": "Parmi les propositions suivantes, quels sont des principes directeurs d'ArchiMate® établis par le Forum ArchiMate (inspirés du Manifeste Agile) ?",
+      "theme": "Introduction & Principes Directeurs d'ArchiMate®",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Simplicité > Exhaustivité",
+        "Besoins de la majorité > Souhaits d'une minorité",
+        "Personnes > Outils",
+        "Communication de l'architecture (AE) > Autres cas d'usage",
+        "Exhaustivité absolue > Lisibilité"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Les principes directeurs d'ArchiMate 4 sont : Simplicité > Exhaustivité ; Besoins de la majorité > Souhaits d'une minorité ; Collaboration avec d'autres langages (UML...) > Couverture étendue de tous les besoins ; Personnes > Outils ; Communication de l'AE > Autres cas d'usage."
+    },
+    {
+      "question": "Comment le domaine 'Business' d'ArchiMate® s'aligne-t-il avec l'ADM de TOGAF® ?",
+      "theme": "Introduction & Principes Directeurs d'ArchiMate®",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Il s'aligne avec la Phase B (Business Architecture)",
+        "Il s'aligne avec la Phase D (Technology Architecture)",
+        "Il s'aligne avec la Phase F (Migration Planning)",
+        "Il s'aligne avec la Phase H (Architecture Change Management)"
+      ],
+      "answer": 0,
+      "explanation": "Dans la correspondance entre ArchiMate et l'ADM de TOGAF, le domaine Business correspond à la Phase B (Business Architecture), tandis que le domaine Applications correspond à la Phase C et le domaine Technologie à la Phase D."
+    },
+    {
+      "question": "Quels sont les trois principaux aspects qui caractérisent la nature des éléments dans ArchiMate® ?",
+      "theme": "Structure du Méta-Modèle ArchiMate®",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Structure (active/passive), Comportement, Motivation",
+        "Opérationnel, Tactique, Stratégique",
+        "Données, Processus, Réseaux",
+        "Matériel, Logiciel, Humain"
+      ],
+      "answer": 0,
+      "explanation": "Les éléments ArchiMate se répartissent selon trois aspects principaux : Structure (active ou passive), Comportement, et Motivation (en plus des éléments composites)."
+    },
+    {
+      "question": "Quelle est la différence conceptuelle entre une 'structure active' et une 'structure passive' dans ArchiMate® ?",
+      "theme": "Structure du Méta-Modèle ArchiMate®",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "La structure active est capable d'exécuter un comportement, tandis que la structure passive est une entité sur laquelle s'applique un comportement",
+        "La structure active représente le matériel physique, tandis que la structure passive représente les logiciels",
+        "La structure active est réservée au domaine métier, tandis que la structure passive est réservée au domaine informatique",
+        "La structure active est toujours externe, tandis que la structure passive est obligatoirement interne"
+      ],
+      "answer": 0,
+      "explanation": "Une structure active (ex: un acteur, un composant) est une entité capable d'effectuer une action/comportement. Une structure passive (ex: un objet métier, une donnée) est une entité manipulée ou accédée par ce comportement."
+    },
+    {
+      "question": "Quels domaines constituent le noyau d'ArchiMate® (Core Framework) ?",
+      "theme": "Structure du Méta-Modèle ArchiMate®",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Business, Applications, Technologie (incluant le sous-domaine physique), et Commun",
+        "Stratégie, Motivation, et Mise en œuvre & migration",
+        "Processus, Données, et Infrastructure",
+        "Sécurité, Gouvernance, et Conformité"
+      ],
+      "answer": 0,
+      "explanation": "Le noyau (Core Framework) comprend les domaines Business, Applications, Technologie (avec le sous-domaine physique) et Commun. Le cadre complet (Full Framework) y ajoute la Stratégie, la Motivation et la Mise en œuvre & migration."
+    },
+    {
+      "question": "Quels types d'éléments trouve-t-on dans le domaine 'Commun' du méta-modèle d'ArchiMate® ?",
+      "theme": "Structure du Méta-Modèle ArchiMate®",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Fonctions",
+        "Services",
+        "Interfaces",
+        "Événements",
+        "Bases de données SQL"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le domaine 'Commun' regroupe les concepts génériques applicables à tous les domaines (Business, Application, Technologie) : fonctions, services, interfaces et événements."
+    },
+    {
+      "question": "Quels sont les trois concepts additionnels qui constituent une modélisation ArchiMate au-delà des éléments et des relations ?",
+      "theme": "Structure du Méta-Modèle ArchiMate®",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Les connecteurs entre relations ('et', 'ou') et la possibilité de relier une relation à une autre relation",
+        "Les scripts d'exécution automatique et les déclencheurs de base de données",
+        "Les règles de gestion d'erreurs et les protocoles réseau",
+        "Les annotations textuelles et les logos d'entreprise"
+      ],
+      "answer": 0,
+      "explanation": "Un modèle ArchiMate est constitué d'éléments et de relations, mais intègre aussi des connecteurs de relations ('et', 'ou') ainsi que la possibilité pour une relation de cibler une autre relation."
+    },
+    {
+      "question": "Dans le domaine Business (métier) d'ArchiMate®, associez l'élément à sa définition ou son exemple selon le cours.",
+      "theme": "Éléments par Domaine ArchiMate®",
+      "level": "essentiel",
+      "type": "multi",
+      "options": [
+        "Interface business : point d'accès comme le téléphone, un guichet physique ou un formulaire Web",
+        "Processus business : enchaînement de comportements produisant un résultat (ex: intégration d'un salarié, approbation d'un prêt)",
+        "Objet métier : entité passive manipulée comme une commande client ou un contrat de garantie",
+        "Produit business : ensemble cohérent d'services, d'objets et de garanties proposé aux clients (ex: package bancaire)",
+        "Composant applicatif : module logiciel écrit en Java Spring"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le composant applicatif appartient au domaine applicatif (SI), et non au domaine business. Les 4 autres paires sont des définitions exactes du domaine Business."
+    },
+    {
+      "question": "Dans le domaine applicatif, quel élément ArchiMate® représente un comportement interne automatisé du système d'information ?",
+      "theme": "Éléments par Domaine ArchiMate®",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Fonction applicative ou Processus applicatif",
+        "Interface applicative",
+        "Objet de données",
+        "Nœud de déploiement"
+      ],
+      "answer": 0,
+      "explanation": "Une fonction applicative (ex: édition de document, calcul comptable) ou un processus applicatif (ex: traitement automatisé de sinistre) décrivent le comportement interne du système d'information."
+    },
+    {
+      "question": "Dans le domaine technologique étendu (monde matériel/physique), quels éléments ArchiMate® ont été introduits à partir de la version 3 ?",
+      "theme": "Éléments par Domaine ArchiMate®",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "Équipement (equipment) : véhicule, machine-outil, chaîne de production",
+        "Installation (facility) : usine, entrepôt, laboratoire, gare",
+        "Réseau de distribution : voie ferrée, autoroute, voie fluviale",
+        "Matériau : fer, pétrole, électricité, eau, emballage",
+        "Composant EJB session bean"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le domaine technologique physique inclut les équipements, installations (facility), réseaux de distribution et matériaux pour représenter les ressources physiques et industrielles."
+    },
+    {
+      "question": "Quels sont les quatre éléments clés du domaine Stratégie dans ArchiMate® ?",
+      "theme": "Éléments par Domaine ArchiMate®",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Ressource (ex: liquidités, brevets, terrain)",
+        "Capacité / Capability (ex: ingénierie produit, développement de marché)",
+        "Flux de valeur / Value Stream (ex: acquérir un produit d'assurance)",
+        "Plan d'action / Course of Action (ex: migrer vers un PaaS, conquérir le marché Asie-Pacifique)",
+        "Logiciel système (ex: Linux)"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le domaine Stratégie d'ArchiMate comprend la Ressource, la Capacité (Capability), le Flux de valeur (Value Stream) et le Plan d'action (Course of Action)."
+    },
+    {
+      "question": "Dans l'aspect Motivation d'ArchiMate®, quelle est la relation de dépendance entre un 'Moteur' (Driver) et une 'Partie prenante' (Stakeholder) ?",
+      "theme": "Éléments par Domaine ArchiMate®",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Le moteur décrit les facteurs internes ou externes qui motivent les changements souhaités par la partie prenante",
+        "Le moteur est un logiciel exécutable hébergé par la partie prenante",
+        "La partie prenante s'exécute automatiquement lors du déclenchement du moteur",
+        "Le moteur est une sous-classe obligatoire de l'exigence fonctionnelle"
+      ],
+      "answer": 0,
+      "explanation": "Un Driver (moteur, ex: profitabilité, satisfaction client) représente la préoccupation ou la motivation portée par une Partie Prenante (DG, actionnaires, clients)."
+    },
+    {
+      "question": "Quels éléments composent le domaine 'Mise en œuvre et migration' (Implementation & Migration) dans ArchiMate® ?",
+      "theme": "Éléments par Domaine ArchiMate®",
+      "level": "approfondi",
+      "type": "multi",
+      "options": [
+        "Lot (Work Package) : projet, programme, tâche",
+        "Livrable (Deliverable) : rapport, logiciel, document",
+        "Palier (Plateau) : état stable temporaire de l'architecture",
+        "Événement de mise en œuvre : jalon projet, fin de tâche",
+        "Nœud de stockage physique SAN"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Le domaine Mise en œuvre et migration regroupe le Lot (Work Package), le Livrable (Deliverable), le Palier (Plateau) et les Événements de projet/jalons."
+    },
+    {
+      "question": "Combien de relations de base la spécification ArchiMate® définit-elle ?",
+      "theme": "Relations ArchiMate®",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "11 relations de base",
+        "5 relations de base",
+        "25 relations de base",
+        "3 relations de base"
+      ],
+      "answer": 0,
+      "explanation": "ArchiMate définit exactement 11 relations de base portant une sémantique forte pour connecter les différents éléments."
+    },
+    {
+      "question": "Comment distingue-t-on les relations de Composition et d'Agrégation dans ArchiMate® ?",
+      "theme": "Relations ArchiMate®",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "Dans la Composition (A contient B), l'élément B ne peut pas exister seul sans A. Dans l'Agrégation (A regroupe B), B peut exister indépendamment de A",
+        "Dans l'Agrégation, B ne peut pas exister sans A, alors que dans la Composition, B est totalement indépendant",
+        "La Composition s'applique uniquement aux données, tandis que l'Agrégation s'applique uniquement aux serveurs",
+        "Il n'y a aucune différence, les deux termes sont strictement synonymes dans ArchiMate"
+      ],
+      "answer": 0,
+      "explanation": "Le test d'existence distingue les deux : dans l'Agrégation, l'élément agrégé B peut exister sans l'ensemble A ; dans la Composition, B est un sous-composant indissociable de A."
+    },
+    {
+      "question": "Quelle est la particularité majeure de la direction des relations dans ArchiMate® par rapport à UML ?",
+      "theme": "Relations ArchiMate®",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Les relations ArchiMate sont orientées vers les services de plus haut niveau pour mettre en évidence la logique de dépendance et de contribution systémique",
+        "Les relations ArchiMate sont obligatoirement bidirectionnelles sans aucune pointe de flèche",
+        "Les relations ArchiMate vont toujours du haut vers le bas uniquement",
+        "ArchiMate utilise la notation inverse d'UML pour des raisons de droits d'auteur réservés à l'OMG"
+      ],
+      "answer": 0,
+      "explanation": "Le cours souligne que dans ArchiMate, les relations (ex: Service) sont dirigées vers les éléments/services de plus haut niveau qu'elles servent, mettant en valeur toutes les contributions et dépendances systémiques."
+    },
+    {
+      "question": "Quelle relation ArchiMate® exprime qu'un élément A prend la responsabilité d'exécuter ou mettre en œuvre un comportement B ?",
+      "theme": "Relations ArchiMate®",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Affectation (Assignment)",
+        "Spécialisation",
+        "Déclenchement (Triggering)",
+        "Accès (Access)"
+      ],
+      "answer": 0,
+      "explanation": "La relation d'Affectation (Assignment) exprime la responsabilité confiée à un élément actif A qui réalise ou exécute un comportement B."
+    },
+    {
+      "question": "Quelle est la relation la plus faible dans ArchiMate®, utilisée à défaut de relations plus spécifiques ?",
+      "theme": "Relations ArchiMate®",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Association",
+        "Composition",
+        "Réalisation",
+        "Spécialisation"
+      ],
+      "answer": 0,
+      "explanation": "L'Association représente la dépendance la plus faible entre deux concepts, utilisée lorsqu'aucune relation structurelle, dynamique ou de dépendance plus précise ne s'applique."
+    },
+    {
+      "question": "Quelle est la différence entre la relation de 'Déclenchement' (Triggering) et la relation de 'Flux' (Flow) dans ArchiMate® ?",
+      "theme": "Relations ArchiMate®",
+      "level": "ultra-exhaustif",
+      "type": "single",
+      "options": [
+        "Le déclenchement indique une précédence temporelle ou causale, tandis que le flux indique un transfert d'information, de biens ou d'argent",
+        "Le déclenchement transfert de l'argent, tandis que le flux modifie le code source",
+        "Le déclenchement s'applique aux structures actives, tandis que le flux concerne exclusivement les parties prenantes",
+        "Le flux est une relation structurelle, tandis que le déclenchement est une relation de motivation"
+      ],
+      "answer": 0,
+      "explanation": "Le Déclenchement est une relation dynamique causale/temporelle (A entraîne B). Le Flux représente le passage ou transfert d'éléments (données, objets, valeurs) de A vers B."
+    },
+    {
+      "question": "Pourquoi le cours indique-t-il que le nom d'UML (Unified Modeling Language) induit en erreur sur la portée de son application ?",
+      "theme": "Écosystème des Langages Visuels Complémentaires",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "UML n'est pas un langage généraliste : il est spécialisé dans l'architecture logicielle et fortement teinté par le seul paradigme orienté objet",
+        "UML a été créé uniquement pour la modélisation des réseaux informatiques physiques",
+        "UML ne permet pas de représenter des diagrammes de classes",
+        "UML est un standard fermé réservé aux organismes militaires"
+      ],
+      "answer": 0,
+      "explanation": "UML est restreint à l'architecture logicielle/applicative sous le paradigme orienté objet. Il ne couvre pas l’ensemble de l’AE ni les autres paradigmes (fonctionnel, déclaratif)."
+    },
+    {
+      "question": "Quelle limite du langage BPMN (Business Process Modeling Notation) le cours met-il en avant ?",
+      "theme": "Écosystème des Langages Visuels Complémentaires",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "BPMN est spécialisé dans les processus procéduraux automatisés et ne traite pas tous les processus métier (notamment les cas non procéduraux)",
+        "BPMN ne possède aucun symbole pour représenter les événements",
+        "BPMN est incompatible avec les outils de modélisation modernes",
+        "BPMN ne s'applique qu'au domaine matériel physique"
+      ],
+      "answer": 0,
+      "explanation": "BPMN excelle dans la modélisation procédurale automatisée, mais tous les processus ne sont pas des enchaînements procéduraux stricts, d'où la création de CMMN pour le Case Management."
+    },
+    {
+      "question": "Quelles normes complémentaires ont été créées pour combler les manques de BPMN, et quel est leur rôle ?",
+      "theme": "Écosystème des Langages Visuels Complémentaires",
+      "level": "ultra-exhaustif",
+      "type": "multi",
+      "options": [
+        "CMMN (Case Management Model and Notation) pour couvrir le paradigme déclaratif du Case Management",
+        "DMN (Decision Model and Notation) pour décrire la logique de décision à l'intérieur d'une étape BPMN",
+        "ArchiMate pour remplacer intégralement le code exécutable des applications",
+        "UML pour définir les tarifs des produits d'assurance"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "CMMN apporte le support du Case Management (déclaratif), et DMN permet de formaliser la logique décisionnelle (tables de décision) intégrée dans les étapes de processus."
+    },
+    {
+      "question": "Qu'est-ce que le C4 Model proposé par Simon Brown selon le cours ?",
+      "theme": "Écosystème des Langages Visuels Complémentaires",
+      "level": "approfondi",
+      "type": "single",
+      "options": [
+        "Un langage de modélisation allégé et spécialisé dans l'architecture logicielle/applicative, adapté aux équipes agiles",
+        "Un cadre de gouvernance financière pour les centres de données",
+        "Un langage officiel de l'OMG pour la modélisation des bases de données relationnelles",
+        "Un outil de simulation de trafic réseau en temps réel"
+      ],
+      "answer": 0,
+      "explanation": "C4 (Context, Containers, Components, Code) est une alternative plus simple et pragmatique à UML pour aligner rapidement les équipes agiles sur l'architecture applicative."
+    },
+    {
+      "question": "Comment ArchiMate® se positionne-t-il vis-à-vis des langages spécialisés comme UML, BPMN ou C4 ?",
+      "theme": "Écosystème des Langages Visuels Complémentaires",
+      "level": "essentiel",
+      "type": "single",
+      "options": [
+        "ArchiMate est un langage généraliste d'AE global, tandis qu'UML, BPMN et C4 sont des langages spécialisés complémentaires qui détaillent des sous-ensembles d'ArchiMate",
+        "ArchiMate interdit l'utilisation conjointe de tout autre langage visuel dans une entreprise",
+        "UML et BPMN ont été créés pour remplacer complètement ArchiMate",
+        "ArchiMate est plus précis qu'UML sur la modélisation détaillée du code source orienté objet"
+      ],
+      "answer": 0,
+      "explanation": "ArchiMate couvre l'ensemble des préoccupations à l'échelle de l'entreprise avec un niveau de précision agnostique, complété par des langages spécialisés (BPMN pour les processus, UML/C4 pour le logiciel)."
+    }
+  ]
+}
