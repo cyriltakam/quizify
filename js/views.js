@@ -390,20 +390,24 @@ function levelOptionsView(state) {
   const mistakeCount = mistakes.filter((entry) =>
     questionIds.has(entry.questionId),
   ).length;
+  const choiceDescription =
+    mistakeCount > 0
+      ? `Vous aviez ${mistakeCount} question${mistakeCount === 1 ? '' : 's'} à revoir. Choisissez de relire vos erreurs ou de retenter le quiz.`
+      : 'Aucune erreur n’a encore été enregistrée pour ce niveau. Terminez une tentative pour créer vos fiches de révision.';
 
   return `
     <section class="page-heading">
       <p class="eyebrow">${escapeHtml(levelNames[selectedLevel])}</p>
       <h1>Comment souhaitez-vous réviser ?</h1>
-      <p class="lead">Vous aviez ${mistakeCount} question${mistakeCount === 1 ? '' : 's'} à revoir. Choisissez de relire vos erreurs ou de retenter le quiz.</p>
+      <p class="lead">${escapeHtml(choiceDescription)}</p>
     </section>
     <section class="panel review-options-panel" aria-label="Choix de révision">
       <div class="review-choice-list">
-        <button class="button" type="button" data-action="review-mistakes" data-focus-key="review-mistakes">
+        <button class="button" type="button" data-action="review-mistakes" data-focus-key="review-mistakes" ${mistakeCount === 0 ? 'disabled' : ''}>
           Revoir mes erreurs (${mistakeCount})
         </button>
         <button class="button button-secondary" type="button" data-action="start-quiz" data-focus-key="start-quiz">
-          Retenter ma chance
+          ${mistakeCount > 0 ? 'Retenter ma chance' : 'Commencer le quiz'}
         </button>
       </div>
       <button class="button button-secondary review-back-button" type="button" data-action="back-to-levels">

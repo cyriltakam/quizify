@@ -22,8 +22,8 @@ import {
   setLibraryError,
   startQuiz,
   subscribe,
-} from './state.js?v=20261207-mistake-review';
-import { renderApp } from './views.js?v=20261207-mistake-review';
+} from './state.js?v=20261207-review-choice';
+import { renderApp } from './views.js?v=20261207-review-choice';
 
 const themeToggle = document.querySelector('#theme-toggle');
 const themeLabel = themeToggle?.querySelector('[data-theme-label]');
